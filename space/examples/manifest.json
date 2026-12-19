@@ -1,0 +1,71 @@
+{
+ "cases": {
+  "broken/batch": [
+   "broken/batch/images/train/tile_000_img.tif",
+   "broken/batch/images/train/tile_001_img.tif",
+   "broken/batch/images/train/tile_002_img.tif",
+   "broken/batch/images/train/tile_003_img.tif",
+   "broken/batch/images/train/tile_003_rgb.tif",
+   "broken/batch/images/train/tile_004_img.tif",
+   "broken/batch/images/train/tile_006_img.tif",
+   "broken/batch/images/val/tile_002_img.tif",
+   "broken/batch/images/val/tile_010_img.tif",
+   "broken/batch/images/val/tile_011_img.tif",
+   "broken/batch/labels/train/tile_000_label.tif",
+   "broken/batch/labels/train/tile_001_label.tif",
+   "broken/batch/labels/train/tile_002_label.tif",
+   "broken/batch/labels/train/tile_003_label.tif",
+   "broken/batch/labels/train/tile_004_label.tif",
+   "broken/batch/labels/train/tile_099_label.tif",
+   "broken/batch/labels/val/tile_002_label.tif",
+   "broken/batch/labels/val/tile_010_label.tif",
+   "broken/batch/labels/val/tile_011_label.tif"
+  ],
+  "broken/half_pixel_area_point": [
+   "broken/half_pixel_area_point/building_img.tif",
+   "broken/half_pixel_area_point/building_label.tif"
+  ],
+  "broken/north_south_flip": [
+   "broken/north_south_flip/building_img.tif",
+   "broken/north_south_flip/building_label.tif"
+  ],
+  "broken/oblique_nodata": [
+   "broken/oblique_nodata/swath_img.tif",
+   "broken/oblique_nodata/swath_label.tif"
+  ],
+  "broken/resolution_drift": [
+   "broken/resolution_drift/farmland_img.tif",
+   "broken/resolution_drift/farmland_label.tif"
+  ],
+  "broken/utm_zone_mismatch": [
+   "broken/utm_zone_mismatch/change_label.tif",
+   "broken/utm_zone_mismatch/change_t2_img.tif"
+  ],
+  "broken/window_rounding": [
+   "broken/window_rounding/road_img.tif",
+   "broken/window_rounding/road_label.tif"
+  ],
+  "healthy/building_area": [
+   "healthy/building_area/building_img.tif",
+   "healthy/building_area/building_label.tif"
+  ],
+  "healthy/change_worldfile": [
+   "healthy/change_worldfile/change_label.pgw",
+   "healthy/change_worldfile/change_label.png",
+   "healthy/change_worldfile/change_t2_img.tif"
+  ],
+  "healthy/envi_pair": [
+   "healthy/envi_pair/building_img.hdr",
+   "healthy/envi_pair/building_img.img",
+   "healthy/envi_pair/building_label.tif"
+  ],
+  "healthy/farmland_point_compensated": [
+   "healthy/farmland_point_compensated/farmland_img.tif",
+   "healthy/farmland_point_compensated/farmland_label.tif"
+  ],
+  "healthy/road_bigtiff_mm": [
+   "healthy/road_bigtiff_mm/road_img.tif",
+   "healthy/road_bigtiff_mm/road_label.tif"
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rasterpair · raster–label alignment audit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>rasterpair</h1>
+    <p class="lede">Audit image–label pairs before training: missing or duplicated pairs, and sub-pixel grid misalignment measured in true map coordinates. Files are parsed in this browser tab and never uploaded.</p>
+    <p class="lede zh">训练前影像–标签配对与亚像元对齐体检：文件只在本页内解析，不上传。</p>
+  </div>
+</header>
+
+<section class="controls">
+  <label class="drop" id="drop">
+    <input type="file" id="pick" multiple>
+    <strong>Drop GeoTIFF / BigTIFF / world file / ENVI .hdr files or folders</strong>
+    <span>Images and labels are told apart by folder (<code>images/</code>, <code>labels/</code>) or name tokens (<code>label</code>, <code>mask</code>, <code>gt</code>).</span>
+  </label>
+  <div class="demos">
+    <button data-demo="broken/half_pixel_area_point">Demo · 512×512 half-pixel shift</button>
+    <button data-demo="broken/batch">Demo · batch directory</button>
+    <select id="more"><option value="">More cases…</option></select>
+  </div>
+</section>
+
+<section id="summary" class="summary" hidden></section>
+
+<section class="results">
+  <table id="table" hidden>
+    <thead><tr><th>verdict</th><th>image</th><th>label</th><th>offset (px)</th><th>max drift (px)</th><th>valid IoU</th><th>findings</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <ul id="issues" class="issues"></ul>
+</section>
+
+<section class="viewer" id="viewer" hidden>
+  <div class="viewer-head">
+    <h2 id="vtitle"></h2>
+    <div class="modes" role="radiogroup">
+      <label><input type="radio" name="mode" value="edges" checked> Edges</label>
+      <label><input type="radio" name="mode" value="checker"> Checkerboard</label>
+      <label><input type="radio" name="mode" value="blend"> Blend</label>
+    </div>
+  </div>
+  <div class="stage">
+    <canvas id="main" width="760" height="560"></canvas>
+    <aside>
+      <canvas id="loupe" width="240" height="240"></canvas>
+      <p class="hint">Magnifier ×40 under the cursor: dashed blue = image pixel grid, solid vermillion = label pixel grid. Drag to pan, wheel to zoom.</p>
+      <dl id="facts"></dl>
+    </aside>
+  </div>
+  <p class="legend"><i class="sw img"></i>image grid · gradient edges <i class="sw lbl"></i>label grid · class boundary <i class="sw ov"></i>common valid area</p>
+  <p class="note">Every pixel is drawn as its own footprint through its own affine transform (nearest-neighbour display, no interpolation, no resampling).</p>
+</section>
+
+<footer>rasterpair · the same parsing and geometry kernel as the Python CLI (<code>pip install rasterpair</code>).</footer>
+<script src="rasterpair-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

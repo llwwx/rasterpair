@@ -1,0 +1,5863 @@
+{
+ "N": 512,
+ "evaluation": [
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "building",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9714142427281846,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "building",
+   "magnitude": 0.05,
+   "miou": 0.9947057734150622,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9453451445762995,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "building",
+   "magnitude": 0.1,
+   "miou": 0.98997988810432,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9164024695478058,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "building",
+   "magnitude": 0.15,
+   "miou": 0.9847493179452491,
+   "seed": 0
+  },
+  {
+   "bf0": 0.8875354580343735,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9796032741549571,
+   "seed": 0
+  },
+  {
+   "bf0": 0.83673128342246,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "building",
+   "magnitude": 0.35,
+   "miou": 0.9706381251661544,
+   "seed": 0
+  },
+  {
+   "bf0": 0.7593984962406015,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9570062074143892,
+   "seed": 0
+  },
+  {
+   "bf0": 0.6295739348370927,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "building",
+   "magnitude": 0.75,
+   "miou": 0.9346650389757849,
+   "seed": 0
+  },
+  {
+   "bf0": 0.5133913625711416,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.915169771514857,
+   "seed": 0
+  },
+  {
+   "bf0": 0.3020885547201337,
+   "bf1": 0.8133643566928956,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "building",
+   "magnitude": 1.5,
+   "miou": 0.8800637660889501,
+   "seed": 0
+  },
+  {
+   "bf0": 0.1402745229327084,
+   "bf1": 0.59959807219709,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.8456200382488044,
+   "seed": 0
+  },
+  {
+   "bf0": 0.94584656526826,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9900675753724792,
+   "seed": 0
+  },
+  {
+   "bf0": 0.868126358014374,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9762060007714419,
+   "seed": 0
+  },
+  {
+   "bf0": 0.7495395948434622,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9553657327239558,
+   "seed": 0
+  },
+  {
+   "bf0": 0.5136785744164644,
+   "bf1": 0.9015305699964096,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.9146864776679688,
+   "seed": 0
+  },
+  {
+   "bf0": 0.2905495978552279,
+   "bf1": 0.5766548450436798,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "building",
+   "magnitude": 4.0,
+   "miou": 0.8434452321242322,
+   "seed": 0
+  },
+  {
+   "bf0": 0.959612007692951,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.992525836744974,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9263808807554107,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9864913780250608,
+   "seed": 0
+  },
+  {
+   "bf0": 0.832399899690713,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9697660973988027,
+   "seed": 0
+  },
+  {
+   "bf0": 0.6525664604581174,
+   "bf1": 0.9916405256316423,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.9383990861744334,
+   "seed": 0
+  },
+  {
+   "bf0": 0.3726915684799867,
+   "bf1": 0.7959386903412633,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "building",
+   "magnitude": 4.0,
+   "miou": 0.8852042621674698,
+   "seed": 0
+  },
+  {
+   "bf0": 0.020087043856712422,
+   "bf1": 0.04904586541680616,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "building",
+   "magnitude": 512.0,
+   "miou": 0.45921189470028606,
+   "seed": 0
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "building",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9762537657274499,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "building",
+   "magnitude": 0.05,
+   "miou": 0.9952748089458626,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9460418885339014,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "building",
+   "magnitude": 0.1,
+   "miou": 0.9893092837783937,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9139861382619513,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "building",
+   "magnitude": 0.15,
+   "miou": 0.9830303416898769,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8638056392977478,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9733259201330522,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8306873614190688,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "building",
+   "magnitude": 0.35,
+   "miou": 0.9669195595601099,
+   "seed": 1
+  },
+  {
+   "bf0": 0.756320411602945,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9527533689002572,
+   "seed": 1
+  },
+  {
+   "bf0": 0.6391057487579844,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "building",
+   "magnitude": 0.75,
+   "miou": 0.9308695550478161,
+   "seed": 1
+  },
+  {
+   "bf0": 0.5101896154527733,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9075442806021274,
+   "seed": 1
+  },
+  {
+   "bf0": 0.29291226825157457,
+   "bf1": 0.7995208671916444,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "building",
+   "magnitude": 1.5,
+   "miou": 0.8695227216392324,
+   "seed": 1
+  },
+  {
+   "bf0": 0.11926280347332979,
+   "bf1": 0.5791243622204133,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.8331017381708365,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9134444838595245,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9829252730637833,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8642172523961662,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9733507688184306,
+   "seed": 1
+  },
+  {
+   "bf0": 0.7415231670513048,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9498434837881281,
+   "seed": 1
+  },
+  {
+   "bf0": 0.5076349431818181,
+   "bf1": 0.9117545735766517,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.9070286361753833,
+   "seed": 1
+  },
+  {
+   "bf0": 0.2562961644567055,
+   "bf1": 0.5851924675225976,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "building",
+   "magnitude": 4.0,
+   "miou": 0.8349027290722228,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9504300789216991,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9901618059645251,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8994229915668,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9801267718181955,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8286880880525475,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9663379916245756,
+   "seed": 1
+  },
+  {
+   "bf0": 0.681616734621521,
+   "bf1": 0.9845769433400576,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.9390342884390686,
+   "seed": 1
+  },
+  {
+   "bf0": 0.41154529307282417,
+   "bf1": 0.8169636036178677,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "building",
+   "magnitude": 4.0,
+   "miou": 0.8862336028190481,
+   "seed": 1
+  },
+  {
+   "bf0": 0.04749246854510013,
+   "bf1": 0.08665603402445508,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "building",
+   "magnitude": 512.0,
+   "miou": 0.4698195383830113,
+   "seed": 1
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "building",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9725383098164163,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "building",
+   "magnitude": 0.05,
+   "miou": 0.9948681199152711,
+   "seed": 2
+  },
+  {
+   "bf0": 0.936745386893462,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "building",
+   "magnitude": 0.1,
+   "miou": 0.9882330044142293,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9171858380185381,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "building",
+   "magnitude": 0.15,
+   "miou": 0.9846842506564634,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8769078897410585,
+   "bf1": 0.9996204357397707,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9774191908196481,
+   "seed": 2
+  },
+  {
+   "bf0": 0.821092564491654,
+   "bf1": 0.9996204357397707,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "building",
+   "magnitude": 0.35,
+   "miou": 0.967485573084365,
+   "seed": 2
+  },
+  {
+   "bf0": 0.7399317406143344,
+   "bf1": 0.9996204357397707,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9531171064081713,
+   "seed": 2
+  },
+  {
+   "bf0": 0.6291606641898552,
+   "bf1": 0.9996204357397707,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "building",
+   "magnitude": 0.75,
+   "miou": 0.9336162988654316,
+   "seed": 2
+  },
+  {
+   "bf0": 0.5184398239490059,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9146083053767733,
+   "seed": 2
+  },
+  {
+   "bf0": 0.28547591960561247,
+   "bf1": 0.7848292473623167,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "building",
+   "magnitude": 1.5,
+   "miou": 0.8764530466140966,
+   "seed": 2
+  },
+  {
+   "bf0": 0.13446653513431478,
+   "bf1": 0.5922745273921001,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.8448544039682234,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9301336573511542,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9870467565857115,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8668993777507967,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9755207160416921,
+   "seed": 2
+  },
+  {
+   "bf0": 0.7411514507063649,
+   "bf1": 0.9996204357397707,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9532683263443031,
+   "seed": 2
+  },
+  {
+   "bf0": 0.5182254014154174,
+   "bf1": 0.9196414096387358,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.9151096797593157,
+   "seed": 2
+  },
+  {
+   "bf0": 0.25847231741679993,
+   "bf1": 0.5860180831134879,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "building",
+   "magnitude": 4.0,
+   "miou": 0.846134347979999,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9399604803161574,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.988940635012672,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9059296940247513,
+   "bf1": 0.9996204357397707,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9827239010613968,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8307528840315725,
+   "bf1": 0.9996204357397707,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9691069865860806,
+   "seed": 2
+  },
+  {
+   "bf0": 0.6775100706848065,
+   "bf1": 0.985938876890641,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.9421712047186606,
+   "seed": 2
+  },
+  {
+   "bf0": 0.41144765808851436,
+   "bf1": 0.7850892977745836,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "building",
+   "magnitude": 4.0,
+   "miou": 0.8898829475612544,
+   "seed": 2
+  },
+  {
+   "bf0": 0.04128092275003794,
+   "bf1": 0.08453483077857034,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "building",
+   "magnitude": 512.0,
+   "miou": 0.47741215121942376,
+   "seed": 2
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "building",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9787594274280437,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "building",
+   "magnitude": 0.05,
+   "miou": 0.9958793921843522,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9466891995698263,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "building",
+   "magnitude": 0.1,
+   "miou": 0.9897254664974016,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9215535769112679,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "building",
+   "magnitude": 0.15,
+   "miou": 0.9849802168572135,
+   "seed": 3
+  },
+  {
+   "bf0": 0.8688499384993849,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9750112693496666,
+   "seed": 3
+  },
+  {
+   "bf0": 0.8117321867321867,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "building",
+   "magnitude": 0.35,
+   "miou": 0.9643292396820233,
+   "seed": 3
+  },
+  {
+   "bf0": 0.7315013816395456,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9498008527943969,
+   "seed": 3
+  },
+  {
+   "bf0": 0.6224646588813767,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "building",
+   "magnitude": 0.75,
+   "miou": 0.9298098889131857,
+   "seed": 3
+  },
+  {
+   "bf0": 0.5069294733600246,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9096049289025742,
+   "seed": 3
+  },
+  {
+   "bf0": 0.25775253300583356,
+   "bf1": 0.7676557824420328,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "building",
+   "magnitude": 1.5,
+   "miou": 0.868675547020318,
+   "seed": 3
+  },
+  {
+   "bf0": 0.08854327071142593,
+   "bf1": 0.5612102529460059,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.8361723634387528,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9287692307692308,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9862728904661733,
+   "seed": 3
+  },
+  {
+   "bf0": 0.8543972939729398,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9723767292616937,
+   "seed": 3
+  },
+  {
+   "bf0": 0.725903151421983,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9486659866594647,
+   "seed": 3
+  },
+  {
+   "bf0": 0.4786482334869432,
+   "bf1": 0.9054545146564354,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.9054406223492435,
+   "seed": 3
+  },
+  {
+   "bf0": 0.212897253933971,
+   "bf1": 0.5310831580985708,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "building",
+   "magnitude": 4.0,
+   "miou": 0.8309758183003451,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9637146371463714,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9930026477906511,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9261652053530227,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9858349045718521,
+   "seed": 3
+  },
+  {
+   "bf0": 0.837916730680596,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9691618513712655,
+   "seed": 3
+  },
+  {
+   "bf0": 0.7036923076923076,
+   "bf1": 0.9941536803342123,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.9444902878045325,
+   "seed": 3
+  },
+  {
+   "bf0": 0.422669328828137,
+   "bf1": 0.814611303197246,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "building",
+   "magnitude": 4.0,
+   "miou": 0.8921659217352162,
+   "seed": 3
+  },
+  {
+   "bf0": 0.022790267939636587,
+   "bf1": 0.053279950723744994,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "building",
+   "magnitude": 512.0,
+   "miou": 0.45243169703240627,
+   "seed": 3
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "building",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9738562091503268,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "building",
+   "magnitude": 0.05,
+   "miou": 0.9954478130669641,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9315089319650321,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "building",
+   "magnitude": 0.1,
+   "miou": 0.988099011356416,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9107346349616349,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "building",
+   "magnitude": 0.15,
+   "miou": 0.9845126338742667,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8452181845826364,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9733677090298994,
+   "seed": 4
+  },
+  {
+   "bf0": 0.7980542676902028,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "building",
+   "magnitude": 0.35,
+   "miou": 0.9653740679076102,
+   "seed": 4
+  },
+  {
+   "bf0": 0.7200607902735562,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9524111194957102,
+   "seed": 4
+  },
+  {
+   "bf0": 0.5943238731218697,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "building",
+   "magnitude": 0.75,
+   "miou": 0.931472682998155,
+   "seed": 4
+  },
+  {
+   "bf0": 0.510256799878438,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9178184251325645,
+   "seed": 4
+  },
+  {
+   "bf0": 0.2585106382978723,
+   "bf1": 0.7535709722766315,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "building",
+   "magnitude": 1.5,
+   "miou": 0.8785080110025987,
+   "seed": 4
+  },
+  {
+   "bf0": 0.104087524692296,
+   "bf1": 0.5651110314189662,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.8497654228575704,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9069749752795314,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.983863882458395,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8323330547747474,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9710464995636747,
+   "seed": 4
+  },
+  {
+   "bf0": 0.6877807384849638,
+   "bf1": 0.9999240179317681,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9468950846415376,
+   "seed": 4
+  },
+  {
+   "bf0": 0.436316629914075,
+   "bf1": 0.8727073531460768,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.9063415708390283,
+   "seed": 4
+  },
+  {
+   "bf0": 0.18673368364937934,
+   "bf1": 0.4987408715542465,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "building",
+   "magnitude": 4.0,
+   "miou": 0.8315555234160174,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9535697975338713,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9918864621655825,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9128649635036497,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9848923001546194,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8254089007227083,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9698532856026663,
+   "seed": 4
+  },
+  {
+   "bf0": 0.6698113207547169,
+   "bf1": 0.9861533779671332,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.9439775903098528,
+   "seed": 4
+  },
+  {
+   "bf0": 0.41206030150753764,
+   "bf1": 0.8002103314212234,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "building",
+   "magnitude": 4.0,
+   "miou": 0.8972074225538078,
+   "seed": 4
+  },
+  {
+   "bf0": 0.07536848503266981,
+   "bf1": 0.10636681355417109,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "building",
+   "magnitude": 512.0,
+   "miou": 0.4720023343067964,
+   "seed": 4
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "building",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9693847220846131,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "building",
+   "magnitude": 0.05,
+   "miou": 0.9940153094465166,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9370670888581041,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "building",
+   "magnitude": 0.1,
+   "miou": 0.9876799458311893,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9168810607559865,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "building",
+   "magnitude": 0.15,
+   "miou": 0.9836658034990804,
+   "seed": 5
+  },
+  {
+   "bf0": 0.869746233148295,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9745548283944301,
+   "seed": 5
+  },
+  {
+   "bf0": 0.8268698060941829,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "building",
+   "magnitude": 0.35,
+   "miou": 0.9662991977138927,
+   "seed": 5
+  },
+  {
+   "bf0": 0.7517548195748888,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.951698238449784,
+   "seed": 5
+  },
+  {
+   "bf0": 0.618203426760424,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "building",
+   "magnitude": 0.75,
+   "miou": 0.9270514366707532,
+   "seed": 5
+  },
+  {
+   "bf0": 0.5083168316831683,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9074626230555003,
+   "seed": 5
+  },
+  {
+   "bf0": 0.2922392486406327,
+   "bf1": 0.7936724020451951,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "building",
+   "magnitude": 1.5,
+   "miou": 0.8688068436311098,
+   "seed": 5
+  },
+  {
+   "bf0": 0.12435643564356436,
+   "bf1": 0.5756434962381686,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.8338133283445225,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9216152019002375,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9845849839725731,
+   "seed": 5
+  },
+  {
+   "bf0": 0.8634378721714967,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9733214418629506,
+   "seed": 5
+  },
+  {
+   "bf0": 0.7387083993660856,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9497869183527,
+   "seed": 5
+  },
+  {
+   "bf0": 0.503170828378914,
+   "bf1": 0.911808125487742,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.9061979024905128,
+   "seed": 5
+  },
+  {
+   "bf0": 0.2772474144789181,
+   "bf1": 0.5775646937464756,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "building",
+   "magnitude": 4.0,
+   "miou": 0.8356468815307563,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9545589545589546,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9911212405591394,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9115727002967359,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9827254420599907,
+   "seed": 5
+  },
+  {
+   "bf0": 0.8310221870047544,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9671801181293591,
+   "seed": 5
+  },
+  {
+   "bf0": 0.6990079365079365,
+   "bf1": 0.9949409636649712,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.9416759385576208,
+   "seed": 5
+  },
+  {
+   "bf0": 0.41736722381564634,
+   "bf1": 0.8170256672686025,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "building",
+   "magnitude": 4.0,
+   "miou": 0.888040833620418,
+   "seed": 5
+  },
+  {
+   "bf0": 0.015841584158415842,
+   "bf1": 0.0401980198019802,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "building",
+   "magnitude": 512.0,
+   "miou": 0.47058342042134416,
+   "seed": 5
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "road",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9646623496762257,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "road",
+   "magnitude": 0.05,
+   "miou": 0.9905064817777678,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9467061435973354,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "road",
+   "magnitude": 0.1,
+   "miou": 0.9856815179255902,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9328151027207107,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "road",
+   "magnitude": 0.15,
+   "miou": 0.9820362608750873,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9150471960022211,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9774505797940622,
+   "seed": 0
+  },
+  {
+   "bf0": 0.8740288568257492,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "road",
+   "magnitude": 0.35,
+   "miou": 0.9667504643281182,
+   "seed": 0
+  },
+  {
+   "bf0": 0.8311111111111111,
+   "bf1": 0.9998150545589051,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9558695171116598,
+   "seed": 0
+  },
+  {
+   "bf0": 0.7489818585708996,
+   "bf1": 0.9996300406955235,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "road",
+   "magnitude": 0.75,
+   "miou": 0.9356902362089763,
+   "seed": 0
+  },
+  {
+   "bf0": 0.6662347278785634,
+   "bf1": 0.9991672064402702,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9160596842389048,
+   "seed": 0
+  },
+  {
+   "bf0": 0.5070422535211268,
+   "bf1": 0.9294822007285629,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "road",
+   "magnitude": 1.5,
+   "miou": 0.8789829268666264,
+   "seed": 0
+  },
+  {
+   "bf0": 0.38306152705707924,
+   "bf1": 0.829873980726464,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.8450112891555379,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9330249768732655,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9821115851617224,
+   "seed": 0
+  },
+  {
+   "bf0": 0.88736822637322,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.970226646059981,
+   "seed": 0
+  },
+  {
+   "bf0": 0.7725171074533014,
+   "bf1": 0.9999075358298659,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9413925657526028,
+   "seed": 0
+  },
+  {
+   "bf0": 0.582124041038913,
+   "bf1": 0.9588686169555813,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.8966425267738466,
+   "seed": 0
+  },
+  {
+   "bf0": 0.28679593721144964,
+   "bf1": 0.6698985369224079,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "road",
+   "magnitude": 4.0,
+   "miou": 0.8063592023434996,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9320999074930619,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9817975613541026,
+   "seed": 0
+  },
+  {
+   "bf0": 0.8909023668639053,
+   "bf1": 0.9999075358298659,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9710938291752567,
+   "seed": 0
+  },
+  {
+   "bf0": 0.8010364612252452,
+   "bf1": 0.9996300406955235,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9484395137161973,
+   "seed": 0
+  },
+  {
+   "bf0": 0.6083579881656804,
+   "bf1": 0.9876106351557506,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.9030263095076085,
+   "seed": 0
+  },
+  {
+   "bf0": 0.3563643081470534,
+   "bf1": 0.779234268461845,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "road",
+   "magnitude": 4.0,
+   "miou": 0.8247512009310607,
+   "seed": 0
+  },
+  {
+   "bf0": 0.03181061586831885,
+   "bf1": 0.07934159422970223,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "road",
+   "magnitude": 512.0,
+   "miou": 0.4773229200577217,
+   "seed": 0
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "road",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9679572763684912,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "road",
+   "magnitude": 0.05,
+   "miou": 0.9920816651640363,
+   "seed": 1
+  },
+  {
+   "bf0": 0.939893143365984,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "road",
+   "magnitude": 0.1,
+   "miou": 0.9852765768670556,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9214158504007123,
+   "bf1": 0.9998887281629019,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "road",
+   "magnitude": 0.15,
+   "miou": 0.9808571943737511,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8897550111358575,
+   "bf1": 0.9998887281629019,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9732057307042954,
+   "seed": 1
+  },
+  {
+   "bf0": 0.838400712774251,
+   "bf1": 0.9997774315602047,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "road",
+   "magnitude": 0.35,
+   "miou": 0.9612283458852449,
+   "seed": 1
+  },
+  {
+   "bf0": 0.7751419979953226,
+   "bf1": 0.99944339307581,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9466220818087225,
+   "seed": 1
+  },
+  {
+   "bf0": 0.6667410465246011,
+   "bf1": 0.9984399615596953,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "road",
+   "magnitude": 0.75,
+   "miou": 0.9227773822649279,
+   "seed": 1
+  },
+  {
+   "bf0": 0.5528545941123996,
+   "bf1": 0.9976589746359754,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.8987571688859313,
+   "seed": 1
+  },
+  {
+   "bf0": 0.36580738756835174,
+   "bf1": 0.8518019033516989,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "road",
+   "magnitude": 1.5,
+   "miou": 0.8548342376109651,
+   "seed": 1
+  },
+  {
+   "bf0": 0.2587709497206704,
+   "bf1": 0.6913975246054151,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.8154249692521418,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9477080551846907,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9871317269058865,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9017906795684574,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9761271312792242,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8129520418382108,
+   "bf1": 0.9997773820124666,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9554397377091908,
+   "seed": 1
+  },
+  {
+   "bf0": 0.6544322099877656,
+   "bf1": 0.9444999289995027,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.9185194253677353,
+   "seed": 1
+  },
+  {
+   "bf0": 0.443284079546717,
+   "bf1": 0.8304606338590522,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "road",
+   "magnitude": 4.0,
+   "miou": 0.8494456031136974,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9312263521032719,
+   "bf1": 0.9998887281629019,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9831584722142163,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8799109627156372,
+   "bf1": 0.9996661101836394,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9709275940426656,
+   "seed": 1
+  },
+  {
+   "bf0": 0.7555951453067586,
+   "bf1": 0.99899788442267,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9425123282536616,
+   "seed": 1
+  },
+  {
+   "bf0": 0.526409627813684,
+   "bf1": 0.9747040662905777,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.8928242035590013,
+   "seed": 1
+  },
+  {
+   "bf0": 0.25033437360677663,
+   "bf1": 0.6814515617418637,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "road",
+   "magnitude": 4.0,
+   "miou": 0.8090132379680548,
+   "seed": 1
+  },
+  {
+   "bf0": 0.02848242100578549,
+   "bf1": 0.08655985758789497,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "road",
+   "magnitude": 512.0,
+   "miou": 0.4929158822088222,
+   "seed": 1
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "road",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9760956175298804,
+   "bf1": 0.999913397419243,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "road",
+   "magnitude": 0.05,
+   "miou": 0.9943294395613957,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9386800623592586,
+   "bf1": 0.999913397419243,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "road",
+   "magnitude": 0.1,
+   "miou": 0.9855603756137462,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9088072122052705,
+   "bf1": 0.9999132471588444,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "road",
+   "magnitude": 0.15,
+   "miou": 0.9786068392963183,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8556075576356389,
+   "bf1": 0.9999132772526235,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9665933499578477,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8041970169961845,
+   "bf1": 0.9999131869085859,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "road",
+   "magnitude": 0.35,
+   "miou": 0.9551263264483723,
+   "seed": 2
+  },
+  {
+   "bf0": 0.7182377937733067,
+   "bf1": 0.9998265542847554,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9365712433485178,
+   "seed": 2
+  },
+  {
+   "bf0": 0.573707943114811,
+   "bf1": 0.9994799490114696,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "road",
+   "magnitude": 0.75,
+   "miou": 0.9066244660116449,
+   "seed": 2
+  },
+  {
+   "bf0": 0.4365561534455824,
+   "bf1": 0.9989593562595074,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.8799132365210494,
+   "seed": 2
+  },
+  {
+   "bf0": 0.22003997566698533,
+   "bf1": 0.7631892270698596,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "road",
+   "magnitude": 1.5,
+   "miou": 0.8295522428766227,
+   "seed": 2
+  },
+  {
+   "bf0": 0.12263002261262829,
+   "bf1": 0.5166999300301154,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.7839106186956168,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9215040720845608,
+   "bf1": 0.9999133373775891,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9815739032495124,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8434820268514508,
+   "bf1": 0.9999133824166305,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9637942721150812,
+   "seed": 2
+  },
+  {
+   "bf0": 0.6884365526201819,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9300929295590943,
+   "seed": 2
+  },
+  {
+   "bf0": 0.3980935875216638,
+   "bf1": 0.9066724592450108,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.8715793617496541,
+   "seed": 2
+  },
+  {
+   "bf0": 0.1736646177820102,
+   "bf1": 0.4268894461810079,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "road",
+   "magnitude": 4.0,
+   "miou": 0.7713196013966799,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9430527866863136,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9865859778948064,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8973047924430193,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9760033088875156,
+   "seed": 2
+  },
+  {
+   "bf0": 0.7989601386481802,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9539724464006141,
+   "seed": 2
+  },
+  {
+   "bf0": 0.5999826494317689,
+   "bf1": 0.9851657796541282,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.9121150364772559,
+   "seed": 2
+  },
+  {
+   "bf0": 0.3112306891164729,
+   "bf1": 0.7372857667118108,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "road",
+   "magnitude": 4.0,
+   "miou": 0.8359954897480305,
+   "seed": 2
+  },
+  {
+   "bf0": 0.03153153153153153,
+   "bf1": 0.07051282051282051,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "road",
+   "magnitude": 512.0,
+   "miou": 0.46799081324799074,
+   "seed": 2
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "road",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9702774760541127,
+   "bf1": 0.9999506489660959,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "road",
+   "magnitude": 0.05,
+   "miou": 0.9930021439883869,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9401599684013034,
+   "bf1": 0.9999506489660959,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "road",
+   "magnitude": 0.1,
+   "miou": 0.9859567464375298,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9040189592179324,
+   "bf1": 0.9999506489660959,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "road",
+   "magnitude": 0.15,
+   "miou": 0.9775717703348235,
+   "seed": 3
+  },
+  {
+   "bf0": 0.8549422336328626,
+   "bf1": 0.9999506489660959,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9664159992950678,
+   "seed": 3
+  },
+  {
+   "bf0": 0.7984982463073655,
+   "bf1": 0.9997531961103707,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "road",
+   "magnitude": 0.35,
+   "miou": 0.9538461349063847,
+   "seed": 3
+  },
+  {
+   "bf0": 0.7076133109509233,
+   "bf1": 0.9997531961103707,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9340585104482728,
+   "seed": 3
+  },
+  {
+   "bf0": 0.563775636273783,
+   "bf1": 0.9995062703663474,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "road",
+   "magnitude": 0.75,
+   "miou": 0.9041463393311913,
+   "seed": 3
+  },
+  {
+   "bf0": 0.41936758893280635,
+   "bf1": 0.9992098374012278,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.875495981489977,
+   "seed": 3
+  },
+  {
+   "bf0": 0.20751359367276323,
+   "bf1": 0.7397425873295428,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "road",
+   "magnitude": 1.5,
+   "miou": 0.822849895979836,
+   "seed": 3
+  },
+  {
+   "bf0": 0.11217726778118509,
+   "bf1": 0.476457218012732,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.775461895518941,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9284691711507134,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9831926239171052,
+   "seed": 3
+  },
+  {
+   "bf0": 0.8684873327077881,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9694208607492891,
+   "seed": 3
+  },
+  {
+   "bf0": 0.7268059052979805,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9379353482751961,
+   "seed": 3
+  },
+  {
+   "bf0": 0.4589920948616601,
+   "bf1": 0.945799923657444,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.8828405018633944,
+   "seed": 3
+  },
+  {
+   "bf0": 0.20643948761066322,
+   "bf1": 0.5390480947231604,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "road",
+   "magnitude": 4.0,
+   "miou": 0.7883845379074199,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9469581092416243,
+   "bf1": 0.9999506489660959,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9875350458029941,
+   "seed": 3
+  },
+  {
+   "bf0": 0.8875178915157198,
+   "bf1": 0.9997531961103707,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9738214249243051,
+   "seed": 3
+  },
+  {
+   "bf0": 0.803791843586452,
+   "bf1": 0.9996544404403417,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9548678375573352,
+   "seed": 3
+  },
+  {
+   "bf0": 0.6107269853812723,
+   "bf1": 0.9814300688483626,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.9136879654364902,
+   "seed": 3
+  },
+  {
+   "bf0": 0.3220833127439838,
+   "bf1": 0.7325684318550851,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "road",
+   "magnitude": 4.0,
+   "miou": 0.8377424408440552,
+   "seed": 3
+  },
+  {
+   "bf0": 0.05232759046255615,
+   "bf1": 0.13669348790138477,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "road",
+   "magnitude": 512.0,
+   "miou": 0.46075529124416903,
+   "seed": 3
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "road",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9665065722952477,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "road",
+   "magnitude": 0.05,
+   "miou": 0.9933377022249075,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9385820801213194,
+   "bf1": 0.9998104744456378,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "road",
+   "magnitude": 0.1,
+   "miou": 0.9878918853523737,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9041147841476518,
+   "bf1": 0.9998103546368292,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "road",
+   "magnitude": 0.15,
+   "miou": 0.9812366356965092,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8552648211351284,
+   "bf1": 0.9998103786107072,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9718958921722162,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8034112444725205,
+   "bf1": 0.9996210685865858,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "road",
+   "magnitude": 0.35,
+   "miou": 0.961959750918483,
+   "seed": 4
+  },
+  {
+   "bf0": 0.7129676440849343,
+   "bf1": 0.9995575500916504,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9452988739030248,
+   "seed": 4
+  },
+  {
+   "bf0": 0.5736316521299456,
+   "bf1": 0.9994309200126463,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "road",
+   "magnitude": 0.75,
+   "miou": 0.9204767633631007,
+   "seed": 4
+  },
+  {
+   "bf0": 0.43415065722952473,
+   "bf1": 0.9991779955738223,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.896552749736867,
+   "seed": 4
+  },
+  {
+   "bf0": 0.2498103666245259,
+   "bf1": 0.7738302637228864,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "road",
+   "magnitude": 1.5,
+   "miou": 0.8513528590786947,
+   "seed": 4
+  },
+  {
+   "bf0": 0.16396965865992413,
+   "bf1": 0.5250948090783564,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.8106383899864433,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9037598736176935,
+   "bf1": 0.9998104504959878,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9811362435566011,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8229870539943164,
+   "bf1": 0.999621307750568,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9656610958306999,
+   "seed": 4
+  },
+  {
+   "bf0": 0.6543708943911065,
+   "bf1": 0.9993684476443098,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9346403738308728,
+   "seed": 4
+  },
+  {
+   "bf0": 0.35269578408444474,
+   "bf1": 0.8623979884011675,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.8784512181486237,
+   "seed": 4
+  },
+  {
+   "bf0": 0.23306370070778562,
+   "bf1": 0.38428964094552176,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "road",
+   "magnitude": 4.0,
+   "miou": 0.7802188390894139,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9497439787597194,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9900410234677269,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9072634174094443,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9817931107772596,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8272721522990324,
+   "bf1": 0.9998735617650778,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9664566042099796,
+   "seed": 4
+  },
+  {
+   "bf0": 0.6667931688804555,
+   "bf1": 0.9922200698128975,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.9368035334681506,
+   "seed": 4
+  },
+  {
+   "bf0": 0.44589292494620936,
+   "bf1": 0.8393777907057807,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "road",
+   "magnitude": 4.0,
+   "miou": 0.8836569004438556,
+   "seed": 4
+  },
+  {
+   "bf0": 0.033118442674756665,
+   "bf1": 0.0875995449374289,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "road",
+   "magnitude": 512.0,
+   "miou": 0.4617464268933904,
+   "seed": 4
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "road",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9580246913580247,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "road",
+   "magnitude": 0.05,
+   "miou": 0.9905929856633432,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9366739288307915,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "road",
+   "magnitude": 0.1,
+   "miou": 0.9858169427862844,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9214674900108972,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "road",
+   "magnitude": 0.15,
+   "miou": 0.9824556963664155,
+   "seed": 5
+  },
+  {
+   "bf0": 0.8690026170398372,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9709712724394828,
+   "seed": 5
+  },
+  {
+   "bf0": 0.8127588461817918,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "road",
+   "magnitude": 0.35,
+   "miou": 0.9589398662952965,
+   "seed": 5
+  },
+  {
+   "bf0": 0.7420643567952351,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9440250521214928,
+   "seed": 5
+  },
+  {
+   "bf0": 0.610142400464981,
+   "bf1": 0.9998547988964716,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "road",
+   "magnitude": 0.75,
+   "miou": 0.9174300807695478,
+   "seed": 5
+  },
+  {
+   "bf0": 0.472560975609756,
+   "bf1": 0.9995644388438906,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.8908922497697297,
+   "seed": 5
+  },
+  {
+   "bf0": 0.3086087904104613,
+   "bf1": 0.7880854569705155,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "road",
+   "magnitude": 1.5,
+   "miou": 0.8456783000684291,
+   "seed": 5
+  },
+  {
+   "bf0": 0.238600058088876,
+   "bf1": 0.597371490625428,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.8018687567992464,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9288307915758897,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9840659871028886,
+   "seed": 5
+  },
+  {
+   "bf0": 0.8606932635709613,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9691421623570797,
+   "seed": 5
+  },
+  {
+   "bf0": 0.7289760348583879,
+   "bf1": 0.9997821614170396,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9412297693624545,
+   "seed": 5
+  },
+  {
+   "bf0": 0.4750852252121564,
+   "bf1": 0.9421910996093665,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.888798378714838,
+   "seed": 5
+  },
+  {
+   "bf0": 0.251088534107402,
+   "bf1": 0.635268514050621,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "road",
+   "magnitude": 4.0,
+   "miou": 0.8003133553073118,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9520905923344948,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9892255578082891,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9009152985616737,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9779143042460874,
+   "seed": 5
+  },
+  {
+   "bf0": 0.8110150403255104,
+   "bf1": 0.9999274047186932,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9586867847016678,
+   "seed": 5
+  },
+  {
+   "bf0": 0.615685989987666,
+   "bf1": 0.9864317853064275,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.9177049235072898,
+   "seed": 5
+  },
+  {
+   "bf0": 0.3912696686244652,
+   "bf1": 0.7753607895374665,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "road",
+   "magnitude": 4.0,
+   "miou": 0.8455680683077698,
+   "seed": 5
+  },
+  {
+   "bf0": 0.01916376306620209,
+   "bf1": 0.047764227642276426,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "road",
+   "magnitude": 512.0,
+   "miou": 0.45855023783962606,
+   "seed": 5
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "farmland",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9692627599243856,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "farmland",
+   "magnitude": 0.05,
+   "miou": 0.9924227226505472,
+   "seed": 0
+  },
+  {
+   "bf0": 0.948807138266097,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "farmland",
+   "magnitude": 0.1,
+   "miou": 0.9875157694880736,
+   "seed": 0
+  },
+  {
+   "bf0": 0.914846171290347,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "farmland",
+   "magnitude": 0.15,
+   "miou": 0.97947242652119,
+   "seed": 0
+  },
+  {
+   "bf0": 0.8655125491381916,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9681850134231336,
+   "seed": 0
+  },
+  {
+   "bf0": 0.8142603304222903,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "farmland",
+   "magnitude": 0.35,
+   "miou": 0.9567527367590627,
+   "seed": 0
+  },
+  {
+   "bf0": 0.7438756993800091,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.941291390857409,
+   "seed": 0
+  },
+  {
+   "bf0": 0.6257726697037863,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "farmland",
+   "magnitude": 0.75,
+   "miou": 0.916503206018761,
+   "seed": 0
+  },
+  {
+   "bf0": 0.5037440435670524,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.8918217285428485,
+   "seed": 0
+  },
+  {
+   "bf0": 0.25154997731740514,
+   "bf1": 0.8044002736977393,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "farmland",
+   "magnitude": 1.5,
+   "miou": 0.8445782427269585,
+   "seed": 0
+  },
+  {
+   "bf0": 0.07534194238557347,
+   "bf1": 0.6087953485002936,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.8043645288948257,
+   "seed": 0
+  },
+  {
+   "bf0": 0.930124399742882,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9832428902819863,
+   "seed": 0
+  },
+  {
+   "bf0": 0.8783753120036306,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9713519948215203,
+   "seed": 0
+  },
+  {
+   "bf0": 0.7433373712901272,
+   "bf1": 0.9999810903314865,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.9417824520330337,
+   "seed": 0
+  },
+  {
+   "bf0": 0.49755542922114837,
+   "bf1": 0.9002473980721042,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.8923062447436971,
+   "seed": 0
+  },
+  {
+   "bf0": 0.28013511461970547,
+   "bf1": 0.6497080823586389,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "farmland",
+   "magnitude": 4.0,
+   "miou": 0.8091677198463241,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9549253166950273,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9889851976468427,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9036978221415608,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9768874815015838,
+   "seed": 0
+  },
+  {
+   "bf0": 0.8223684210526315,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.9580291097232821,
+   "seed": 0
+  },
+  {
+   "bf0": 0.6454138067956209,
+   "bf1": 0.9782744274497469,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.9200739578020279,
+   "seed": 0
+  },
+  {
+   "bf0": 0.36826244516498186,
+   "bf1": 0.782589858268149,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "farmland",
+   "magnitude": 4.0,
+   "miou": 0.8516000086075313,
+   "seed": 0
+  },
+  {
+   "bf0": 0.2873458891158006,
+   "bf1": 0.5002647303532259,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "farmland",
+   "magnitude": 512.0,
+   "miou": 0.21234914456891713,
+   "seed": 0
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "farmland",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9757969973149794,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "farmland",
+   "magnitude": 0.05,
+   "miou": 0.9942195515831255,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9551522026848177,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "farmland",
+   "magnitude": 0.1,
+   "miou": 0.9893402767022685,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9338855478648965,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "farmland",
+   "magnitude": 0.15,
+   "miou": 0.9843106433824909,
+   "seed": 1
+  },
+  {
+   "bf0": 0.869517543859649,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9693316955229673,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8235805549255311,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "farmland",
+   "magnitude": 0.35,
+   "miou": 0.9589988251941775,
+   "seed": 1
+  },
+  {
+   "bf0": 0.7566045579953891,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9441041360082008,
+   "seed": 1
+  },
+  {
+   "bf0": 0.6453844409163076,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "farmland",
+   "magnitude": 0.75,
+   "miou": 0.9203487592660787,
+   "seed": 1
+  },
+  {
+   "bf0": 0.5036297640653358,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.8920492789667606,
+   "seed": 1
+  },
+  {
+   "bf0": 0.2633886390264183,
+   "bf1": 0.8131069138004516,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "farmland",
+   "magnitude": 1.5,
+   "miou": 0.8468678055027219,
+   "seed": 1
+  },
+  {
+   "bf0": 0.0663997844412795,
+   "bf1": 0.5960610947013092,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.804586663776055,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9457956651662442,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9871480882708663,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8881743209502913,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9736640142597432,
+   "seed": 1
+  },
+  {
+   "bf0": 0.7478988415234346,
+   "bf1": 0.9999621885279993,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.9427576453147644,
+   "seed": 1
+  },
+  {
+   "bf0": 0.5028805336567617,
+   "bf1": 0.8994289434999874,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.8931763532628555,
+   "seed": 1
+  },
+  {
+   "bf0": 0.2787096774193548,
+   "bf1": 0.6351434996803348,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "farmland",
+   "magnitude": 4.0,
+   "miou": 0.8095830648850516,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9515330233261502,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9884083696898862,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9063964917586571,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9778991150693381,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8160272160272161,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.9573313238582,
+   "seed": 1
+  },
+  {
+   "bf0": 0.6426923804121762,
+   "bf1": 0.9734354290483542,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.9206368841663564,
+   "seed": 1
+  },
+  {
+   "bf0": 0.3667161508888128,
+   "bf1": 0.7805582114433648,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "farmland",
+   "magnitude": 4.0,
+   "miou": 0.8539169759095913,
+   "seed": 1
+  },
+  {
+   "bf0": 0.28418027828191167,
+   "bf1": 0.5021173623714459,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "farmland",
+   "magnitude": 512.0,
+   "miou": 0.2008318690581854,
+   "seed": 1
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "farmland",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9745160314579553,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "farmland",
+   "magnitude": 0.05,
+   "miou": 0.9938927734373613,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9444087282078434,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "farmland",
+   "magnitude": 0.1,
+   "miou": 0.9867498701936952,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9192029944421338,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "farmland",
+   "magnitude": 0.15,
+   "miou": 0.9808441991478034,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8726935874168179,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9701489526227297,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8219550918575641,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "farmland",
+   "magnitude": 0.35,
+   "miou": 0.9586852232064617,
+   "seed": 2
+  },
+  {
+   "bf0": 0.7589245197398274,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9448287647903179,
+   "seed": 2
+  },
+  {
+   "bf0": 0.6439376749111262,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "farmland",
+   "magnitude": 0.75,
+   "miou": 0.9204767584817418,
+   "seed": 2
+  },
+  {
+   "bf0": 0.5037818621889418,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.8921534654731982,
+   "seed": 2
+  },
+  {
+   "bf0": 0.2667901981545908,
+   "bf1": 0.8142299508513136,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "farmland",
+   "magnitude": 1.5,
+   "miou": 0.8478202704731433,
+   "seed": 2
+  },
+  {
+   "bf0": 0.06862255673745248,
+   "bf1": 0.5919551712134313,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.8049438450562049,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9362144585601936,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9848435153812639,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8797791476004991,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.971744172610219,
+   "seed": 2
+  },
+  {
+   "bf0": 0.74997161348927,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.9432404070109126,
+   "seed": 2
+  },
+  {
+   "bf0": 0.5087553062462098,
+   "bf1": 0.903976942226042,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.8944862186854022,
+   "seed": 2
+  },
+  {
+   "bf0": 0.2764196781050714,
+   "bf1": 0.6314156513124712,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "farmland",
+   "magnitude": 4.0,
+   "miou": 0.8099303057879702,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9459336836931453,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9870107579035693,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9046377140265336,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9772639108706025,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8149478300317556,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.9569316078728388,
+   "seed": 2
+  },
+  {
+   "bf0": 0.6386567333509814,
+   "bf1": 0.9760616353242243,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.9192464941755988,
+   "seed": 2
+  },
+  {
+   "bf0": 0.3620479169845872,
+   "bf1": 0.7684289252900048,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "farmland",
+   "magnitude": 4.0,
+   "miou": 0.8532586580629413,
+   "seed": 2
+  },
+  {
+   "bf0": 0.3037591710158082,
+   "bf1": 0.5420164889191438,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "farmland",
+   "magnitude": 512.0,
+   "miou": 0.17182961572123695,
+   "seed": 2
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "farmland",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9705360178294866,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "farmland",
+   "magnitude": 0.05,
+   "miou": 0.9929085239490002,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9422299467261117,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "farmland",
+   "magnitude": 0.1,
+   "miou": 0.9861234374490928,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9163990782365607,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "farmland",
+   "magnitude": 0.15,
+   "miou": 0.9800275445507228,
+   "seed": 3
+  },
+  {
+   "bf0": 0.8705997884876868,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9692721923058254,
+   "seed": 3
+  },
+  {
+   "bf0": 0.8177661905841457,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "farmland",
+   "magnitude": 0.35,
+   "miou": 0.9573187529804681,
+   "seed": 3
+  },
+  {
+   "bf0": 0.7502173173589327,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9426577879848379,
+   "seed": 3
+  },
+  {
+   "bf0": 0.6433886014276543,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "farmland",
+   "magnitude": 0.75,
+   "miou": 0.9198655624668272,
+   "seed": 3
+  },
+  {
+   "bf0": 0.5038522547020168,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.8915914353240648,
+   "seed": 3
+  },
+  {
+   "bf0": 0.2595714123738614,
+   "bf1": 0.8139569651468582,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "farmland",
+   "magnitude": 1.5,
+   "miou": 0.845838770969422,
+   "seed": 3
+  },
+  {
+   "bf0": 0.07091787439613527,
+   "bf1": 0.5928442729796851,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.8040364855580726,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9316455696202532,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9837503575267228,
+   "seed": 3
+  },
+  {
+   "bf0": 0.8629645030809361,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.967902238708963,
+   "seed": 3
+  },
+  {
+   "bf0": 0.7477974817559647,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.9427000942530668,
+   "seed": 3
+  },
+  {
+   "bf0": 0.4962334860127948,
+   "bf1": 0.8947656005136918,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.8917603417168676,
+   "seed": 3
+  },
+  {
+   "bf0": 0.2817382071894433,
+   "bf1": 0.6354445311041385,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "farmland",
+   "magnitude": 4.0,
+   "miou": 0.8081054757852503,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9532371383243937,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.988845146643684,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9111648285239463,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9789663744476715,
+   "seed": 3
+  },
+  {
+   "bf0": 0.833081456853559,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.9611782026783768,
+   "seed": 3
+  },
+  {
+   "bf0": 0.6593356762271851,
+   "bf1": 0.9816914970323466,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.9236961592427729,
+   "seed": 3
+  },
+  {
+   "bf0": 0.3812104098298099,
+   "bf1": 0.7844262905250098,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "farmland",
+   "magnitude": 4.0,
+   "miou": 0.8572524496801526,
+   "seed": 3
+  },
+  {
+   "bf0": 0.28015711156431755,
+   "bf1": 0.5013596193065941,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "farmland",
+   "magnitude": 512.0,
+   "miou": 0.1778250771248527,
+   "seed": 3
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "farmland",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9685256555580746,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "farmland",
+   "magnitude": 0.05,
+   "miou": 0.9925239537573562,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9435352810007938,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "farmland",
+   "magnitude": 0.1,
+   "miou": 0.9865487935852878,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9236932612721569,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "farmland",
+   "magnitude": 0.15,
+   "miou": 0.9818752013132468,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8749102181227081,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9707157239978539,
+   "seed": 4
+  },
+  {
+   "bf0": 0.821023586332023,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "farmland",
+   "magnitude": 0.35,
+   "miou": 0.9584017503636548,
+   "seed": 4
+  },
+  {
+   "bf0": 0.7454662233640622,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9415796750245452,
+   "seed": 4
+  },
+  {
+   "bf0": 0.6329730955259976,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "farmland",
+   "magnitude": 0.75,
+   "miou": 0.9177593896559498,
+   "seed": 4
+  },
+  {
+   "bf0": 0.5036270213087501,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.8916565904520045,
+   "seed": 4
+  },
+  {
+   "bf0": 0.25351367689285176,
+   "bf1": 0.8040085924269167,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "farmland",
+   "magnitude": 1.5,
+   "miou": 0.844869280827463,
+   "seed": 4
+  },
+  {
+   "bf0": 0.07240165314556865,
+   "bf1": 0.6017918820328917,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.804096163724922,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9270533958553925,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9825750172758502,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8695767295835383,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.969421864519634,
+   "seed": 4
+  },
+  {
+   "bf0": 0.7462364777971102,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.9420509207149262,
+   "seed": 4
+  },
+  {
+   "bf0": 0.5004922750681611,
+   "bf1": 0.9028146151063482,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.8924145664356613,
+   "seed": 4
+  },
+  {
+   "bf0": 0.27792533009561393,
+   "bf1": 0.6418818350797973,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "farmland",
+   "magnitude": 4.0,
+   "miou": 0.8064305342510888,
+   "seed": 4
+  },
+  {
+   "bf0": 0.948909798586706,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9876896850421752,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8926222692569357,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9744775271154751,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8083827809063079,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.9551264816966393,
+   "seed": 4
+  },
+  {
+   "bf0": 0.6374149659863946,
+   "bf1": 0.9779289716945984,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.9183233534564582,
+   "seed": 4
+  },
+  {
+   "bf0": 0.35336456072203815,
+   "bf1": 0.7688636943897158,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "farmland",
+   "magnitude": 4.0,
+   "miou": 0.8505153901014915,
+   "seed": 4
+  },
+  {
+   "bf0": 0.34131781774217923,
+   "bf1": 0.5782454284418921,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "farmland",
+   "magnitude": 512.0,
+   "miou": 0.2466297858473249,
+   "seed": 4
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "farmland",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9714220911771377,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "farmland",
+   "magnitude": 0.05,
+   "miou": 0.9929256982222224,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9461052949846933,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "farmland",
+   "magnitude": 0.1,
+   "miou": 0.9868349043942015,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9278210263774469,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "farmland",
+   "magnitude": 0.15,
+   "miou": 0.9823637846623855,
+   "seed": 5
+  },
+  {
+   "bf0": 0.8727987302547049,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9697548956946995,
+   "seed": 5
+  },
+  {
+   "bf0": 0.8253458311285812,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "farmland",
+   "magnitude": 0.35,
+   "miou": 0.9590191863450037,
+   "seed": 5
+  },
+  {
+   "bf0": 0.7592060491493384,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9445604228690728,
+   "seed": 5
+  },
+  {
+   "bf0": 0.6423062381852551,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "farmland",
+   "magnitude": 0.75,
+   "miou": 0.9197020217196299,
+   "seed": 5
+  },
+  {
+   "bf0": 0.5038932567281524,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.8914189427130713,
+   "seed": 5
+  },
+  {
+   "bf0": 0.2669187145557656,
+   "bf1": 0.8198108498575161,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "farmland",
+   "magnitude": 1.5,
+   "miou": 0.8472179944480942,
+   "seed": 5
+  },
+  {
+   "bf0": 0.07022918524838097,
+   "bf1": 0.5873647304370881,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.803703007741797,
+   "seed": 5
+  },
+  {
+   "bf0": 0.935170484614803,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9842385032264666,
+   "seed": 5
+  },
+  {
+   "bf0": 0.875453720508167,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9704071561074208,
+   "seed": 5
+  },
+  {
+   "bf0": 0.7505295808745649,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.9429591746906227,
+   "seed": 5
+  },
+  {
+   "bf0": 0.5115107913669065,
+   "bf1": 0.9004360958227642,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.8941949738130605,
+   "seed": 5
+  },
+  {
+   "bf0": 0.29188327704625666,
+   "bf1": 0.6456754677047313,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "farmland",
+   "magnitude": 4.0,
+   "miou": 0.8099036779473755,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9494670799002192,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9878275542530087,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9049166698159556,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9774184433835214,
+   "seed": 5
+  },
+  {
+   "bf0": 0.8235560931357726,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.9586325956755244,
+   "seed": 5
+  },
+  {
+   "bf0": 0.6489603024574668,
+   "bf1": 0.9738941067438874,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.9203119625099984,
+   "seed": 5
+  },
+  {
+   "bf0": 0.377537780491528,
+   "bf1": 0.7830540910996012,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "farmland",
+   "magnitude": 4.0,
+   "miou": 0.8538494659109194,
+   "seed": 5
+  },
+  {
+   "bf0": 0.2958875113395827,
+   "bf1": 0.5170849712730572,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "farmland",
+   "magnitude": 512.0,
+   "miou": 0.14489342278992262,
+   "seed": 5
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "change",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9656287909421755,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "change",
+   "magnitude": 0.05,
+   "miou": 0.9956347155560992,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9334140435835351,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "change",
+   "magnitude": 0.1,
+   "miou": 0.9915630934813449,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9164311667339524,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "change",
+   "magnitude": 0.15,
+   "miou": 0.98943551579065,
+   "seed": 0
+  },
+  {
+   "bf0": 0.8731313131313131,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.983997681843876,
+   "seed": 0
+  },
+  {
+   "bf0": 0.817630408410837,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "change",
+   "magnitude": 0.35,
+   "miou": 0.9771731076213792,
+   "seed": 0
+  },
+  {
+   "bf0": 0.7361167409809485,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9672452820562891,
+   "seed": 0
+  },
+  {
+   "bf0": 0.6203554119547657,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "change",
+   "magnitude": 0.75,
+   "miou": 0.9533141074094189,
+   "seed": 0
+  },
+  {
+   "bf0": 0.49919093851132684,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9392943264134277,
+   "seed": 0
+  },
+  {
+   "bf0": 0.3117146331576814,
+   "bf1": 0.8036071771415955,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "change",
+   "magnitude": 1.5,
+   "miou": 0.910534400610598,
+   "seed": 0
+  },
+  {
+   "bf0": 0.22127831715210355,
+   "bf1": 0.6023364978559056,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.8858352646119558,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9289463060153411,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9910082819692987,
+   "seed": 0
+  },
+  {
+   "bf0": 0.8616504854368932,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9826326344336552,
+   "seed": 0
+  },
+  {
+   "bf0": 0.7301458670988654,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.966570627595329,
+   "seed": 0
+  },
+  {
+   "bf0": 0.4882591093117409,
+   "bf1": 0.9273270457927105,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.9361593102849608,
+   "seed": 0
+  },
+  {
+   "bf0": 0.27568006496142916,
+   "bf1": 0.5830300274904936,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "change",
+   "magnitude": 4.0,
+   "miou": 0.8802897228979087,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9458367016976557,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9931365215863108,
+   "seed": 0
+  },
+  {
+   "bf0": 0.9050121261115602,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9880212144501681,
+   "seed": 0
+  },
+  {
+   "bf0": 0.8016962843295637,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9752933519776968,
+   "seed": 0
+  },
+  {
+   "bf0": 0.622168284789644,
+   "bf1": 0.9957523860986702,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.9537456014967749,
+   "seed": 0
+  },
+  {
+   "bf0": 0.35313131313131313,
+   "bf1": 0.7965648601523285,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "change",
+   "magnitude": 4.0,
+   "miou": 0.9130740765512111,
+   "seed": 0
+  },
+  {
+   "bf0": 0.0,
+   "bf1": 0.0,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "change",
+   "magnitude": 512.0,
+   "miou": 0.4615058898925781,
+   "seed": 0
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "change",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9702127659574468,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "change",
+   "magnitude": 0.05,
+   "miou": 0.9958516552247395,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9473404255319149,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "change",
+   "magnitude": 0.1,
+   "miou": 0.9926868737536735,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9117490696438065,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "change",
+   "magnitude": 0.15,
+   "miou": 0.9877889177839663,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8621607237892496,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9809908775217593,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8109691160809371,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "change",
+   "magnitude": 0.35,
+   "miou": 0.9742061033098033,
+   "seed": 1
+  },
+  {
+   "bf0": 0.7420382165605095,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9648136999685151,
+   "seed": 1
+  },
+  {
+   "bf0": 0.6074468085106383,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "change",
+   "magnitude": 0.75,
+   "miou": 0.9474818741150066,
+   "seed": 1
+  },
+  {
+   "bf0": 0.49840425531914895,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9336399149785113,
+   "seed": 1
+  },
+  {
+   "bf0": 0.3057324840764331,
+   "bf1": 0.8059985095307539,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "change",
+   "magnitude": 1.5,
+   "miou": 0.9032330210655707,
+   "seed": 1
+  },
+  {
+   "bf0": 0.21010638297872344,
+   "bf1": 0.5898931373865665,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.8761457229204535,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9031399680681214,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9866268696563189,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8387440127727513,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9779174441726477,
+   "seed": 1
+  },
+  {
+   "bf0": 0.6879659211927582,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9578739619637144,
+   "seed": 1
+  },
+  {
+   "bf0": 0.4164004259850905,
+   "bf1": 0.8801916932907349,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.9205229836852126,
+   "seed": 1
+  },
+  {
+   "bf0": 0.2019230769230769,
+   "bf1": 0.5096034967008453,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "change",
+   "magnitude": 4.0,
+   "miou": 0.8534566606913219,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9547631718999466,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9937140083085827,
+   "seed": 1
+  },
+  {
+   "bf0": 0.9021796916533759,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.986355738352992,
+   "seed": 1
+  },
+  {
+   "bf0": 0.8076514346439958,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9736138665508887,
+   "seed": 1
+  },
+  {
+   "bf0": 0.601063829787234,
+   "bf1": 0.9970738296169758,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.946562508507045,
+   "seed": 1
+  },
+  {
+   "bf0": 0.29696647152740824,
+   "bf1": 0.7692891675076405,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "change",
+   "magnitude": 4.0,
+   "miou": 0.8992491263573891,
+   "seed": 1
+  },
+  {
+   "bf0": 0.0,
+   "bf1": 0.0,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "change",
+   "magnitude": 512.0,
+   "miou": 0.473663330078125,
+   "seed": 1
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "change",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9695992630124366,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "change",
+   "magnitude": 0.05,
+   "miou": 0.9954792156984447,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9405529953917051,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "change",
+   "magnitude": 0.1,
+   "miou": 0.9911867455859757,
+   "seed": 2
+  },
+  {
+   "bf0": 0.921343146274149,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "change",
+   "magnitude": 0.15,
+   "miou": 0.9883488778444656,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8835710998619419,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9828937262510241,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8223653934652555,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "change",
+   "magnitude": 0.35,
+   "miou": 0.9740764707166338,
+   "seed": 2
+  },
+  {
+   "bf0": 0.7571297148114076,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9648465934507942,
+   "seed": 2
+  },
+  {
+   "bf0": 0.6370745170193192,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "change",
+   "magnitude": 0.75,
+   "miou": 0.9479447723329201,
+   "seed": 2
+  },
+  {
+   "bf0": 0.5119815668202765,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9312036347820133,
+   "seed": 2
+  },
+  {
+   "bf0": 0.3311867525298988,
+   "bf1": 0.821751013487853,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "change",
+   "magnitude": 1.5,
+   "miou": 0.9008574111870663,
+   "seed": 2
+  },
+  {
+   "bf0": 0.22903225806451613,
+   "bf1": 0.6193544958305903,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.8719265791266249,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9305747126436781,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9897075936352102,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8587206626783249,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9792875608003376,
+   "seed": 2
+  },
+  {
+   "bf0": 0.7208121827411168,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9597904456104706,
+   "seed": 2
+  },
+  {
+   "bf0": 0.4900784494693124,
+   "bf1": 0.913930625548148,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.9253961224036478,
+   "seed": 2
+  },
+  {
+   "bf0": 0.2804990757855823,
+   "bf1": 0.5887256957391643,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "change",
+   "magnitude": 4.0,
+   "miou": 0.8614974077127464,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9424228466144633,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9914688103973249,
+   "seed": 2
+  },
+  {
+   "bf0": 0.9116022099447513,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9869666024419719,
+   "seed": 2
+  },
+  {
+   "bf0": 0.8054277828886844,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9716776525330122,
+   "seed": 2
+  },
+  {
+   "bf0": 0.6077348066298341,
+   "bf1": 0.9857274278705136,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.9440110850308921,
+   "seed": 2
+  },
+  {
+   "bf0": 0.3344066237350506,
+   "bf1": 0.728841462688881,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "change",
+   "magnitude": 4.0,
+   "miou": 0.8926876649646373,
+   "seed": 2
+  },
+  {
+   "bf0": 0.0,
+   "bf1": 0.0,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "change",
+   "magnitude": 512.0,
+   "miou": 0.47144317626953125,
+   "seed": 2
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "change",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9627945431996693,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "change",
+   "magnitude": 0.05,
+   "miou": 0.9948178559585207,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9401568303755674,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "change",
+   "magnitude": 0.1,
+   "miou": 0.9916822740112885,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9185950413223141,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "change",
+   "magnitude": 0.15,
+   "miou": 0.9887295430228442,
+   "seed": 3
+  },
+  {
+   "bf0": 0.8721555647496897,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.982427050309286,
+   "seed": 3
+  },
+  {
+   "bf0": 0.8182947019867549,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "change",
+   "magnitude": 0.35,
+   "miou": 0.9750893206726765,
+   "seed": 3
+  },
+  {
+   "bf0": 0.7492747617074181,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9660479769710539,
+   "seed": 3
+  },
+  {
+   "bf0": 0.6373035566583953,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "change",
+   "magnitude": 0.75,
+   "miou": 0.9512362180740244,
+   "seed": 3
+  },
+  {
+   "bf0": 0.5132231404958678,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9353127087899002,
+   "seed": 3
+  },
+  {
+   "bf0": 0.3116452548694571,
+   "bf1": 0.814547348357061,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "change",
+   "magnitude": 1.5,
+   "miou": 0.9058297991817557,
+   "seed": 3
+  },
+  {
+   "bf0": 0.2140495867768595,
+   "bf1": 0.6231404958677685,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.8790463036697178,
+   "seed": 3
+  },
+  {
+   "bf0": 0.926155115511551,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9897461978414506,
+   "seed": 3
+  },
+  {
+   "bf0": 0.8675496688741722,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9818149768390518,
+   "seed": 3
+  },
+  {
+   "bf0": 0.726934215970211,
+   "bf1": 0.9997928319867412,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9630168829877307,
+   "seed": 3
+  },
+  {
+   "bf0": 0.475103734439834,
+   "bf1": 0.9379646456302659,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.9290897342342205,
+   "seed": 3
+  },
+  {
+   "bf0": 0.22581984225819843,
+   "bf1": 0.5722225200055168,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "change",
+   "magnitude": 4.0,
+   "miou": 0.8678568484227167,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9496076001652208,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9929261140689116,
+   "seed": 3
+  },
+  {
+   "bf0": 0.9185277088502896,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9886626721571645,
+   "seed": 3
+  },
+  {
+   "bf0": 0.8257450331125827,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9761223594315089,
+   "seed": 3
+  },
+  {
+   "bf0": 0.6640463384360777,
+   "bf1": 0.9948271260738966,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.95473672479037,
+   "seed": 3
+  },
+  {
+   "bf0": 0.44086021505376344,
+   "bf1": 0.8426381308267045,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "change",
+   "magnitude": 4.0,
+   "miou": 0.917470412319735,
+   "seed": 3
+  },
+  {
+   "bf0": 0.009917355371900827,
+   "bf1": 0.021900826446280993,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "change",
+   "magnitude": 512.0,
+   "miou": 0.49118548969685644,
+   "seed": 3
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "change",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9788053949903661,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "change",
+   "magnitude": 0.05,
+   "miou": 0.9971023667473133,
+   "seed": 4
+  },
+  {
+   "bf0": 0.946987951807229,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "change",
+   "magnitude": 0.1,
+   "miou": 0.992726147504225,
+   "seed": 4
+  },
+  {
+   "bf0": 0.921077959576516,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "change",
+   "magnitude": 0.15,
+   "miou": 0.9891447903346269,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8847637415621987,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9843022090356082,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8209207037840444,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "change",
+   "magnitude": 0.35,
+   "miou": 0.9758698270671544,
+   "seed": 4
+  },
+  {
+   "bf0": 0.7414375301495416,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9654864634031066,
+   "seed": 4
+  },
+  {
+   "bf0": 0.6221899927483684,
+   "bf1": 0.9997589780670042,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "change",
+   "magnitude": 0.75,
+   "miou": 0.9503474237678244,
+   "seed": 4
+  },
+  {
+   "bf0": 0.500722891566265,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9348846213445081,
+   "seed": 4
+  },
+  {
+   "bf0": 0.32127351664254705,
+   "bf1": 0.8005286999512955,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "change",
+   "magnitude": 1.5,
+   "miou": 0.9050564936624739,
+   "seed": 4
+  },
+  {
+   "bf0": 0.2308433734939759,
+   "bf1": 0.6067466051656984,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.8788127341966825,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9264528574873402,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9899270135544651,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8527992277992278,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9801607907440033,
+   "seed": 4
+  },
+  {
+   "bf0": 0.7004586048756939,
+   "bf1": 0.9997581620314389,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9602421000338676,
+   "seed": 4
+  },
+  {
+   "bf0": 0.4486342760454436,
+   "bf1": 0.9064552134613199,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.9262260362084653,
+   "seed": 4
+  },
+  {
+   "bf0": 0.2480657640232108,
+   "bf1": 0.5398950977549377,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "change",
+   "magnitude": 4.0,
+   "miou": 0.8632748074439882,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9517839922854388,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.993373277387801,
+   "seed": 4
+  },
+  {
+   "bf0": 0.9012524084778419,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9864936326776618,
+   "seed": 4
+  },
+  {
+   "bf0": 0.8022216855831925,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9732635496063544,
+   "seed": 4
+  },
+  {
+   "bf0": 0.6130434782608696,
+   "bf1": 0.994445894910507,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.9489423305333642,
+   "seed": 4
+  },
+  {
+   "bf0": 0.3384838242394978,
+   "bf1": 0.784645222521315,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "change",
+   "magnitude": 4.0,
+   "miou": 0.9050991963936502,
+   "seed": 4
+  },
+  {
+   "bf0": 0.04819277108433735,
+   "bf1": 0.10602409638554217,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "change",
+   "magnitude": 512.0,
+   "miou": 0.5290092091175468,
+   "seed": 4
+  },
+  {
+   "bf0": 1.0,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.0,
+   "kind": "change",
+   "magnitude": 0.0,
+   "miou": 1.0,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9661458333333334,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.05000000000001137,
+   "kind": "change",
+   "magnitude": 0.05,
+   "miou": 0.9950926388890864,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9426784783741532,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.10000000000002274,
+   "kind": "change",
+   "magnitude": 0.1,
+   "miou": 0.9917213455263802,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9139280125195618,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.15,
+   "kind": "change",
+   "magnitude": 0.15,
+   "miou": 0.9876191841945041,
+   "seed": 5
+  },
+  {
+   "bf0": 0.8766267568974493,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.25,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9822778405427676,
+   "seed": 5
+  },
+  {
+   "bf0": 0.8302083333333334,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.35000000000002274,
+   "kind": "change",
+   "magnitude": 0.35,
+   "miou": 0.975733880930087,
+   "seed": 5
+  },
+  {
+   "bf0": 0.7497398543184183,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.5,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9645410027119973,
+   "seed": 5
+  },
+  {
+   "bf0": 0.6215512753774076,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 0.75,
+   "kind": "change",
+   "magnitude": 0.75,
+   "miou": 0.9471355878014394,
+   "seed": 5
+  },
+  {
+   "bf0": 0.5,
+   "bf1": 1.0,
+   "defect": "shift",
+   "drift_true": 1.0,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9312723856327634,
+   "seed": 5
+  },
+  {
+   "bf0": 0.30697190426638915,
+   "bf1": 0.8129509482817181,
+   "defect": "shift",
+   "drift_true": 1.5,
+   "kind": "change",
+   "magnitude": 1.5,
+   "miou": 0.9006867935719219,
+   "seed": 5
+  },
+  {
+   "bf0": 0.2067708333333333,
+   "bf1": 0.6020815311418686,
+   "defect": "shift",
+   "drift_true": 2.0,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.872095519165486,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9358706986444212,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.25,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9907508897585264,
+   "seed": 5
+  },
+  {
+   "bf0": 0.8854166666666666,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 0.5,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9834994414336707,
+   "seed": 5
+  },
+  {
+   "bf0": 0.7693110647181627,
+   "bf1": 1.0,
+   "defect": "scale",
+   "drift_true": 1.0,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9672664235608328,
+   "seed": 5
+  },
+  {
+   "bf0": 0.5446475195822453,
+   "bf1": 0.9389048706782007,
+   "defect": "scale",
+   "drift_true": 2.0,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.9362484909127714,
+   "seed": 5
+  },
+  {
+   "bf0": 0.3197278911564626,
+   "bf1": 0.6483487615606118,
+   "defect": "scale",
+   "drift_true": 4.0,
+   "kind": "change",
+   "magnitude": 4.0,
+   "miou": 0.8808973505421502,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9426485922836287,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.1768377164015359,
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9917248878394105,
+   "seed": 5
+  },
+  {
+   "bf0": 0.9026548672566371,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.3537974187879058,
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9859314254395077,
+   "seed": 5
+  },
+  {
+   "bf0": 0.8101199791340636,
+   "bf1": 1.0,
+   "defect": "rotate",
+   "drift_true": 0.7080824439332787,
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9730079953936126,
+   "seed": 5
+  },
+  {
+   "bf0": 0.6479166666666667,
+   "bf1": 0.9953122274550845,
+   "defect": "rotate",
+   "drift_true": 1.4181126093878345,
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.9505883484898785,
+   "seed": 5
+  },
+  {
+   "bf0": 0.36666666666666664,
+   "bf1": 0.832291340738423,
+   "defect": "rotate",
+   "drift_true": 2.843994421655192,
+   "kind": "change",
+   "magnitude": 4.0,
+   "miou": 0.9063411877911818,
+   "seed": 5
+  },
+  {
+   "bf0": 0.016666666666666666,
+   "bf1": 0.024479166666666666,
+   "defect": "flip",
+   "drift_true": 512.0,
+   "kind": "change",
+   "magnitude": 512.0,
+   "miou": 0.47759948352968407,
+   "seed": 5
+  }
+ ],
+ "training": [
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 0.0,
+   "miou": 0.9948526278834773,
+   "seed": 0
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.978904980415398,
+   "seed": 0
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9527468554746119,
+   "seed": 0
+  },
+  {
+   "bf1": 0.9918780217312702,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9067554727974496,
+   "seed": 0
+  },
+  {
+   "bf1": 0.5989140294352623,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.8315439091106787,
+   "seed": 0
+  },
+  {
+   "bf1": 0.0,
+   "defect": "flip",
+   "kind": "building",
+   "magnitude": 512.0,
+   "miou": 0.47788238525390625,
+   "seed": 0
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 0.0,
+   "miou": 0.9930211617956017,
+   "seed": 1
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9732444260397133,
+   "seed": 1
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9521710972367239,
+   "seed": 1
+  },
+  {
+   "bf1": 0.9875850365274057,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9106438020615231,
+   "seed": 1
+  },
+  {
+   "bf1": 0.5693432577782598,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.8346713334829616,
+   "seed": 1
+  },
+  {
+   "bf1": 0.0,
+   "defect": "flip",
+   "kind": "building",
+   "magnitude": 512.0,
+   "miou": 0.4690399169921875,
+   "seed": 1
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 0.0,
+   "miou": 0.9906156411422489,
+   "seed": 2
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 0.25,
+   "miou": 0.9813757254964512,
+   "seed": 2
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 0.5,
+   "miou": 0.9598620234495094,
+   "seed": 2
+  },
+  {
+   "bf1": 0.9863149028927218,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 1.0,
+   "miou": 0.9133432774502168,
+   "seed": 2
+  },
+  {
+   "bf1": 0.5698311016777744,
+   "defect": "shift",
+   "kind": "building",
+   "magnitude": 2.0,
+   "miou": 0.8403661750178364,
+   "seed": 2
+  },
+  {
+   "bf1": 0.0,
+   "defect": "flip",
+   "kind": "building",
+   "magnitude": 512.0,
+   "miou": 0.469757080078125,
+   "seed": 2
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 0.0,
+   "miou": 0.9937743137302351,
+   "seed": 0
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9760665480414225,
+   "seed": 0
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9538705108230979,
+   "seed": 0
+  },
+  {
+   "bf1": 0.9938337022656457,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9107321998714062,
+   "seed": 0
+  },
+  {
+   "bf1": 0.7474277602252554,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.8344745731772525,
+   "seed": 0
+  },
+  {
+   "bf1": 0.0,
+   "defect": "flip",
+   "kind": "road",
+   "magnitude": 512.0,
+   "miou": 0.4838695526123047,
+   "seed": 0
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 0.0,
+   "miou": 0.9895371643177373,
+   "seed": 1
+  },
+  {
+   "bf1": 0.9999252448232041,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.9771288894182,
+   "seed": 1
+  },
+  {
+   "bf1": 0.9999252448232041,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9573918803017194,
+   "seed": 1
+  },
+  {
+   "bf1": 0.9877632320324757,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.9009453769682798,
+   "seed": 1
+  },
+  {
+   "bf1": 0.6080449333322556,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.804902167836304,
+   "seed": 1
+  },
+  {
+   "bf1": 0.25876009539913036,
+   "defect": "flip",
+   "kind": "road",
+   "magnitude": 512.0,
+   "miou": 0.4713205247547216,
+   "seed": 1
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 0.0,
+   "miou": 0.9920505138283018,
+   "seed": 2
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 0.25,
+   "miou": 0.963426734598636,
+   "seed": 2
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 0.5,
+   "miou": 0.9280396462387366,
+   "seed": 2
+  },
+  {
+   "bf1": 0.9950053971220525,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 1.0,
+   "miou": 0.8692517490114622,
+   "seed": 2
+  },
+  {
+   "bf1": 0.5187595243346376,
+   "defect": "shift",
+   "kind": "road",
+   "magnitude": 2.0,
+   "miou": 0.7675053462439674,
+   "seed": 2
+  },
+  {
+   "bf1": 0.0,
+   "defect": "flip",
+   "kind": "road",
+   "magnitude": 512.0,
+   "miou": 0.48360633850097656,
+   "seed": 2
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 0.0,
+   "miou": 0.9855091046770419,
+   "seed": 0
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9640852695825762,
+   "seed": 0
+  },
+  {
+   "bf1": 0.999981098909407,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9398070960756343,
+   "seed": 0
+  },
+  {
+   "bf1": 0.982075223338535,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.8888495469570383,
+   "seed": 0
+  },
+  {
+   "bf1": 0.6249818899662165,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.806447337347555,
+   "seed": 0
+  },
+  {
+   "bf1": 0.7096813884750077,
+   "defect": "flip",
+   "kind": "farmland",
+   "magnitude": 512.0,
+   "miou": 0.3359812552668462,
+   "seed": 0
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 0.0,
+   "miou": 0.9882282339839905,
+   "seed": 1
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9693566655808021,
+   "seed": 1
+  },
+  {
+   "bf1": 0.9999621828083046,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9418905099358426,
+   "seed": 1
+  },
+  {
+   "bf1": 0.9877706500712705,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.8891660858172459,
+   "seed": 1
+  },
+  {
+   "bf1": 0.6160719227050602,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.8068065404534046,
+   "seed": 1
+  },
+  {
+   "bf1": 0.7079937862022543,
+   "defect": "flip",
+   "kind": "farmland",
+   "magnitude": 512.0,
+   "miou": 0.5536387321698643,
+   "seed": 1
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 0.0,
+   "miou": 0.98778597274807,
+   "seed": 2
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 0.25,
+   "miou": 0.9659879350274652,
+   "seed": 2
+  },
+  {
+   "bf1": 0.9999244142101286,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 0.5,
+   "miou": 0.9409196884085009,
+   "seed": 2
+  },
+  {
+   "bf1": 0.9815776949131483,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 1.0,
+   "miou": 0.8879906916227643,
+   "seed": 2
+  },
+  {
+   "bf1": 0.6124986280865286,
+   "defect": "shift",
+   "kind": "farmland",
+   "magnitude": 2.0,
+   "miou": 0.8060951142460493,
+   "seed": 2
+  },
+  {
+   "bf1": 0.7687575547877306,
+   "defect": "flip",
+   "kind": "farmland",
+   "magnitude": 512.0,
+   "miou": 0.34318612655395925,
+   "seed": 2
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 0.0,
+   "miou": 0.9927713677210854,
+   "seed": 0
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9857298199749145,
+   "seed": 0
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9650070430209812,
+   "seed": 0
+  },
+  {
+   "bf1": 0.9853121175030599,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9354992226816656,
+   "seed": 0
+  },
+  {
+   "bf1": 0.6147710909067622,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.8793996943509266,
+   "seed": 0
+  },
+  {
+   "bf1": 0.0,
+   "defect": "flip",
+   "kind": "change",
+   "magnitude": 512.0,
+   "miou": 0.4885444641113281,
+   "seed": 0
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 0.0,
+   "miou": 0.9916178560357909,
+   "seed": 1
+  },
+  {
+   "bf1": 0.9995505617977527,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9816185894874982,
+   "seed": 1
+  },
+  {
+   "bf1": 0.9995505617977527,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9661339480483763,
+   "seed": 1
+  },
+  {
+   "bf1": 0.9928521319983677,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.9346101860204324,
+   "seed": 1
+  },
+  {
+   "bf1": 0.6472581070556056,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.8772501679139714,
+   "seed": 1
+  },
+  {
+   "bf1": 0.0,
+   "defect": "flip",
+   "kind": "change",
+   "magnitude": 512.0,
+   "miou": 0.485107421875,
+   "seed": 1
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 0.0,
+   "miou": 0.9904046962345335,
+   "seed": 2
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 0.25,
+   "miou": 0.9770463802964262,
+   "seed": 2
+  },
+  {
+   "bf1": 1.0,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 0.5,
+   "miou": 0.9564786258787437,
+   "seed": 2
+  },
+  {
+   "bf1": 0.9889838210764949,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 1.0,
+   "miou": 0.927963103483624,
+   "seed": 2
+  },
+  {
+   "bf1": 0.6118483995797456,
+   "defect": "shift",
+   "kind": "change",
+   "magnitude": 2.0,
+   "miou": 0.8655583509990024,
+   "seed": 2
+  },
+  {
+   "bf1": 0.0,
+   "defect": "flip",
+   "kind": "change",
+   "magnitude": 512.0,
+   "miou": 0.4892253875732422,
+   "seed": 2
+  }
+ ]
+}
