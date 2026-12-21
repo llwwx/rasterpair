@@ -62,6 +62,16 @@ class Affine(NamedTuple):
         ia, ib, id_, ie = self.e / det, -self.b / det, -self.d / det, self.a / det
         return Affine(ia, ib, -(ia * self.c + ib * self.f), id_, ie, -(id_ * self.c + ie * self.f))
 
+    def mapping_from(self, other: Affine) -> Affine:
+        """Map other's pixels to self's, subtracting origins in map space first.
+
+        Equivalent to self.inverse() * other, without cancellation between
+        large projected-coordinate origins (e.g. UTM northings in millions).
+        """
+        linear_inv = Affine(self.a, self.b, 0, self.d, self.e, 0).inverse()
+        return linear_inv * Affine(other.a, other.b, other.c - self.c,
+                                   other.d, other.e, other.f - self.f)
+
     @property
     def pixel_size(self) -> tuple[float, float]:
         return (math.hypot(self.a, self.d), math.hypot(self.b, self.e))

@@ -1,6 +1,6 @@
 """rasterpair: pre-training raster–label alignment and batch pairing auditor (stdlib only)."""
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 from .audit import (  # noqa: E402
     ALL_RULES,

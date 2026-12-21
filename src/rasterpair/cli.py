@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from collections import Counter
 from pathlib import Path
@@ -35,7 +36,9 @@ def _svg(img, lbl, rep, path: Path) -> None:
     from .svg import render_pair_svg
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render_pair_svg(img, lbl, rep), encoding="utf-8")
+    svg = render_pair_svg(img, lbl, rep)
+    with path.open("x", encoding="utf-8") as out:
+        out.write(svg)
 
 
 def cmd_check(a, th: Thresholds) -> list[str]:
@@ -55,13 +58,17 @@ def cmd_batch(a, th: Thresholds) -> list[str]:
     if not iroot.is_dir() or not lroot.is_dir():
         raise ValueError("--images and --labels must be directories")
     images = scan(iroot, a.image_glob)
-    pairing = pair_files(images, scan(lroot, a.label_glob), iroot, lroot, ROLE_TOKENS | {t.lower() for t in a.strip_token})
+    labels = scan(lroot, a.label_glob)
+    if not images and not labels:
+        raise ValueError("no raster files matched either glob")
+    pairing = pair_files(images, labels, iroot, lroot, ROLE_TOKENS | {t.lower() for t in a.strip_token})
     rasters, reports = {}, []
     for ip, lp in pairing.pairs:
         rasters[ip], rasters[lp] = open_raster(ip), open_raster(lp)
         reports.append(audit_pair(rasters[ip], rasters[lp], th).to_dict())
         if a.svg_dir:
-            _svg(rasters[ip], rasters[lp], reports[-1], Path(a.svg_dir) / (Path(ip).stem + ".svg"))
+            _svg(rasters[ip], rasters[lp], reports[-1], Path(a.svg_dir) /
+                 Path(str(Path(ip).relative_to(iroot)) + ".svg"))
     img_paths = [p.as_posix() for p in images if p.as_posix() in rasters]
     dupes = geometric_duplicates([rasters[p] for p in img_paths], [split_of(Path(p).relative_to(iroot)) for p in img_paths])
     cross = pairing.cross_split + dupes
@@ -105,14 +112,14 @@ def build_parser() -> argparse.ArgumentParser:
     c = sub.add_parser("check", help="audit one image–label pair")
     c.add_argument("image")
     c.add_argument("label")
-    c.add_argument("--svg", help="write a physical-space overlay SVG")
+    c.add_argument("--svg", help="write a new physical-space overlay SVG (no overwrite)")
     b = sub.add_parser("batch", help="pair and audit two directory trees")
     b.add_argument("--images", required=True)
     b.add_argument("--labels", required=True)
     b.add_argument("--image-glob", default="**/*")
     b.add_argument("--label-glob", default="**/*")
     b.add_argument("--strip-token", action="append", default=[], help="extra stem token to ignore (repeatable)")
-    b.add_argument("--svg-dir")
+    b.add_argument("--svg-dir", help="write new overlays under the relative image paths")
     i = sub.add_parser("info", help="print parsed georeferencing of one raster")
     i.add_argument("path")
     for sp, fn in ((c, cmd_check), (b, cmd_batch), (i, cmd_info)):
@@ -126,8 +133,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     a = build_parser().parse_args(argv)
-    th = Thresholds(a.drift_warn, a.drift_fail, a.valid_warn, a.valid_fail)
     try:
+        th = Thresholds(a.drift_warn, a.drift_fail, a.valid_warn, a.valid_fail)
+        if not (math.isfinite(th.drift_fail) and 0 <= th.drift_warn <= th.drift_fail):
+            raise ValueError("require finite 0 <= drift-warn <= drift-fail")
+        if not 0 <= th.valid_fail <= th.valid_warn <= 1:
+            raise ValueError("require 0 <= valid-fail <= valid-warn <= 1")
         verdicts = a.func(a, th)
     except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)

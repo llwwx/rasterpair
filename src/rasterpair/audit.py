@@ -93,7 +93,7 @@ def _area(poly) -> float:
 
 def intersect_valid(aff_a: Affine, spans_a, aff_b: Affine, spans_b) -> float:
     """Exact physical area of the intersection of two row-span valid regions (A mapped into B's pixel space)."""
-    to_b = aff_b.inverse() * aff_a
+    to_b = aff_b.mapping_from(aff_a)
     total = 0.0
     for r, s in enumerate(spans_a):
         if s is None:
@@ -132,9 +132,9 @@ def audit_pair(image: GeoRaster, label: GeoRaster, thresholds: Thresholds | None
         elif None in (image.crs, label.crs):
             rep.add("CRS", INFO, "CRS unknown on at least one side (not verifiable)")
     A, B = image.affine, label.affine
-    M = A.inverse() * B  # label pixel -> image pixel
+    M = A.mapping_from(B)  # label pixel -> image pixel
     drifts = corner_drifts(M, label.width, label.height)
-    dmax = max(max(abs(dx), abs(dy)) for dx, dy in drifts + corner_drifts(M.inverse(), image.width, image.height))
+    dmax = max(max(abs(dx), abs(dy)) for dx, dy in drifts + corner_drifts(B.mapping_from(A), image.width, image.height))
     sx, sy = M.pixel_size
     m.update(offset_px=[M.c, M.f], corner_drift_px=[list(d) for d in drifts], drift_max_px=dmax, scale=[sx, sy],
              rotation_deg=math.degrees(math.atan2(M.d, M.a)), flip=M.determinant < 0)

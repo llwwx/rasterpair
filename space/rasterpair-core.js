@@ -27,6 +27,9 @@
       const ia = m[4] / d, ib = -m[1] / d, id = -m[3] / d, ie = m[0] / d;
       return [ia, ib, -(ia * m[2] + ib * m[5]), id, ie, -(id * m[2] + ie * m[5])];
     },
+    // Subtract origins in map space before applying the inverse linear part.
+    mappingFrom: (m, o) => A.mul(A.inv([m[0], m[1], 0, m[3], m[4], 0]),
+      [o[0], o[1], o[2] - m[2], o[3], o[4], o[5] - m[5]]),
     pixelSize: (m) => [Math.hypot(m[0], m[3]), Math.hypot(m[1], m[4])],
   };
   const HALF = [1, 0, -0.5, 0, 1, -0.5];
@@ -399,7 +402,7 @@
   }
 
   function intersectValid(aa, sa, ab, sb) {
-    const toB = A.mul(A.inv(ab), aa);
+    const toB = A.mappingFrom(ab, aa);
     let total = 0;
     sa.forEach((s, r) => {
       if (!s) return;
@@ -431,9 +434,9 @@
     }
     if (img.crs !== null && lbl.crs !== null && img.crs !== lbl.crs) add("CRS", "FAIL", `CRS differs: EPSG:${img.crs} vs EPSG:${lbl.crs}`);
     else if (img.crs === null || lbl.crs === null) add("CRS", "INFO", "CRS unknown on at least one side (not verifiable)");
-    const M = A.mul(A.inv(img.affine), lbl.affine);
+    const M = A.mappingFrom(img.affine, lbl.affine);
     const drifts = cornerDrifts(M, lbl.width, lbl.height);
-    const dmax = Math.max(...drifts.concat(cornerDrifts(A.inv(M), img.width, img.height)).map(([x, y]) => Math.max(Math.abs(x), Math.abs(y))));
+    const dmax = Math.max(...drifts.concat(cornerDrifts(A.mappingFrom(lbl.affine, img.affine), img.width, img.height)).map(([x, y]) => Math.max(Math.abs(x), Math.abs(y))));
     const [sx, sy] = A.pixelSize(M);
     Object.assign(m, { offset_px: [M[2], M[5]], corner_drift_px: drifts, drift_max_px: dmax, scale: [sx, sy],
       rotation_deg: (Math.atan2(M[3], M[0]) * 180) / Math.PI, flip: A.det(M) < 0 });

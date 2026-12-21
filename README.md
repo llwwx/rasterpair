@@ -33,6 +33,8 @@ rasterpair info label.tif                            # parsed georeferencing
 
 Exit codes: `0` no FAIL, `1` at least one FAIL (with `--strict` also WARN), `2` usage or unreadable input — so a training script can gate on it:
 
+An empty result from both raster globs is a usage error, not a successful audit. Thresholds must satisfy finite `0 <= drift-warn <= drift-fail` and `0 <= valid-fail <= valid-warn <= 1`. SVG exports never overwrite an existing file; batch `--svg-dir` preserves the image-relative directory and extension (e.g. `train/tile.tif.svg`) to prevent cross-split report collisions.
+
 ```bash
 rasterpair batch --images data/images --labels data/labels || exit 1
 ```
@@ -72,6 +74,8 @@ Three mechanisms, each kept because the ablation shows it is the only thing catc
 - **M3 · deterministic bipartite pairing.** Paths are grouped by `(split, normalised stem)`; any group with more than one file on a side is a collision instead of a silent last-write-wins, and stems or footprints present in several splits are reported as leakage.
 
 Nothing is resampled. The SVG overlay draws every vertex as `affine(i, j)` of an integer lattice point of its own raster; a test inverts every vertex back to pixel space and checks it is integral.
+
+Version 0.2.1 computes relative affine translations by subtracting map origins before inversion, reducing numerical cancellation for large projected coordinates. Verdicts and thresholds are unchanged; sub-micropixel report values may differ from the frozen v1 reference. Python and browser kernels use the same formula.
 
 ## Evidence
 

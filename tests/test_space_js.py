@@ -9,12 +9,14 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+import numpy as np
 import pytest
 from helpers import close, general_grid, north_up_grid, raster_data, tiff_layout, write_encoded
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
 import rasterpair as rp
+from tools.tiffgen import Geo, write_tiff
 
 ROOT = Path(__file__).resolve().parents[1]
 NODE = shutil.which("node")
@@ -79,6 +81,18 @@ def test_examples_audit_identically():
         lbl = next(p for p in d.iterdir() if "_label." in p.name and p.suffix in (".tif", ".png"))
         pairs.append((img.as_posix(), lbl.as_posix()))
     compare_pairs(pairs)
+
+
+def test_large_coordinate_relative_transform_identical(tmp_path):
+    from rasterpair.raster import Affine
+
+    a = Affine(0.29981724810572874, -0.010469849010750291, 100000.0,
+               0.010469849010750291, 0.29981724810572874, 4876436.0)
+    b = a * Affine(0.984375, 0, 1, 0, 0.984375, 1)
+    data = np.ones((2, 2), dtype=np.uint8)
+    first = write_tiff(tmp_path / "a.tif", data, geo=Geo(matrix=tuple(a)))
+    second = write_tiff(tmp_path / "b.tif", data, geo=Geo(matrix=tuple(b)))
+    compare_pairs([(first.as_posix(), second.as_posix()), (second.as_posix(), first.as_posix())])
 
 
 def test_batch_pairing_identical():

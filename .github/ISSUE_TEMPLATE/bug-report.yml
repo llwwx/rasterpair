@@ -1,0 +1,51 @@
+name: Bug report / 问题反馈
+description: Report a reproducible rasterpair issue with a minimal example / 提交可复现问题
+title: '[Bug]: '
+body:
+- type: markdown
+  attributes:
+    value: 'Please use a **minimal, synthetic or public** example. Remove secrets, private paths, personal
+      data and unpublished research.
+
+
+      请使用最小合成或公开示例，删除密钥、私有路径、个人信息和未公开研究数据。'
+- type: input
+  id: environment
+  attributes:
+    label: Environment / 运行环境
+    description: Version and installation method / 版本与安装方式。
+    placeholder: Python and optional fixture-generation library versions; OS
+  validations:
+    required: true
+- type: textarea
+  id: reproduction
+  attributes:
+    label: Reproduction / 复现步骤
+    description: 'Synthetic image/label pair, split layout, CRS, affine transform, shapes and exact command;
+      describe expected alignment or pairing result.
+
+      合成影像/标签对、划分结构、坐标系、仿射变换、形状及命令；描述预期对齐/配对结果。'
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: Expected behavior / 预期行为
+    description: Describe the expected result. / 描述正确行为。
+  validations:
+    required: true
+- type: textarea
+  id: actual
+  attributes:
+    label: Actual behavior / 实际行为
+    description: Include the exact error, relevant output or screenshots with sensitive data removed.
+      / 附脱敏后的准确错误、输出或截图。
+  validations:
+    required: true
+- type: textarea
+  id: context
+  attributes:
+    label: Additional context / 补充信息
+    description: 'Optional: related issues, regression range or additional observation. / 可选：相关 issue、回归版本或其他现象。'
+  validations:
+    required: false

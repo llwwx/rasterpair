@@ -49,7 +49,7 @@ def test_i2_half_pixel_equivalence(grid, w, h):
         A, P = rp.open_raster(pa), rp.open_raster(pp)
     assert A.raw_affine == P.raw_affine  # identical numbers on disk
     assert close(list(P.affine), list(A.affine * HALF), 1e-15)
-    M = A.affine.inverse() * P.affine
+    M = A.affine.mapping_from(P.affine)
     # float64 cancellation bound: composing through map coordinates costs ~eps * |origin| / pixel size
     tol = 16 * 2.2e-16 * max(abs(c), abs(f)) / min(a, -e)
     assert abs(M.c + 0.5) <= tol and abs(M.f + 0.5) <= tol, (M.c, M.f, tol)
@@ -58,8 +58,8 @@ def test_i2_half_pixel_equivalence(grid, w, h):
 
 
 def _drift(A, B, wa, ha, wb, hb):
-    M = A.inverse() * B
-    return max(max(abs(x), abs(y)) for x, y in corner_drifts(M, wb, hb) + corner_drifts(M.inverse(), wa, ha)), M
+    M = A.mapping_from(B)
+    return max(max(abs(x), abs(y)) for x, y in corner_drifts(M, wb, hb) + corner_drifts(B.mapping_from(A), wa, ha)), M
 
 
 # I3 — role swap: Δmax identical, offset maps by the inverse linear part, valid intersection area identical
@@ -81,6 +81,20 @@ def test_i3_role_swap_symmetry(ga, t, wa, ha, seed):
     spans_b = [None if rng.random() < 0.1 else tuple(sorted((rng.randrange(wb), rng.randrange(wb)))) for _ in range(hb)]
     i1, i2 = intersect_valid(A, spans_a, B, spans_b), intersect_valid(B, spans_b, A, spans_a)
     assert abs(i1 - i2) <= 1e-7 * max(1.0, abs(i1)) * (1 + abs(A.determinant))
+
+
+def test_projected_coordinate_relative_transform_precision():
+    # Previously the relative transform lost ~1.9e-9 pixels under role swap
+    # when inverting and summing two ~4.9 million metre map origins.
+    A = Affine(0.29981724810572874, -0.010469849010750291, 100000.0,
+               0.010469849010750291, 0.29981724810572874, 4876436.0)
+    B = A * Affine(0.984375, 0, 1, 0, 0.984375, 1)
+    d1, forward = _drift(A, B, 1, 1, 1, 1)
+    d2, reverse = _drift(B, A, 1, 1, 1, 1)
+    assert abs(d1 - d2) <= 1e-12
+    assert close([forward.c, forward.f], [1.0, 1.0], 1e-8)
+    ident = forward * reverse
+    assert close(list(ident), [1, 0, 0, 0, 1, 0], 1e-12)
 
 
 # I4 — the drift field is affine, so the maximum over the whole grid is attained at a corner
