@@ -1,51 +1,66 @@
 # rasterpair
 
-**遥感影像与标签训练前配对与亚像元对齐体检工具。**
-运行时零第三方依赖（只用 Python 标准库），不依赖 GDAL，不做任何重采样。
+[![CI](https://github.com/llwwx/rasterpair/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/rasterpair/actions/workflows/ci.yml) [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab.svg)](pyproject.toml) [![Zero dependencies](https://img.shields.io/badge/runtime%20deps-0-009E73.svg)](pyproject.toml) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[English](README.md) · [消融实验报告](docs/ablation.md) · [技术报告](docs/technical_report.md) · [形式化不变量](docs/formal_invariants.md) · [静态演示页](space/)
+**在遥感模型开始训练之前，发现影像与标签的空间错位、错误配对和划分泄漏。**
 
-遥感分割、变化检测和定量反演训练里最容易静默翻车的两件事，`rasterpair` 在第一个 epoch 之前给出答案：
+[English](README.md) · **简体中文** · [技术报告](docs/technical_report.md) · [消融实验](docs/ablation.md) · [形式化不变量](docs/formal_invariants.md) · [离线演示](space/index.html)
 
-1. **整批目录配对对不对？** 孤儿影像、孤儿标签、多对一词干碰撞（两个产品映射到同一个标签名），以及同一切片同时出现在 `train` 和 `val`——按文件名查，也按完全相同的地理足迹查。
-2. **两个都是 `512 × 512` 的数组，是否逐像元覆盖同一块地面？** 原点偏移多少像元；`PixelIsArea` 与 `PixelIsPoint` 混用造成的半像元错位；0.4 % 分辨率差在图幅远角累积成的数像元漂移；旋转与南北翻转；数值相同而投影带不同的 CRS 错配；标签有多少落在影像的 NoData 黑边上。
+两张同为 `512 × 512` 的影像和标签，不一定覆盖同一片地面。rasterpair 检查真实地理网格及有效区，而非仅看数组尺寸；同时检查训练集、验证集和测试集的文件配对。纯 Python 标准库，无 GDAL、无运行时第三方依赖、不重采样。
 
-形状检查看不见的 0.5 像元平移，在 512² 场景上让评估上限掉 **约 4.9 个 mIoU 点**，用错位标签训练后平均掉 **约 4.0 点**（四类场景 2.9–4.6 点）；1 像元容差的边界 F1 对它完全无反应（见[技术报告第 2 节](docs/technical_report.md#2-静默错位的代价)）。
+## 60 秒上手
 
-## 安装
+Python 3.9 及以上，直接从本仓库安装：
 
 ```bash
-pip install rasterpair          # 或在仓库内 pip install -e .
+git clone https://github.com/llwwx/rasterpair.git
+cd rasterpair
+python -m pip install .
+rasterpair check examples/broken/half_pixel_area_point/building_img.tif examples/broken/half_pixel_area_point/building_label.tif
 ```
 
-需要 Python ≥ 3.9。核心包只导入标准库，由 `tests/test_contracts.py` 的 AST 扫描强制保证。
-
-## 快速上手
-
-```bash
-rasterpair check image.tif label.tif                 # 单对体检，终端表格
-rasterpair check image.tif label.tif --svg pair.svg  # 同时导出物理坐标叠加图
-rasterpair batch --images data/images --labels data/labels --json > audit.json
-rasterpair info label.tif                            # 查看解析出的地理参考
-```
-
-退出码：`0` 无 FAIL，`1` 至少一个 FAIL（加 `--strict` 时 WARN 也算），`2` 参数错误或文件不可读。训练脚本可以直接用它拦截：
-
-若两个文件匹配规则均未找到栅格，返回用法错误，不把空审计视为成功。漂移阈值要求有限且满足 `0 <= drift-warn <= drift-fail`，有效区阈值满足 `0 <= valid-fail <= valid-warn <= 1`。SVG 导出拒绝覆盖任何已有文件；批量 `--svg-dir` 保留影像相对目录与扩展名（如 `train/tile.tif.svg`），避免不同划分的同名影像相互覆盖报告。
-
-```bash
-rasterpair batch --images data/images --labels data/labels || exit 1
-```
+这是一个有意设置的故障样例。两份栅格的原始 tiepoint 相同，仅像元锚点语义不同。实际输出：
 
 ```text
-$ rasterpair check examples/broken/half_pixel_area_point/building_img.tif examples/broken/half_pixel_area_point/building_label.tif
-verdict  image             label               offset(px)     drift  validIoU  codes
--------  ----------------  ------------------  -------------  -----  --------  -----
 FAIL     building_img.tif  building_label.tif  -0.500,-0.500  0.500  0.996     DRIFT
   [FAIL] DRIFT: max corner drift 0.500 px (origin offset (-0.500, -0.500) px, anchor area/point)
 ```
 
-两个文件的 tiepoint 与像元尺寸数值完全一样，只有 `GTRasterTypeGeoKey` 不同。
+退出码为 `1`（检出故障），不是安装失败。想验证正常样例：
+
+```bash
+rasterpair check examples/healthy/building_area/building_img.tif examples/healthy/building_area/building_label.tif
+```
+
+## 用于自己的数据
+
+```bash
+# 单对体检与可编辑 SVG 网格叠加图
+rasterpair check image.tif label.tif --svg pair.svg
+
+# 递归扫描、配对、检查并输出 JSON
+rasterpair batch --images data/images --labels data/labels --strict --json > audit.json
+
+# 读取单个栅格的地理参考
+rasterpair info label.tif
+```
+
+| 退出码 | 含义 |
+|---|---|
+| `0` | 无 FAIL；未启用严格模式时允许 WARN |
+| `1` | 存在 FAIL（启用 `--strict` 后 WARN 同样触发） |
+| `2` | 参数错误、无匹配栅格、输入不可读或导出失败 |
+
+CLI 阈值须满足有限的 `0 <= drift-warn <= drift-fail` 与 `0 <= valid-fail <= valid-warn <= 1`。SVG 导出拒绝覆盖已有文件；批量 `--svg-dir` 保留相对路径及扩展名，例如 `train/tile.tif.svg`，避免不同划分的同名报告相互覆盖。
+
+## 为什么值得检查
+
+- **网格一致性**：半像元偏移、分辨率漂移、旋转、翻转、CRS 不一致与 NoData 区域。
+- **配对完整性**：影像或标签缺失、多对一名称碰撞。
+- **划分完整性**：同一归一化名称或相同地理足迹跨越 train / val / test。
+- **适合自动化**：离线运行、确定性判定、JSON 报告和训练脚本退出码。
+
+在项目的 512² 合成场景损失研究中，0.5 像元偏移对应约 4.9 个 mIoU 点的评估上限损失、约 4.0 点的训练后损失（不同场景 2.9–4.6 点）；1 像元容差的边界 F1 未识别该偏移。详见[技术报告中的损失研究](docs/technical_report.md#2-静默错位的代价)。
 
 ## 检查项
 
@@ -118,6 +133,12 @@ ruff check .
 python benchmarks/run_all.py --skip-damage
 ```
 
+## 适用边界
+
+工具只检查已提供的空间元数据、同一网格和可读取的 NoData 信息，不估计图像内容配准，也不执行重投影、重采样或自动修正。CRS 缺失只能报告未验证；它不能替代独立的地理空间数据质量评估。脚印检测针对相同 CRS、尺寸与仿射参数的重复切片，不保证检出所有部分重叠或近似重复。
+
+遇到问题，请在 [GitHub Issues](https://github.com/llwwx/rasterpair/issues) 提供最小复现（文件格式、栅格元数据、命令、退出码；不要公开私密数据）。新增检查项应满足 [AGENTS.md](AGENTS.md) 中的消融和不变量要求。
+
 ## 许可
 
-MIT
+[MIT License](LICENSE)。

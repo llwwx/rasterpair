@@ -1,53 +1,66 @@
 # rasterpair
 
-[![CI](https://github.com/llwwx/rasterpair/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/rasterpair/actions/workflows/ci.yml)
+[![CI](https://github.com/llwwx/rasterpair/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/rasterpair/actions/workflows/ci.yml) [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab.svg)](pyproject.toml) [![Zero Dependencies](https://img.shields.io/badge/runtime%20deps-0-009E73.svg)](pyproject.toml) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Pre-training raster–label alignment & batch pairing auditor for remote-sensing datasets.**
-Zero runtime dependencies (Python standard library only), no GDAL, no resampling.
+**Catch raster–label misalignment, broken pairs, and split leakage before training starts.**
 
-[中文说明](README.zh-CN.md) · [ablation report](docs/ablation.md) · [technical report](docs/technical_report.md) · [formal invariants](docs/formal_invariants.md) · [static demo](space/)
+**English** · [简体中文](README.zh-CN.md) · [Technical report](docs/technical_report.md) · [Ablations](docs/ablation.md) · [Formal invariants](docs/formal_invariants.md) · [Offline demo](space/index.html)
 
-Two things break segmentation, change-detection and retrieval training silently, and `rasterpair` answers both before the first epoch:
+Two `512 × 512` rasters can still describe different ground footprints. rasterpair audits the actual geospatial grid and valid area, not just array shapes. It also checks batch image–label pairing across train, validation, and test splits. Python standard library only; no GDAL, no resampling.
 
-1. **Is the directory paired correctly?** Orphan images, orphan labels, many-to-one stem collisions (two products mapped onto one label) and the same tile leaking across `train`/`val` — by name and by identical footprint.
-2. **Do two `512 × 512` arrays cover the same ground, pixel for pixel?** Grid offset in pixels, the classic half-pixel shift from mixing `PixelIsArea` and `PixelIsPoint`, drift that accumulates toward the far corners from a 0.4 % resolution mismatch, a rotation or a north–south flip, CRS mismatches with identical numbers, and how much of the label falls on NoData collars.
+## Quick start
 
-A 0.5-pixel shift that no shape check sees costs **≈ 4.9 mIoU points** of evaluation ceiling and **≈ 4.0 points** (2.9–4.6 across scene types) after training on 512² scenes; boundary F1 at 1-pixel tolerance does not register it at all ([damage study](docs/technical_report.md#2-静默错位的代价)).
-
-## Install
+Python 3.9 or later. Install directly from this repository:
 
 ```bash
-pip install rasterpair          # or: pip install -e .  from a clone
+git clone https://github.com/llwwx/rasterpair.git
+cd rasterpair
+python -m pip install .
+rasterpair check examples/broken/half_pixel_area_point/building_img.tif examples/broken/half_pixel_area_point/building_label.tif
 ```
 
-Python ≥ 3.9. The package imports nothing outside the standard library (enforced by `tests/test_contracts.py`).
-
-## Quickstart
-
-```bash
-rasterpair check image.tif label.tif                 # one pair, table output
-rasterpair check image.tif label.tif --svg pair.svg  # + physical-space overlay
-rasterpair batch --images data/images --labels data/labels --json > audit.json
-rasterpair info label.tif                            # parsed georeferencing
-```
-
-Exit codes: `0` no FAIL, `1` at least one FAIL (with `--strict` also WARN), `2` usage or unreadable input — so a training script can gate on it:
-
-An empty result from both raster globs is a usage error, not a successful audit. Thresholds must satisfy finite `0 <= drift-warn <= drift-fail` and `0 <= valid-fail <= valid-warn <= 1`. SVG exports never overwrite an existing file; batch `--svg-dir` preserves the image-relative directory and extension (e.g. `train/tile.tif.svg`) to prevent cross-split report collisions.
-
-```bash
-rasterpair batch --images data/images --labels data/labels || exit 1
-```
+The bundled intentionally broken fixture has identical raw tiepoints but different pixel-anchor semantics. Actual output excerpt:
 
 ```text
-$ rasterpair check examples/broken/half_pixel_area_point/building_img.tif examples/broken/half_pixel_area_point/building_label.tif
-verdict  image             label               offset(px)     drift  validIoU  codes
--------  ----------------  ------------------  -------------  -----  --------  -----
 FAIL     building_img.tif  building_label.tif  -0.500,-0.500  0.500  0.996     DRIFT
   [FAIL] DRIFT: max corner drift 0.500 px (origin offset (-0.500, -0.500) px, anchor area/point)
 ```
 
-Both files carry identical tiepoint and pixel-scale numbers; only `GTRasterTypeGeoKey` differs.
+Exit code `1` is the expected detection, not an installation failure. Check a healthy example:
+
+```bash
+rasterpair check examples/healthy/building_area/building_img.tif examples/healthy/building_area/building_label.tif
+```
+
+## Use it on your data
+
+```bash
+# Audit a pair and export an editable SVG grid overlay
+rasterpair check image.tif label.tif --svg pair.svg
+
+# Recursively pair and audit a dataset; emit JSON
+rasterpair batch --images data/images --labels data/labels --strict --json > audit.json
+
+# Inspect raster georeferencing
+rasterpair info label.tif
+```
+
+| Exit code | Meaning |
+|---|---|
+| `0` | No FAIL; WARN is allowed unless strict mode is enabled |
+| `1` | FAIL detected; WARN also fails with `--strict` |
+| `2` | Invalid arguments, no matched rasters, unreadable input, or failed export |
+
+CLI thresholds require finite `0 <= drift-warn <= drift-fail` and `0 <= valid-fail <= valid-warn <= 1`. SVG exports never overwrite existing files. Batch `--svg-dir` preserves image-relative directories and extensions (e.g. `train/tile.tif.svg`) to prevent report collisions.
+
+## Why it matters
+
+- **Grid alignment:** half-pixel offsets, resolution drift, rotation, axis inversion, CRS, and NoData overlap.
+- **Pair integrity:** missing images/labels and many-to-one naming collisions.
+- **Split integrity:** identical normalized stems or footprints appearing across train / val / test.
+- **Automation:** offline inspection, deterministic checks, JSON reports and CI-friendly exit codes.
+
+In this project's 512² synthetic-scene damage study, a half-pixel shift costs about 4.9 mIoU points of evaluation ceiling and about 4.0 points after training (2.9–4.6 across scene types); boundary F1 with a one-pixel tolerance misses the shift. See the [damage study](docs/technical_report.md#2-静默错位的代价).
 
 ## What is checked
 
@@ -129,6 +142,12 @@ scripts/          example, figure and doc-table generators
 tests/            Hypothesis invariants, v1↔v2 and Python↔JS equivalence, CLI and repo contracts
 ```
 
+## Scope & contribution
+
+rasterpair checks available georeferencing and readable NoData information. It does not estimate alignment from image content, reproject rasters, resample or repair data. Missing CRS is reported as unknown rather than verified; identical-footprint screening does not guarantee detection of partially overlapping or near-duplicate tiles.
+
+Report a reproducible case on [GitHub Issues](https://github.com/llwwx/rasterpair/issues) with the command, file format, permitted metadata, and observed exit code. New diagnostic rules must meet the ablation and invariance requirements in [AGENTS.md](AGENTS.md).
+
 ## License
 
-MIT
+[MIT License](LICENSE).
