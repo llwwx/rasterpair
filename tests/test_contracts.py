@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import ast
+import pkgutil
 import re
 import struct
 import sys
+import sysconfig
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -26,8 +28,23 @@ HEADER_BYTE_CAP = 64 * 1024
 
 
 # ---- zero third-party runtime dependencies
+def _stdlib_names_39():
+    # Python 3.9 predates sys.stdlib_module_names. Enumerate only the
+    # interpreter's stdlib directories, never sys.path or site-packages.
+    root = Path(sysconfig.get_path("stdlib"))
+    paths = [root, root / "lib-dynload", Path(sys.base_prefix) / "DLLs"]
+    return set(sys.builtin_module_names) | {m.name for m in pkgutil.iter_modules(map(str, paths))}
+
+
+def test_stdlib_fallback_excludes_third_party():
+    allowed = _stdlib_names_39()
+    assert {"argparse", "array", "math", "re", "struct", "xml", "zlib"} <= allowed
+    assert "numpy" not in allowed
+    assert "rasterpair" not in allowed
+
+
 def test_core_imports_only_stdlib():
-    allowed = set(sys.stdlib_module_names) | {"__future__"}
+    allowed = set(getattr(sys, "stdlib_module_names", _stdlib_names_39())) | {"__future__"}
     for py in SRC.glob("*.py"):
         for node in ast.walk(ast.parse(py.read_text(encoding="utf-8"))):
             if isinstance(node, ast.Import):
