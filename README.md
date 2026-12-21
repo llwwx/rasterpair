@@ -1,5 +1,7 @@
 # rasterpair
 
+[![CI](https://github.com/llwwx/rasterpair/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/rasterpair/actions/workflows/ci.yml)
+
 **Pre-training raster–label alignment & batch pairing auditor for remote-sensing datasets.**
 Zero runtime dependencies (Python standard library only), no GDAL, no resampling.
 

@@ -10,7 +10,11 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import numpy as np
-import tomllib
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python < 3.11
+    import tomli as tomllib
 
 import rasterpair as rp
 from rasterpair.svg import render_pair_svg

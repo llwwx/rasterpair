@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ version = "0.2.0"
 description = "Pre-training raster–label alignment & batch pairing auditor for remote-sensing datasets (zero dependencies)."
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = []
 classifiers = [
   "Programming Language :: Python :: 3",
@@ -17,7 +18,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "hypothesis", "ruff", "numpy", "matplotlib", "pillow"]
+dev = ["pytest", "hypothesis", "ruff", "numpy", "matplotlib", "pillow", "tomli>=2; python_version < '3.11'"]
 
 [project.scripts]
 rasterpair = "rasterpair.cli:main"
