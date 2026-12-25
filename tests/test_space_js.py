@@ -27,7 +27,9 @@ FIELDS = ("width", "height", "bands", "dtype", "crs", "raster_type", "nodata", "
 def run_js(req: dict) -> dict:
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as fh:
         json.dump(req, fh)
-    r = subprocess.run([NODE, str(ROOT / "tests" / "js_bridge.cjs"), fh.name], capture_output=True, text=True, timeout=600)
+    r = subprocess.run(
+        [NODE, str(ROOT / "tests" / "js_bridge.cjs"), fh.name], capture_output=True, text=True, timeout=600
+    )
     Path(fh.name).unlink()
     assert r.returncode == 0, r.stderr
     return json.loads(r.stdout, parse_constant=float)
@@ -64,8 +66,7 @@ def compare_pairs(pairs: list[tuple[str, str]]) -> None:
 
 
 def example_files():
-    return sorted(p.as_posix() for p in (ROOT / "examples").rglob("*")
-                  if p.suffix.lower() in (".tif", ".png", ".hdr"))
+    return sorted(p.as_posix() for p in (ROOT / "examples").rglob("*") if p.suffix.lower() in (".tif", ".png", ".hdr"))
 
 
 def test_examples_parse_identically():
@@ -86,8 +87,9 @@ def test_examples_audit_identically():
 def test_large_coordinate_relative_transform_identical(tmp_path):
     from rasterpair.raster import Affine
 
-    a = Affine(0.29981724810572874, -0.010469849010750291, 100000.0,
-               0.010469849010750291, 0.29981724810572874, 4876436.0)
+    a = Affine(
+        0.29981724810572874, -0.010469849010750291, 100000.0, 0.010469849010750291, 0.29981724810572874, 4876436.0
+    )
     b = a * Affine(0.984375, 0, 1, 0, 0.984375, 1)
     data = np.ones((2, 2), dtype=np.uint8)
     first = write_tiff(tmp_path / "a.tif", data, geo=Geo(matrix=tuple(a)))
@@ -107,9 +109,18 @@ def test_batch_pairing_identical():
 
 
 @settings(max_examples=25, deadline=None, suppress_health_check=[HealthCheck.too_slow, HealthCheck.data_too_large])
-@given(items=st.lists(st.tuples(raster_data(), north_up_grid(), tiff_layout(),
-                                st.sampled_from(["area_tp", "point_tp", "norastertype", "matrix", "matrix_point", "tfw", "envi"])),
-                      min_size=4, max_size=4))
+@given(
+    items=st.lists(
+        st.tuples(
+            raster_data(),
+            north_up_grid(),
+            tiff_layout(),
+            st.sampled_from(["area_tp", "point_tp", "norastertype", "matrix", "matrix_point", "tfw", "envi"]),
+        ),
+        min_size=4,
+        max_size=4,
+    )
+)
 def test_random_rasters_js_equivalent(items):
     with tempfile.TemporaryDirectory() as d:
         paths = []
@@ -122,8 +133,13 @@ def test_random_rasters_js_equivalent(items):
 
 
 @settings(max_examples=15, deadline=None, suppress_health_check=[HealthCheck.too_slow, HealthCheck.data_too_large])
-@given(a=raster_data(max_side=12), b=raster_data(max_side=12), ga=general_grid(),
-       shift=st.sampled_from([0.0, 0.04, 0.5, 3.0]), seed=st.integers(0, 99))
+@given(
+    a=raster_data(max_side=12),
+    b=raster_data(max_side=12),
+    ga=general_grid(),
+    shift=st.sampled_from([0.0, 0.04, 0.5, 3.0]),
+    seed=st.integers(0, 99),
+)
 def test_random_pairs_js_equivalent(a, b, ga, shift, seed):
     rnd = random.Random(seed)
     gb = (ga[0], ga[1], ga[2] + shift * ga[0], ga[3], ga[4] * rnd.choice([1.0, 1.0, 1.003]), ga[5])
@@ -131,6 +147,12 @@ def test_random_pairs_js_equivalent(a, b, ga, shift, seed):
         (Path(d) / "i").mkdir()
         (Path(d) / "l").mkdir()
         pi = write_encoded(Path(d) / "i" / "x", *a, ga, "matrix", {"compression": rnd.choice([1, 8])})
-        pl = write_encoded(Path(d) / "l" / "x", *b, gb, rnd.choice(["matrix", "matrix_point"]), {"byteorder": ">"},
-                           epsg=rnd.choice([32650, 32650, 32651]))
+        pl = write_encoded(
+            Path(d) / "l" / "x",
+            *b,
+            gb,
+            rnd.choice(["matrix", "matrix_point"]),
+            {"byteorder": ">"},
+            epsg=rnd.choice([32650, 32650, 32651]),
+        )
         compare_pairs([(pi.as_posix(), pl.as_posix())])

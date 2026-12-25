@@ -22,11 +22,37 @@ AREA, POINT = "area", "point"
 RASTER_EXT = {".tif", ".tiff", ".gtif", ".png", ".jpg", ".jpeg", ".hdr"}
 WORLD_EXT = {".tif": ".tfw", ".tiff": ".tfw", ".jpg": ".jgw", ".jpeg": ".jgw", ".png": ".pgw"}
 # (bits, SampleFormat) -> array typecode; ENVI data type -> (bits, SampleFormat)
-TYPECODE = {(8, 1): "B", (8, 2): "b", (16, 1): "H", (16, 2): "h", (32, 1): "I", (32, 2): "i",
-            (32, 3): "f", (64, 3): "d", (64, 1): "Q", (64, 2): "q"}
+TYPECODE = {
+    (8, 1): "B",
+    (8, 2): "b",
+    (16, 1): "H",
+    (16, 2): "h",
+    (32, 1): "I",
+    (32, 2): "i",
+    (32, 3): "f",
+    (64, 3): "d",
+    (64, 1): "Q",
+    (64, 2): "q",
+}
 ENVI_TYPE = {1: (8, 1), 2: (16, 2), 3: (32, 2), 4: (32, 3), 5: (64, 3), 12: (16, 1), 13: (32, 1)}
-TIFF_TYPE = {1: "B", 2: "s", 3: "H", 4: "I", 5: "II", 6: "b", 7: "B", 8: "h", 9: "i", 10: "ii", 11: "f",
-             12: "d", 13: "I", 16: "Q", 17: "q", 18: "Q"}
+TIFF_TYPE = {
+    1: "B",
+    2: "s",
+    3: "H",
+    4: "I",
+    5: "II",
+    6: "b",
+    7: "B",
+    8: "h",
+    9: "i",
+    10: "ii",
+    11: "f",
+    12: "d",
+    13: "I",
+    16: "Q",
+    17: "q",
+    18: "Q",
+}
 META_TAGS = (256, 257, 258, 259, 277, 278, 284, 317, 322, 323, 339, 33550, 33922, 34264, 34735, 34736, 34737, 42113)
 assert all(array(c).itemsize * 8 == b for (b, _), c in TYPECODE.items())
 
@@ -48,8 +74,14 @@ class Affine(NamedTuple):
 
     def __mul__(self, o: Affine) -> Affine:  # (self * o)(p) == self(o(p))
         a, b, c, d, e, f = self
-        return Affine(a * o.a + b * o.d, a * o.b + b * o.e, a * o.c + b * o.f + c,
-                      d * o.a + e * o.d, d * o.b + e * o.e, d * o.c + e * o.f + f)
+        return Affine(
+            a * o.a + b * o.d,
+            a * o.b + b * o.e,
+            a * o.c + b * o.f + c,
+            d * o.a + e * o.d,
+            d * o.b + e * o.e,
+            d * o.c + e * o.f + f,
+        )
 
     @property
     def determinant(self) -> float:
@@ -69,8 +101,7 @@ class Affine(NamedTuple):
         large projected-coordinate origins (e.g. UTM northings in millions).
         """
         linear_inv = Affine(self.a, self.b, 0, self.d, self.e, 0).inverse()
-        return linear_inv * Affine(other.a, other.b, other.c - self.c,
-                                   other.d, other.e, other.f - self.f)
+        return linear_inv * Affine(other.a, other.b, other.c - self.c, other.d, other.e, other.f - self.f)
 
     @property
     def pixel_size(self) -> tuple[float, float]:
@@ -134,7 +165,7 @@ def normalize(raw: Affine | None, raster_type: str | None) -> Affine | None:
 
 def world_file_for(path: Path) -> Path | None:
     ext = path.suffix.lower()
-    cands = ([path.with_suffix(WORLD_EXT[ext])] if ext in WORLD_EXT else [])
+    cands = [path.with_suffix(WORLD_EXT[ext])] if ext in WORLD_EXT else []
     cands += ([path.with_suffix(ext[:2] + ext[-1] + "w")] if len(ext) == 4 else []) + [path.with_suffix(".wld")]
     for c in cands:
         for cc in (c, c.with_suffix(c.suffix.upper())):
@@ -181,12 +212,16 @@ def _tiff_ifd(f: _File) -> tuple[str, bool, dict[int, tuple[int, int, int | byte
     raw = f.at(ifd + csize, n * esize)
     entries = {}
     for k in range(n):
-        e = raw[k * esize:(k + 1) * esize]
-        tag, typ, count = struct.unpack(bo + efmt, e[:esize - inline])
+        e = raw[k * esize : (k + 1) * esize]
+        tag, typ, count = struct.unpack(bo + efmt, e[: esize - inline])
         if typ not in TIFF_TYPE:
             continue
         size = struct.calcsize(TIFF_TYPE[typ]) * count
-        val = e[esize - inline:esize - inline + size] if size <= inline else struct.unpack(bo + ("Q" if big else "I"), e[esize - inline:])[0]
+        val = (
+            e[esize - inline : esize - inline + size]
+            if size <= inline
+            else struct.unpack(bo + ("Q" if big else "I"), e[esize - inline :])[0]
+        )
         if not isinstance(val, bytes) and val + size > f.size:
             raise TiffError(f"tag {tag} points outside file")
         entries[tag] = (typ, count, val)
@@ -217,15 +252,15 @@ def _geokeys(t: dict[int, list]) -> dict[int, object]:
         base = 4 + 4 * k
         if base + 3 >= len(d):
             break
-        key, loc, count, val = d[base:base + 4]
+        key, loc, count, val = d[base : base + 4]
         if loc == 0:
             out[key] = val
         elif loc == 34736:
-            out[key] = doubles[val:val + count] if count > 1 else (doubles[val] if val < len(doubles) else None)
+            out[key] = doubles[val : val + count] if count > 1 else (doubles[val] if val < len(doubles) else None)
         elif loc == 34737:
-            out[key] = ascii_[val:val + count].rstrip("|")
+            out[key] = ascii_[val : val + count].rstrip("|")
         elif loc == 34735:
-            out[key] = d[val:val + count]
+            out[key] = d[val : val + count]
     return out
 
 
@@ -263,7 +298,9 @@ def _open_tiff(p: Path) -> GeoRaster:
         w_raw = read_world(wf)
         if raw is None:
             raw, rt, source = w_raw, POINT, "worldfile"
-        elif any(abs(x - y) > 1e-9 * max(1.0, abs(x), abs(y)) for x, y in zip(normalize(raw, rt), normalize(w_raw, POINT))):
+        elif any(
+            abs(x - y) > 1e-9 * max(1.0, abs(x), abs(y)) for x, y in zip(normalize(raw, rt), normalize(w_raw, POINT))
+        ):
             notes.append("world file disagrees with internal GeoTIFF tags (internal tags used)")
     nodata = None
     if 42113 in t:
@@ -273,11 +310,37 @@ def _open_tiff(p: Path) -> GeoRaster:
             pass
     crs = next((v for v in (keys.get(3072), keys.get(2048)) if isinstance(v, int) and 0 < v < 32767), None)
     tiled = 324 in entries
-    layout = {"kind": "tiff", "bo": bo, "entries": entries, "spp": spp, "bits": bits, "sfmt": sfmt,
-              "compression": first(259, 1), "predictor": first(317, 1), "planar": first(284, 1), "tiled": tiled,
-              "tile": (first(322, 0), first(323, 0)), "rps": first(278, h)}
-    return GeoRaster(str(p), "bigtiff" if big else "tiff", w, h, spp, f"{ {1: 'u', 2: 'i', 3: 'f'}.get(sfmt, 'u')}{bits}",
-                     crs, rt, raw, normalize(raw, rt), nodata, source, notes, header_bytes, layout)
+    layout = {
+        "kind": "tiff",
+        "bo": bo,
+        "entries": entries,
+        "spp": spp,
+        "bits": bits,
+        "sfmt": sfmt,
+        "compression": first(259, 1),
+        "predictor": first(317, 1),
+        "planar": first(284, 1),
+        "tiled": tiled,
+        "tile": (first(322, 0), first(323, 0)),
+        "rps": first(278, h),
+    }
+    return GeoRaster(
+        str(p),
+        "bigtiff" if big else "tiff",
+        w,
+        h,
+        spp,
+        f"{ {1: 'u', 2: 'i', 3: 'f'}.get(sfmt, 'u') }{bits}",
+        crs,
+        rt,
+        raw,
+        normalize(raw, rt),
+        nodata,
+        source,
+        notes,
+        header_bytes,
+        layout,
+    )
 
 
 # ------------------------------------------------------------------------------------------- others
@@ -329,19 +392,50 @@ def _open_envi(p: Path) -> GeoRaster:
     text = p.read_text(encoding="latin-1")
     if not text.lstrip().upper().startswith("ENVI"):
         raise ValueError("not an ENVI header")
-    fld = {m.group(1).strip().lower(): m.group(2).strip()
-           for m in re.finditer(r"^\s*([A-Za-z][^=\n]*?)\s*=\s*(\{[^}]*\}|[^\n]*)", text, re.M)}
-    raw, crs = (envi_affine([x.strip() for x in fld["map info"].strip("{}").split(",")]) if fld.get("map info") else (None, None))
+    fld = {
+        m.group(1).strip().lower(): m.group(2).strip()
+        for m in re.finditer(r"^\s*([A-Za-z][^=\n]*?)\s*=\s*(\{[^}]*\}|[^\n]*)", text, re.M)
+    }
+    raw, crs = (
+        envi_affine([x.strip() for x in fld["map info"].strip("{}").split(",")])
+        if fld.get("map info")
+        else (None, None)
+    )
     bits, sfmt = ENVI_TYPE.get(int(fld.get("data type", "1")), (8, 1))
-    data = next((c for c in (p.with_suffix(""), *(p.with_suffix(x) for x in (".img", ".dat", ".bsq", ".raw")))
-                 if c != p and c.exists()), None)
+    data = next(
+        (
+            c
+            for c in (p.with_suffix(""), *(p.with_suffix(x) for x in (".img", ".dat", ".bsq", ".raw")))
+            if c != p and c.exists()
+        ),
+        None,
+    )
     nod = fld.get("data ignore value")
-    layout = {"kind": "envi", "bo": ">" if fld.get("byte order", "0").strip() == "1" else "<", "bits": bits,
-              "sfmt": sfmt, "interleave": fld.get("interleave", "bsq").lower(), "offset": int(fld.get("header offset", "0")),
-              "data": data}
-    return GeoRaster(str(p), "envi", int(fld["samples"]), int(fld["lines"]), int(fld.get("bands", "1")),
-                     f"{ {1: 'u', 2: 'i', 3: 'f'}[sfmt]}{bits}", crs, AREA if raw else None, raw, raw,
-                     float(nod) if nod else None, "envi" if raw else "none", header_bytes=len(text), layout=layout)
+    layout = {
+        "kind": "envi",
+        "bo": ">" if fld.get("byte order", "0").strip() == "1" else "<",
+        "bits": bits,
+        "sfmt": sfmt,
+        "interleave": fld.get("interleave", "bsq").lower(),
+        "offset": int(fld.get("header offset", "0")),
+        "data": data,
+    }
+    return GeoRaster(
+        str(p),
+        "envi",
+        int(fld["samples"]),
+        int(fld["lines"]),
+        int(fld.get("bands", "1")),
+        f"{ {1: 'u', 2: 'i', 3: 'f'}[sfmt] }{bits}",
+        crs,
+        AREA if raw else None,
+        raw,
+        raw,
+        float(nod) if nod else None,
+        "envi" if raw else "none",
+        header_bytes=len(text),
+        layout=layout,
+    )
 
 
 def open_raster(path: str | Path) -> GeoRaster:
@@ -353,8 +447,20 @@ def open_raster(path: str | Path) -> GeoRaster:
         w, h, b, depth = _png_jpeg(p)
         wf = world_file_for(p)
         raw = read_world(wf) if wf is not None else None
-        return GeoRaster(str(p), ext[1:], w, h, b, f"u{depth}", None, POINT if raw else None, raw,
-                         normalize(raw, POINT), None, "worldfile" if raw else "none")
+        return GeoRaster(
+            str(p),
+            ext[1:],
+            w,
+            h,
+            b,
+            f"u{depth}",
+            None,
+            POINT if raw else None,
+            raw,
+            normalize(raw, POINT),
+            None,
+            "worldfile" if raw else "none",
+        )
     return _open_tiff(p)
 
 
@@ -377,7 +483,7 @@ def _undo_predictor(row: array, spp: int, bits: int) -> array:
     for s in range(spp):
         acc = array("q", accumulate(row[s::spp])).tobytes()
         for k in range(size):
-            out[s * size + k::spp * size] = acc[lo + k::8]
+            out[s * size + k :: spp * size] = acc[lo + k :: 8]
     return array(row.typecode, bytes(out))
 
 
@@ -435,7 +541,7 @@ def _rows(r: GeoRaster, plane: int = 0):
             for trow in range(ty):
                 tiles = [chunk(first + trow * tx + c) for c in range(tx)]
                 for rr in range(min(th, h - trow * th)):
-                    parts = [finish(t[rr * stride:(rr + 1) * stride], tw) for t in tiles]
+                    parts = [finish(t[rr * stride : (rr + 1) * stride], tw) for t in tiles]
                     row = array(code)
                     for part in parts:
                         row.extend(part)
@@ -448,7 +554,7 @@ def _rows(r: GeoRaster, plane: int = 0):
             for s in range(ns):
                 data = chunk(first + s)
                 for rr in range(min(rps, h - s * rps)):
-                    yield finish(data[rr * stride:(rr + 1) * stride], w)
+                    yield finish(data[rr * stride : (rr + 1) * stride], w)
 
 
 def read_band(r: GeoRaster, band: int = 0) -> list[array] | None:
@@ -457,10 +563,10 @@ def read_band(r: GeoRaster, band: int = 0) -> list[array] | None:
         return None
     L = r.layout
     if L["kind"] == "envi" and L["interleave"] == "bip":
-        return [row[band::r.bands] for row in _rows(r)]
+        return [row[band :: r.bands] for row in _rows(r)]
     if L["kind"] == "envi" or L["planar"] == 2:
         return list(_rows(r, band))
-    return [row[band::r.bands] for row in _rows(r)]
+    return [row[band :: r.bands] for row in _rows(r)]
 
 
 def _nodata_patterns(code: str, bo_native: str, nodata: float) -> list[bytes] | None:
@@ -480,8 +586,11 @@ def _nodata_patterns(code: str, bo_native: str, nodata: float) -> list[bytes] | 
 
 def valid_spans(r: GeoRaster) -> list[tuple[int, int] | None]:
     """Per row: (first, last) column whose pixel is not NoData in every band, else None."""
-    if r.nodata is None or r.layout.get("kind") not in ("tiff", "envi") or (
-            r.layout["kind"] == "envi" and r.layout["data"] is None):
+    if (
+        r.nodata is None
+        or r.layout.get("kind") not in ("tiff", "envi")
+        or (r.layout["kind"] == "envi" and r.layout["data"] is None)
+    ):
         return [(0, r.width - 1)] * r.height
     L = r.layout
     code = TYPECODE.get((L["bits"], L["sfmt"]))
@@ -495,8 +604,9 @@ def valid_spans(r: GeoRaster) -> list[tuple[int, int] | None]:
     groups = 1 if interleaved else r.bands
     per_pix = r.bands if interleaved else 1
     if pats is None:  # NaN NoData: numeric scan
+
         def scan(row):
-            ok = [any(v == v for v in row[x * per_pix:(x + 1) * per_pix]) for x in range(w)]
+            ok = [any(v == v for v in row[x * per_pix : (x + 1) * per_pix]) for x in range(w)]
             return (ok.index(True), w - 1 - ok[::-1].index(True)) if True in ok else None
     else:
         alt = b"|".join(re.escape(q) for q in pats)
@@ -510,6 +620,7 @@ def valid_spans(r: GeoRaster) -> list[tuple[int, int] | None]:
             if n0 >= w:
                 return None
             return (n0, w - 1 - trail.match(b[::-1]).end() // px)
+
     streams = [_rows(r, g) for g in range(groups)]
     out: list[tuple[int, int] | None] = []
     for rows in zip(*streams):

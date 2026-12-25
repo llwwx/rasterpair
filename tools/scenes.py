@@ -55,7 +55,14 @@ def _buffer_polyline(pts, width):
         L = math.hypot(dx, dy) or 1.0
         nx, ny = -dy / L * width / 2, dx / L * width / 2
         ex, ey = dx / L * width / 2, dy / L * width / 2
-        out.append([(x0 - ex + nx, y0 - ey + ny), (x1 + ex + nx, y1 + ey + ny), (x1 + ex - nx, y1 + ey - ny), (x0 - ex - nx, y0 - ey - ny)])
+        out.append(
+            [
+                (x0 - ex + nx, y0 - ey + ny),
+                (x1 + ex + nx, y1 + ey + ny),
+                (x1 + ex - nx, y1 + ey - ny),
+                (x0 - ex - nx, y0 - ey - ny),
+            ]
+        )
     return out
 
 
@@ -75,7 +82,9 @@ def make_scene(kind: str, seed: int = 0, origin=(500000.0, 4000000.0), size_m: f
             ang = rng.choice([0.0, rng.uniform(-0.6, 0.6)])
             sc.polys.append((1, _rect(cx, cy, w, h, ang)))
             if rng.random() < 0.3:  # L-shape wing
-                sc.polys.append((1, _rect(cx + w * 0.4 * math.cos(ang), cy + w * 0.4 * math.sin(ang), w * 0.5, h * 1.6, ang)))
+                sc.polys.append(
+                    (1, _rect(cx + w * 0.4 * math.cos(ang), cy + w * 0.4 * math.sin(ang), w * 0.5, h * 1.6, ang))
+                )
     elif kind == "road":
         for _ in range(int(rng.integers(5, 9))):
             pts = [rnd_xy(0.0)]
@@ -113,7 +122,10 @@ def make_scene(kind: str, seed: int = 0, origin=(500000.0, 4000000.0), size_m: f
             r = rng.uniform(8, 26) * u
             k = int(rng.integers(5, 9))
             ring = [
-                (cx + r * rng.uniform(0.6, 1.0) * math.cos(2 * math.pi * t / k), cy + r * rng.uniform(0.6, 1.0) * math.sin(2 * math.pi * t / k))
+                (
+                    cx + r * rng.uniform(0.6, 1.0) * math.cos(2 * math.pi * t / k),
+                    cy + r * rng.uniform(0.6, 1.0) * math.sin(2 * math.pi * t / k),
+                )
                 for t in range(k)
             ]
             sc.polys.append((1, ring))
@@ -149,7 +161,9 @@ _PALETTE = {
 }
 
 
-def render_image(scene: Scene, grid: Affine6, w: int, h: int, seed: int = 0, ss: int = 4, t2: bool = False) -> np.ndarray:
+def render_image(
+    scene: Scene, grid: Affine6, w: int, h: int, seed: int = 0, ss: int = 4, t2: bool = False
+) -> np.ndarray:
     """RGB uint8 image integrated over pixel footprints (area-coverage mixing + physical texture)."""
     cov = rasterize(scene, grid, w, h, ss=ss, coverage=True)
     pal = np.array(_PALETTE[scene.kind], dtype=np.float32)

@@ -45,8 +45,13 @@ class PairReport:
             self.verdict = level
 
     def to_dict(self) -> dict:
-        return {"image": self.image, "label": self.label, "verdict": self.verdict,
-                "findings": [f.__dict__ for f in self.findings], "metrics": self.metrics}
+        return {
+            "image": self.image,
+            "label": self.label,
+            "verdict": self.verdict,
+            "findings": [f.__dict__ for f in self.findings],
+            "metrics": self.metrics,
+        }
 
 
 def corner_drifts(m: Affine, w: int, h: int) -> list[tuple[float, float]]:
@@ -62,7 +67,9 @@ def diagnose(m: Affine, image: GeoRaster, label: GeoRaster) -> str:
         f"scale {sx:.5f}x{sy:.5f}" if abs(sx - 1) > 1e-9 or abs(sy - 1) > 1e-9 else "",
         f"rotation {rot:.4f} deg" if abs(rot) > 1e-7 and m.determinant > 0 else "",
         f"origin offset ({m.c:+.3f}, {m.f:+.3f}) px" if abs(m.c) > 1e-9 or abs(m.f) > 1e-9 else "",
-        f"anchor {image.raster_type}/{label.raster_type}" if {image.raster_type, label.raster_type} == {"area", "point"} else "",
+        f"anchor {image.raster_type}/{label.raster_type}"
+        if {image.raster_type, label.raster_type} == {"area", "point"}
+        else "",
     ]
     return ", ".join(c for c in causes if c) or "sub-tolerance residual"
 
@@ -108,19 +115,30 @@ def intersect_valid(aff_a: Affine, spans_a, aff_b: Affine, spans_b) -> float:
     return total * abs(aff_b.determinant)
 
 
-def audit_pair(image: GeoRaster, label: GeoRaster, thresholds: Thresholds | None = None,
-               rules: tuple[str, ...] = ALL_RULES, with_valid: bool = True) -> PairReport:
+def audit_pair(
+    image: GeoRaster,
+    label: GeoRaster,
+    thresholds: Thresholds | None = None,
+    rules: tuple[str, ...] = ALL_RULES,
+    with_valid: bool = True,
+) -> PairReport:
     t = thresholds or Thresholds()
     rep = PairReport(image=image.path, label=label.path)
     m = rep.metrics
-    m.update(image_shape=[image.height, image.width], label_shape=[label.height, label.width],
-             crs=[image.crs, label.crs], raster_type=[image.raster_type, label.raster_type])
+    m.update(
+        image_shape=[image.height, image.width],
+        label_shape=[label.height, label.width],
+        crs=[image.crs, label.crs],
+        raster_type=[image.raster_type, label.raster_type],
+    )
     for side, r in (("image", image), ("label", label)):
         for note in r.notes:
             if "world file disagrees" in note and "SRC" in rules:
                 rep.add("SRC", WARN, f"{side}: {note}")
     if "SHAPE" in rules and (image.width, image.height) != (label.width, label.height):
-        rep.add("SHAPE", FAIL, f"shape differs: image {image.height}x{image.width} vs label {label.height}x{label.width}")
+        rep.add(
+            "SHAPE", FAIL, f"shape differs: image {image.height}x{image.width} vs label {label.height}x{label.width}"
+        )
     if image.affine is None or label.affine is None:
         if "NOGEO" in rules:
             which = [n for n, r in (("image", image), ("label", label)) if r.affine is None]
@@ -136,10 +154,20 @@ def audit_pair(image: GeoRaster, label: GeoRaster, thresholds: Thresholds | None
     drifts = corner_drifts(M, label.width, label.height)
     dmax = max(max(abs(dx), abs(dy)) for dx, dy in drifts + corner_drifts(B.mapping_from(A), image.width, image.height))
     sx, sy = M.pixel_size
-    m.update(offset_px=[M.c, M.f], corner_drift_px=[list(d) for d in drifts], drift_max_px=dmax, scale=[sx, sy],
-             rotation_deg=math.degrees(math.atan2(M.d, M.a)), flip=M.determinant < 0)
+    m.update(
+        offset_px=[M.c, M.f],
+        corner_drift_px=[list(d) for d in drifts],
+        drift_max_px=dmax,
+        scale=[sx, sy],
+        rotation_deg=math.degrees(math.atan2(M.d, M.a)),
+        flip=M.determinant < 0,
+    )
     if "DRIFT" in rules and dmax >= t.drift_warn:
-        rep.add("DRIFT", FAIL if dmax >= t.drift_fail else WARN, f"max corner drift {dmax:.3f} px ({diagnose(M, image, label)})")
+        rep.add(
+            "DRIFT",
+            FAIL if dmax >= t.drift_fail else WARN,
+            f"max corner drift {dmax:.3f} px ({diagnose(M, image, label)})",
+        )
     if with_valid and "VALID" in rules and (None in (image.crs, label.crs) or image.crs == label.crs):
         sa, sb = valid_spans(image), valid_spans(label)
         area_a = sum(s[1] - s[0] + 1 for s in sa if s) * abs(A.determinant)
@@ -147,15 +175,18 @@ def audit_pair(image: GeoRaster, label: GeoRaster, thresholds: Thresholds | None
         inter = intersect_valid(A, sa, B, sb)
         union = area_a + area_b - inter
         iou = inter / union if union > 0 else 0.0
-        m.update(valid_area=[area_a, area_b, inter], valid_iou=iou, label_valid_covered=inter / area_b if area_b > 0 else 0.0)
+        m.update(
+            valid_area=[area_a, area_b, inter], valid_iou=iou, label_valid_covered=inter / area_b if area_b > 0 else 0.0
+        )
         if iou < t.valid_fail or iou < t.valid_warn:
             rep.add("VALID", FAIL if iou < t.valid_fail else WARN, f"common valid area IoU {iou:.3f}")
     return rep
 
 
 # ------------------------------------------------------------------------------------------- batch
-ROLE_TOKENS = frozenset({"img", "image", "images", "rgb", "sat", "label", "labels", "lbl", "mask", "masks", "gt",
-                         "ann", "anno", "seg"})
+ROLE_TOKENS = frozenset(
+    {"img", "image", "images", "rgb", "sat", "label", "labels", "lbl", "mask", "masks", "gt", "ann", "anno", "seg"}
+)
 SPLITS = {"train": "train", "training": "train", "val": "val", "valid": "val", "validation": "val", "test": "test"}
 
 
@@ -172,8 +203,10 @@ def split_of(rel: Path) -> str:
 
 
 def scan(root: str | Path, pattern: str = "**/*") -> list[Path]:
-    return sorted((p for p in Path(root).glob(pattern) if p.is_file() and p.suffix.lower() in RASTER_EXT),
-                  key=lambda q: q.as_posix())
+    return sorted(
+        (p for p in Path(root).glob(pattern) if p.is_file() and p.suffix.lower() in RASTER_EXT),
+        key=lambda q: q.as_posix(),
+    )
 
 
 @dataclass
@@ -190,7 +223,9 @@ def pair_files(images, labels, image_root, label_root, strip_tokens: frozenset[s
     groups: dict[tuple[str, str], tuple[list[str], list[str]]] = defaultdict(lambda: ([], []))
     for side, files, root in ((0, images, image_root), (1, labels, label_root)):
         for p in files:
-            groups[(split_of(Path(p).relative_to(root)), normalize_stem(Path(p).name, strip_tokens))][side].append(Path(p).as_posix())
+            groups[(split_of(Path(p).relative_to(root)), normalize_stem(Path(p).name, strip_tokens))][side].append(
+                Path(p).as_posix()
+            )
     res = Pairing()
     splits_by_stem: dict[str, set[str]] = defaultdict(set)
     for key in sorted(groups):

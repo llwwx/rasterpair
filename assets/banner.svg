@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" xml:lang="en" role="img" aria-labelledby="title">
+<title id="title">rasterpair · Equal shapes can hide a shifted grid.</title>
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#101d31"/><stop offset="1" stop-color="#0a1221"/>
+</linearGradient>
+<radialGradient id="light" cx="0.75" cy="0.25" r="0.8">
+<stop stop-color="#81e4bf" stop-opacity=".13"/><stop offset="1" stop-color="#81e4bf" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect x="0.5" y="0.5" width="959" height="279" rx="18" fill="url(#base)" stroke="#314257"/>
+<rect x="1" y="1" width="958" height="278" rx="18" fill="url(#light)" stroke="none"/>
+<g opacity=".29">
+<circle cx="464" cy="38" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="464" cy="55" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="464" cy="72" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="464" cy="89" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="464" cy="106" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="464" cy="123" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="464" cy="140" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="464" cy="157" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="464" cy="174" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="464" cy="191" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="464" cy="208" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="464" cy="225" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="464" cy="242" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="477" cy="38" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="477" cy="55" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="477" cy="72" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="477" cy="89" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="477" cy="106" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="477" cy="123" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="477" cy="140" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="477" cy="157" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="477" cy="174" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="477" cy="191" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="477" cy="208" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="477" cy="225" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="477" cy="242" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="490" cy="38" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="490" cy="55" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="490" cy="72" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="490" cy="89" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="490" cy="106" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="490" cy="123" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="490" cy="140" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="490" cy="157" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="490" cy="174" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="490" cy="191" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="490" cy="208" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="490" cy="225" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="490" cy="242" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="503" cy="38" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="503" cy="55" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="503" cy="72" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="503" cy="89" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="503" cy="106" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="503" cy="123" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="503" cy="140" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="503" cy="157" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="503" cy="174" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="503" cy="191" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="503" cy="208" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="503" cy="225" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="503" cy="242" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="516" cy="38" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="516" cy="55" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="516" cy="72" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="516" cy="89" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="516" cy="106" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="516" cy="123" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="516" cy="140" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="516" cy="157" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="516" cy="174" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="516" cy="191" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="516" cy="208" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="516" cy="225" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="516" cy="242" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="529" cy="38" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="529" cy="55" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="529" cy="72" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="529" cy="89" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="529" cy="106" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="529" cy="123" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="529" cy="140" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="529" cy="157" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="529" cy="174" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="529" cy="191" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="529" cy="208" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="529" cy="225" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="529" cy="242" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="542" cy="38" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="542" cy="55" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="542" cy="72" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="542" cy="89" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="542" cy="106" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="542" cy="123" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="542" cy="140" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="542" cy="157" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="542" cy="174" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="542" cy="191" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="542" cy="208" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="542" cy="225" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="542" cy="242" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="555" cy="38" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="555" cy="55" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="555" cy="72" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="555" cy="89" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="555" cy="106" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="555" cy="123" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="555" cy="140" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="555" cy="157" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="555" cy="174" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="555" cy="191" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="555" cy="208" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="555" cy="225" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="555" cy="242" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="568" cy="38" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="568" cy="55" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="568" cy="72" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="568" cy="89" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="568" cy="106" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="568" cy="123" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="568" cy="140" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="568" cy="157" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="568" cy="174" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="568" cy="191" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="568" cy="208" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="568" cy="225" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="568" cy="242" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="581" cy="38" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="581" cy="55" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="581" cy="72" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="581" cy="89" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="581" cy="106" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="581" cy="123" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="581" cy="140" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="581" cy="157" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="581" cy="174" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="581" cy="191" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="581" cy="208" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="581" cy="225" r="1.1" fill="#81e4bf" stroke="none"/>
+<circle cx="581" cy="242" r="1.1" fill="#81e4bf" stroke="none"/>
+</g>
+<g transform="translate(38 34) scale(.86)"><path d="M3 3H24V24H3ZM13 13H33V33H13ZM13 3V24M3 13H24M24 13V33M13 24H33" fill="none" stroke="#81e4bf" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="82" y="57" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#81e4bf" text-anchor="start" font-weight="650">REMOTE SENSING · GRIDS</text>
+<text x="36" y="128" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="56" fill="#f5f8ff" text-anchor="start" font-weight="650">rasterpair</text>
+<text x="40" y="170" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" fill="#aec3db" text-anchor="start" font-weight="400">Equal shapes can hide a shifted grid.</text>
+<rect x="40" y="205" width="93" height="35" rx="17" fill="#13243a" stroke="#314257"/>
+<text x="86.5" y="228" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#f5f8ff" text-anchor="middle" font-weight="650">GeoTIFF</text>
+<rect x="142" y="205" width="66" height="35" rx="17" fill="#13243a" stroke="#314257"/>
+<text x="175.0" y="228" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#f5f8ff" text-anchor="middle" font-weight="650">ENVI</text>
+<rect x="217" y="205" width="104" height="35" rx="17" fill="#13243a" stroke="#314257"/>
+<text x="269.0" y="228" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#f5f8ff" text-anchor="middle" font-weight="650">Split audit</text>
+<rect x="533" y="33" width="392" height="214" rx="14" fill="#0a1425" stroke="#374c64"/>
+<text x="557" y="69" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#f5f8ff" text-anchor="start" font-weight="650">building · area / point</text>
+<path d="M557 85H901" fill="none" stroke="#314257" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="562" cy="113" r="4" fill="#f5f8ff" stroke="none"/>
+<text x="578" y="118" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#aec3db" text-anchor="start" font-weight="400">Image</text>
+<text x="900" y="118" font-family="Consolas, Liberation Mono, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="17" fill="#f5f8ff" text-anchor="end" font-weight="650">512 × 512</text>
+<circle cx="562" cy="158" r="4" fill="#f5f8ff" stroke="none"/>
+<text x="578" y="163" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#aec3db" text-anchor="start" font-weight="400">Label</text>
+<text x="900" y="163" font-family="Consolas, Liberation Mono, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="17" fill="#f5f8ff" text-anchor="end" font-weight="650">512 × 512</text>
+<circle cx="562" cy="203" r="4" fill="#ffad86" stroke="none"/>
+<text x="578" y="208" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#aec3db" text-anchor="start" font-weight="400">Max drift</text>
+<text x="900" y="208" font-family="Consolas, Liberation Mono, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="17" fill="#ffad86" text-anchor="end" font-weight="650">0.500 px</text>
+</svg>

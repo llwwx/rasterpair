@@ -19,11 +19,15 @@ HEADER = ["verdict", "image", "label", "offset(px)", "drift", "validIoU", "codes
 
 def _row(rep: dict) -> list[str]:
     m, off = rep["metrics"], rep["metrics"].get("offset_px")
-    return [rep["verdict"], Path(rep["image"]).name, Path(rep["label"]).name,
-            f"{off[0]:+.3f},{off[1]:+.3f}" if off else "-",
-            f"{m['drift_max_px']:.3f}" if "drift_max_px" in m else "-",
-            f"{m['valid_iou']:.3f}" if "valid_iou" in m else "-",
-            ",".join(sorted({f["code"] for f in rep["findings"]})) or "-"]
+    return [
+        rep["verdict"],
+        Path(rep["image"]).name,
+        Path(rep["label"]).name,
+        f"{off[0]:+.3f},{off[1]:+.3f}" if off else "-",
+        f"{m['drift_max_px']:.3f}" if "drift_max_px" in m else "-",
+        f"{m['valid_iou']:.3f}" if "valid_iou" in m else "-",
+        ",".join(sorted({f["code"] for f in rep["findings"]})) or "-",
+    ]
 
 
 def _table(rows: list[list[str]]) -> str:
@@ -67,46 +71,97 @@ def cmd_batch(a, th: Thresholds) -> list[str]:
         rasters[ip], rasters[lp] = open_raster(ip), open_raster(lp)
         reports.append(audit_pair(rasters[ip], rasters[lp], th).to_dict())
         if a.svg_dir:
-            _svg(rasters[ip], rasters[lp], reports[-1], Path(a.svg_dir) /
-                 Path(str(Path(ip).relative_to(iroot)) + ".svg"))
+            _svg(
+                rasters[ip], rasters[lp], reports[-1], Path(a.svg_dir) / Path(str(Path(ip).relative_to(iroot)) + ".svg")
+            )
     img_paths = [p.as_posix() for p in images if p.as_posix() in rasters]
-    dupes = geometric_duplicates([rasters[p] for p in img_paths], [split_of(Path(p).relative_to(iroot)) for p in img_paths])
+    dupes = geometric_duplicates(
+        [rasters[p] for p in img_paths], [split_of(Path(p).relative_to(iroot)) for p in img_paths]
+    )
     cross = pairing.cross_split + dupes
     drifts = sorted(r["metrics"].get("drift_max_px", 0.0) for r in reports)
-    summary = {"pairs": len(reports), "verdicts": dict(sorted(Counter(r["verdict"] for r in reports).items())),
-               "codes": dict(sorted(Counter(f["code"] for r in reports for f in r["findings"]).items())),
-               "orphan_images": len(pairing.orphan_images), "orphan_labels": len(pairing.orphan_labels),
-               "collisions": len(pairing.collisions), "cross_split": len(cross),
-               "drift_p50": drifts[len(drifts) // 2] if drifts else None, "drift_max": drifts[-1] if drifts else None}
+    summary = {
+        "pairs": len(reports),
+        "verdicts": dict(sorted(Counter(r["verdict"] for r in reports).items())),
+        "codes": dict(sorted(Counter(f["code"] for r in reports for f in r["findings"]).items())),
+        "orphan_images": len(pairing.orphan_images),
+        "orphan_labels": len(pairing.orphan_labels),
+        "collisions": len(pairing.collisions),
+        "cross_split": len(cross),
+        "drift_p50": drifts[len(drifts) // 2] if drifts else None,
+        "drift_max": drifts[-1] if drifts else None,
+    }
     if a.json:
-        print(json.dumps({"summary": summary, "pairs": reports, "pairing": {
-            "orphan_images": pairing.orphan_images, "orphan_labels": pairing.orphan_labels,
-            "collisions": pairing.collisions, "cross_split": cross}}, indent=2, sort_keys=True))
+        print(
+            json.dumps(
+                {
+                    "summary": summary,
+                    "pairs": reports,
+                    "pairing": {
+                        "orphan_images": pairing.orphan_images,
+                        "orphan_labels": pairing.orphan_labels,
+                        "collisions": pairing.collisions,
+                        "cross_split": cross,
+                    },
+                },
+                indent=2,
+                sort_keys=True,
+            )
+        )
     else:
         if reports:
             print(_table([HEADER] + [_row(r) for r in reports]) + "\n")
-        print("\n".join([f"[WARN] ORPHAN_IMAGE {p}" for p in pairing.orphan_images]
-                        + [f"[WARN] ORPHAN_LABEL {p}" for p in pairing.orphan_labels]
-                        + [f"[FAIL] COLLISION {c['split'] or '-'}:{c['stem']} images={len(c['images'])} "
-                           f"labels={len(c['labels'])}" for c in pairing.collisions]
-                        + [f"[FAIL] CROSS_SPLIT {c.get('stem', '')} {c['splits']} ({c['kind']})" for c in cross]))
-        print(f"\n{summary['pairs']} pairs  {summary['verdicts']}  orphans {summary['orphan_images']}/"
-              f"{summary['orphan_labels']}  collisions {summary['collisions']}  cross-split {summary['cross_split']}")
-    return ([r["verdict"] for r in reports] + ([FAIL] if pairing.collisions or cross else [])
-            + ([WARN] if pairing.orphan_images or pairing.orphan_labels else []))
+        print(
+            "\n".join(
+                [f"[WARN] ORPHAN_IMAGE {p}" for p in pairing.orphan_images]
+                + [f"[WARN] ORPHAN_LABEL {p}" for p in pairing.orphan_labels]
+                + [
+                    f"[FAIL] COLLISION {c['split'] or '-'}:{c['stem']} images={len(c['images'])} "
+                    f"labels={len(c['labels'])}"
+                    for c in pairing.collisions
+                ]
+                + [f"[FAIL] CROSS_SPLIT {c.get('stem', '')} {c['splits']} ({c['kind']})" for c in cross]
+            )
+        )
+        print(
+            f"\n{summary['pairs']} pairs  {summary['verdicts']}  orphans {summary['orphan_images']}/"
+            f"{summary['orphan_labels']}  collisions {summary['collisions']}  cross-split {summary['cross_split']}"
+        )
+    return (
+        [r["verdict"] for r in reports]
+        + ([FAIL] if pairing.collisions or cross else [])
+        + ([WARN] if pairing.orphan_images or pairing.orphan_labels else [])
+    )
 
 
 def cmd_info(a, th: Thresholds) -> list[str]:
     r = open_raster(a.path)
-    d = {k: getattr(r, k) for k in ("path", "fmt", "width", "height", "bands", "dtype", "crs", "raster_type", "nodata",
-                                    "georef_source", "notes", "header_bytes")}
+    d = {
+        k: getattr(r, k)
+        for k in (
+            "path",
+            "fmt",
+            "width",
+            "height",
+            "bands",
+            "dtype",
+            "crs",
+            "raster_type",
+            "nodata",
+            "georef_source",
+            "notes",
+            "header_bytes",
+        )
+    }
     d.update(raw_affine=list(r.raw_affine) if r.raw_affine else None, affine=list(r.affine) if r.affine else None)
     print(json.dumps(d, indent=2, sort_keys=True) if a.json else "\n".join(f"{k}: {v}" for k, v in d.items()))
     return []
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="rasterpair", description="Pre-training raster–label alignment and pairing auditor.")
+    p = argparse.ArgumentParser(
+        prog="rasterpair", description="Pre-training raster–label alignment and pairing auditor."
+    )
     p.add_argument("--version", action="version", version=f"rasterpair {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check", help="audit one image–label pair")

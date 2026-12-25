@@ -49,13 +49,18 @@ def evaluation_damage(seeds=range(6)):
             for dtype, mag, t in defects():
                 gl = compose(gi, t)
                 stored = rasterize(sc, gl, N, N)
-                rows.append({
-                    "kind": kind, "seed": seed, "defect": dtype, "magnitude": mag,
-                    "drift_true": true_drift(t, N, N),
-                    "miou": miou(ref_true, stored, sc.n_classes),
-                    "bf1": boundary_f1(ref_true, stored, tol=1),
-                    "bf0": boundary_f1(ref_true, stored, tol=0),
-                })
+                rows.append(
+                    {
+                        "kind": kind,
+                        "seed": seed,
+                        "defect": dtype,
+                        "magnitude": mag,
+                        "drift_true": true_drift(t, N, N),
+                        "miou": miou(ref_true, stored, sc.n_classes),
+                        "bf1": boundary_f1(ref_true, stored, tol=1),
+                        "bf0": boundary_f1(ref_true, stored, tol=0),
+                    }
+                )
     return rows
 
 
@@ -63,7 +68,7 @@ def evaluation_damage(seeds=range(6)):
 def patches(img: np.ndarray, r: int = 2) -> np.ndarray:
     h, w, b = img.shape
     pad = np.pad(img.astype(np.float32) / 255.0, ((r, r), (r, r), (0, 0)), mode="edge")
-    feats = [pad[dy:dy + h, dx:dx + w] for dy in range(2 * r + 1) for dx in range(2 * r + 1)]
+    feats = [pad[dy : dy + h, dx : dx + w] for dy in range(2 * r + 1) for dx in range(2 * r + 1)]
     return np.concatenate(feats, axis=2).reshape(h * w, -1)
 
 
@@ -83,14 +88,17 @@ def train_softmax(X, y, k, steps=250, lr=0.05, seed=0):
         g = Xn.T @ (p - Y) / len(Xn) + 1e-4 * W
         m = 0.9 * m + 0.1 * g
         v = 0.999 * v + 0.001 * g * g
-        W -= lr * (m / (1 - 0.9 ** t)) / (np.sqrt(v / (1 - 0.999 ** t)) + 1e-8)
+        W -= lr * (m / (1 - 0.9**t)) / (np.sqrt(v / (1 - 0.999**t)) + 1e-8)
     return lambda Xq: np.argmax(np.hstack([(Xq - mu) / sd, np.ones((len(Xq), 1), np.float32)]) @ W, axis=1)
 
 
 def features(kind, sc, grid, seed):
     img = render_image(sc, grid, N, N, seed=seed)
     if kind == "change":
-        img = np.concatenate([render_image(sc, grid, N, N, seed=seed + 7, t2=False), render_image(sc, grid, N, N, seed=seed, t2=True)], axis=2)
+        img = np.concatenate(
+            [render_image(sc, grid, N, N, seed=seed + 7, t2=False), render_image(sc, grid, N, N, seed=seed, t2=True)],
+            axis=2,
+        )
     return patches(img)
 
 
@@ -105,15 +113,23 @@ def training_damage(seeds=range(3), mags=(0.0, 0.25, 0.5, 1.0, 2.0)):
             yte = rasterize(sc_te, gte, N, N)
             rng = np.random.default_rng(seed)
             idx = rng.choice(N * N, 40000, replace=False)
-            cases = [("shift", d, (1.0, 0.0, d, 0.0, 1.0, d)) for d in mags] + [("flip", float(N), (1.0, 0.0, 0.0, 0.0, -1.0, float(N)))]
+            cases = [("shift", d, (1.0, 0.0, d, 0.0, 1.0, d)) for d in mags] + [
+                ("flip", float(N), (1.0, 0.0, 0.0, 0.0, -1.0, float(N)))
+            ]
             for dtype, mag, t in cases:
                 ytr = rasterize(sc_tr, compose(gi, t), N, N).reshape(-1)
                 clf = train_softmax(Xtr[idx], ytr[idx], sc_tr.n_classes, seed=seed)
                 pred = clf(Xte).reshape(N, N).astype(np.uint8)
-                rows.append({
-                    "kind": kind, "seed": seed, "defect": dtype, "magnitude": mag,
-                    "miou": miou(pred, yte, sc_te.n_classes), "bf1": boundary_f1(pred, yte, 1),
-                })
+                rows.append(
+                    {
+                        "kind": kind,
+                        "seed": seed,
+                        "defect": dtype,
+                        "magnitude": mag,
+                        "miou": miou(pred, yte, sc_te.n_classes),
+                        "bf1": boundary_f1(pred, yte, 1),
+                    }
+                )
     return rows
 
 
@@ -139,7 +155,9 @@ def main():
         agg[(r["kind"], r["defect"], r["magnitude"])].append((r["miou"], r["bf1"]))
     for k in sorted(agg):
         a = np.array(agg[k])
-        print(f"train {k[0]:9s} {k[1]:6s} {k[2]:6.2f}  mIoU {100 * a[:, 0].mean():6.2f}  BF@1 {100 * a[:, 1].mean():6.2f}")
+        print(
+            f"train {k[0]:9s} {k[1]:6s} {k[2]:6.2f}  mIoU {100 * a[:, 0].mean():6.2f}  BF@1 {100 * a[:, 1].mean():6.2f}"
+        )
 
 
 if __name__ == "__main__":

@@ -17,8 +17,14 @@ from rasterpair.svg import STYLE
 
 ROOT = Path(__file__).resolve().parents[1]
 FIGURES = ("fig1_alignment", "fig2_dataset", "fig3_ablation")
-PROSE = [ROOT / "README.md", ROOT / "README.zh-CN.md", *sorted((ROOT / "docs").glob("*.md")), ROOT / "space" / "index.html",
-         ROOT / "space" / "README.md", ROOT / "AGENTS.md"]
+PROSE = [
+    ROOT / "README.md",
+    ROOT / "README.zh-CN.md",
+    *sorted((ROOT / "docs").glob("*.md")),
+    ROOT / "space" / "index.html",
+    ROOT / "space" / "README.md",
+    ROOT / "AGENTS.md",
+]
 
 
 # ---- figures: 800 dpi PNG + structurally complete EPS with matching geometry
@@ -85,8 +91,25 @@ def test_relative_links_resolve():
 
 
 # ---- non-core statements live only in 补充声明.txt; prose stays direct
-HEDGES = ["抱歉", "或许", "也许", "我们相信", "不可否认", "值得一提的是", "尽管如此", "免责声明", "详见声明", "另附说明",
-          "补充声明", "Unfortunately", "we believe", "Please note", "Disclaimer", "might possibly", "sorry"]
+HEDGES = [
+    "抱歉",
+    "或许",
+    "也许",
+    "我们相信",
+    "不可否认",
+    "值得一提的是",
+    "尽管如此",
+    "免责声明",
+    "详见声明",
+    "另附说明",
+    "补充声明",
+    "Unfortunately",
+    "we believe",
+    "Please note",
+    "Disclaimer",
+    "might possibly",
+    "sorry",
+]
 
 
 def test_statement_file_is_separate_and_unreferenced():
@@ -107,16 +130,25 @@ def test_agent_files_hold_only_judgement_calls():
 
 # ---- the pre-refactor oracle stays frozen
 FROZEN = {
-    "__init__.py": "94686732e3452919", "__main__.py": "13a1a5b340cdcfc1", "affine.py": "37de749a89ab1509",
-    "batch.py": "cb5bdaa367a448f7", "cli.py": "159d1d23f46bf6c1", "geometry.py": "093fc22b5f61b9e4",
-    "georef.py": "c471e58366fc29a7", "pairaudit.py": "f983b1cdfca45329", "sidecars.py": "4974ace1a995f0b6",
-    "svg.py": "dc616c7493c9f714", "tiff.py": "cf8ecb012e39e193",
+    "__init__.py": "94686732e3452919",
+    "__main__.py": "13a1a5b340cdcfc1",
+    "affine.py": "37de749a89ab1509",
+    "batch.py": "cb5bdaa367a448f7",
+    "cli.py": "159d1d23f46bf6c1",
+    "geometry.py": "093fc22b5f61b9e4",
+    "georef.py": "c471e58366fc29a7",
+    "pairaudit.py": "f983b1cdfca45329",
+    "sidecars.py": "4974ace1a995f0b6",
+    "svg.py": "dc616c7493c9f714",
+    "tiff.py": "cf8ecb012e39e193",
 }
 
 
 def test_legacy_oracle_frozen():
-    got = {p.name: hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16]
-           for p in (ROOT / "benchmarks" / "legacy_v1").glob("*.py")}
+    got = {
+        p.name: hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16]
+        for p in (ROOT / "benchmarks" / "legacy_v1").glob("*.py")
+    }
     assert got == FROZEN
 
 

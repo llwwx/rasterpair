@@ -170,8 +170,16 @@ def build(seed: int = 7) -> list[dict]:
             lbl_nodata = 255
             if lbl_enc in ("png_world",):
                 lbl_enc = "area_tp"
-        lbl_path = write_side(d / "label", lab, gl if lbl_enc != "point_uncomp" else gi, lbl_enc, epsg_l, rng,
-                              nodata=lbl_nodata, is_label=True)
+        lbl_path = write_side(
+            d / "label",
+            lab,
+            gl if lbl_enc != "point_uncomp" else gi,
+            lbl_enc,
+            epsg_l,
+            rng,
+            nodata=lbl_nodata,
+            is_label=True,
+        )
         if cat == "sidecar_conflict":
             # stale .tfw next to the image disagreeing with internal tags by one pixel
             if img_path.suffix == ".tif":
@@ -185,22 +193,30 @@ def build(seed: int = 7) -> list[dict]:
             vi = float(mask.mean())
         else:
             vi = 1.0
-        defect = (
-            drift >= DRIFT_TOL
-            or epsg_i != epsg_l
-            or vi < VALID_TOL
-            or cat in ("shape", "sidecar_conflict")
-        )
+        defect = drift >= DRIFT_TOL or epsg_i != epsg_l or vi < VALID_TOL or cat in ("shape", "sidecar_conflict")
         truth_img = rasterize(sc, gi, N, N)
         damage = None
         if cat != "shape":
-            damage = 1.0 - miou(truth_img, lab if lab.shape == truth_img.shape else truth_img, sc.n_classes,
-                                valid=(lab != 255))
-        records.append({
-            "id": k, "category": cat, "kind": kind, "image": img_path.as_posix(), "label": lbl_path.as_posix(),
-            "img_enc": img_enc, "lbl_enc": lbl_enc, "t": list(t), "drift_true": drift, "crs_true": [epsg_i, epsg_l],
-            "valid_iou_true": vi, "defect": bool(defect), "damage_miou": damage,
-        })
+            damage = 1.0 - miou(
+                truth_img, lab if lab.shape == truth_img.shape else truth_img, sc.n_classes, valid=(lab != 255)
+            )
+        records.append(
+            {
+                "id": k,
+                "category": cat,
+                "kind": kind,
+                "image": img_path.as_posix(),
+                "label": lbl_path.as_posix(),
+                "img_enc": img_enc,
+                "lbl_enc": lbl_enc,
+                "t": list(t),
+                "drift_true": drift,
+                "crs_true": [epsg_i, epsg_l],
+                "valid_iou_true": vi,
+                "defect": bool(defect),
+                "damage_miou": damage,
+            }
+        )
     (CORPUS / "truth.json").write_text(json.dumps(records, indent=1), encoding="utf-8")
     return records
 

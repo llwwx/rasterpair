@@ -1,12 +1,31 @@
-# rasterpair
+<div align="center">
 
-[![CI](https://github.com/llwwx/rasterpair/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/rasterpair/actions/workflows/ci.yml) [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab.svg)](pyproject.toml) [![Zero Dependencies](https://img.shields.io/badge/runtime%20deps-0-009E73.svg)](pyproject.toml) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<img src="assets/banner.svg" width="960" alt="rasterpair · Equal shapes can hide a shifted grid.">
 
-**Catch raster–label misalignment, broken pairs, and split leakage before training starts.**
+**Check image–label alignment, pairing and split leakage before training.**
 
-**English** · [简体中文](README.zh-CN.md) · [Technical report](docs/technical_report.md) · [Ablations](docs/ablation.md) · [Formal invariants](docs/formal_invariants.md) · [Offline demo](space/index.html)
+<img src="assets/badges.svg" height="22" alt="rasterpair 0.2.1 · Python · stdlib · Ruff">
 
-Two `512 × 512` rasters can still describe different ground footprints. rasterpair audits the actual geospatial grid and valid area, not just array shapes. It also checks batch image–label pairing across train, validation, and test splits. Python standard library only; no GDAL, no resampling.
+**English** · [简体中文](README.zh-CN.md) · [CI](https://github.com/llwwx/rasterpair/actions/workflows/ci.yml) · [License](LICENSE)
+
+[Why rasterpair?](#why-rasterpair) · [Quick start](#quick-start) · [Reading the result](#reading-the-result) · [Input, output and exit codes](#input-output-and-exit-codes) · [Release checks](#release-checks)
+
+</div>
+
+## Why rasterpair?
+
+Both arrays in the building example have shape `512 × 512`. The coordinates describe a pixel corner for one raster and a centre for the other. [Technical report](docs/technical_report.md) · [Offline demo](space/index.html)
+
+- **Grid alignment:** half-pixel offsets, resolution drift, rotation, axis inversion, CRS, and NoData overlap.
+- **Pair integrity:** missing images/labels and many-to-one naming collisions.
+- **Split integrity:** identical normalized stems or footprints appearing across train / val / test.
+- **Automation:** offline inspection, deterministic checks, JSON reports and CI-friendly exit codes.
+
+In this project's 512² synthetic-scene damage study, a half-pixel shift costs about 4.9 mIoU points of evaluation ceiling and about 4.0 points after training (2.9–4.6 across scene types); boundary F1 with a one-pixel tolerance misses the shift. See the [damage study](docs/technical_report.md#2-静默错位的代价).
+
+<p align="center">
+  <img src="assets/concept.svg" width="960" alt="Check where each pixel sits on the ground">
+</p>
 
 ## Quick start
 
@@ -32,6 +51,49 @@ Exit code `1` is the expected detection, not an installation failure. Check a he
 rasterpair check examples/healthy/building_area/building_img.tif examples/healthy/building_area/building_label.tif
 ```
 
+<p align="center">
+  <img src="assets/demo.svg" width="960" alt="examples/broken/half_pixel_area_point">
+</p>
+
+The short command runs from `examples/broken/half_pixel_area_point/`.
+
+## Reading the result
+
+A valid-area IoU near one can mask a systematic boundary shift. Check the signed offset to determine direction and use the largest corner drift for gating.
+
+```python
+from pathlib import Path
+from rasterpair import audit_pair, open_raster
+
+case = Path("examples/broken/half_pixel_area_point")
+img, lbl = [open_raster(str(case / f"building_{role}.tif")) for role in ("img", "label")]
+report = audit_pair(img, lbl).to_dict()
+assert report["verdict"] == "FAIL"
+assert report["metrics"]["drift_max_px"] == 0.5
+```
+
+After installing the package, this command can gate a CI job.
+
+```bash
+rasterpair check examples/healthy/building_area/building_img.tif examples/healthy/building_area/building_label.tif --strict
+```
+
+## Input, output and exit codes
+
+| Item | Contract |
+| --- | --- |
+| `check IMAGE LABEL` | Image first, label second. Missing CRS information is reported separately. |
+| `batch` | Provide `--images` and `--labels` roots. Review orphan files and cross-split matches. |
+| `--json` / `--svg` | JSON includes corner offsets. Write each overlay to a new path. |
+
+`0` accepted · `1` FAIL or WARN under `--strict` · `2` invalid arguments or I/O error.
+
+Selected fields from `metrics`
+
+```json
+{"drift_max_px":0.5,"offset_px":[-0.5,-0.5],"raster_type":["area","point"]}
+```
+
 ## Use it on your data
 
 ```bash
@@ -52,15 +114,6 @@ rasterpair info label.tif
 | `2` | Invalid arguments, no matched rasters, unreadable input, or failed export |
 
 CLI thresholds require finite `0 <= drift-warn <= drift-fail` and `0 <= valid-fail <= valid-warn <= 1`. SVG exports never overwrite existing files. Batch `--svg-dir` preserves image-relative directories and extensions (e.g. `train/tile.tif.svg`) to prevent report collisions.
-
-## Why it matters
-
-- **Grid alignment:** half-pixel offsets, resolution drift, rotation, axis inversion, CRS, and NoData overlap.
-- **Pair integrity:** missing images/labels and many-to-one naming collisions.
-- **Split integrity:** identical normalized stems or footprints appearing across train / val / test.
-- **Automation:** offline inspection, deterministic checks, JSON reports and CI-friendly exit codes.
-
-In this project's 512² synthetic-scene damage study, a half-pixel shift costs about 4.9 mIoU points of evaluation ceiling and about 4.0 points after training (2.9–4.6 across scene types); boundary F1 with a one-pixel tolerance misses the shift. See the [damage study](docs/technical_report.md#2-静默错位的代价).
 
 ## What is checked
 
@@ -120,7 +173,7 @@ Every figure is reproducible with `python benchmarks/run_all.py` (800 dpi PNG + 
 import rasterpair as rp
 
 img, lbl = rp.open_raster("img.tif"), rp.open_raster("label.tif")
-report = rp.audit_pair(img, lbl)          # .verdict, .findings, .metrics
+report = rp.audit_pair(img, lbl)  # .verdict, .findings, .metrics
 pairing = rp.pair_files(rp.scan("images"), rp.scan("labels"), "images", "labels")
 ```
 
@@ -147,6 +200,21 @@ tests/            Hypothesis invariants, v1↔v2 and Python↔JS equivalence, CL
 rasterpair checks available georeferencing and readable NoData information. It does not estimate alignment from image content, reproject rasters, resample or repair data. Missing CRS is reported as unknown rather than verified; identical-footprint screening does not guarantee detection of partially overlapping or near-duplicate tiles.
 
 Report a reproducible case on [GitHub Issues](https://github.com/llwwx/rasterpair/issues) with the command, file format, permitted metadata, and observed exit code. New diagnostic rules must meet the ablation and invariance requirements in [AGENTS.md](AGENTS.md).
+
+## Release checks
+
+Run from a fresh checkout in an isolated environment. See the [workflow](.github/workflows/ci.yml) for the full platform matrix.
+
+Install Node.js for the browser parity tests.
+
+```bash
+python -m pip install ".[dev]" build "ruff==0.17.8"
+ruff check .
+ruff format --check .
+python -m pytest -v
+python -m build
+python tools/check_release.py dist
+```
 
 ## License
 

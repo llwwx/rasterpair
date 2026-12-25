@@ -24,7 +24,11 @@ BIG = CACHE / "perf"
 def sloc(pkg: Path) -> int:
     n = 0
     for p in sorted(pkg.glob("*.py")):
-        n += sum(1 for line in p.read_text(encoding="utf-8").splitlines() if line.strip() and not line.strip().startswith("#"))
+        n += sum(
+            1
+            for line in p.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.strip().startswith("#")
+        )
     return n
 
 
@@ -80,8 +84,14 @@ def main():
         size = p.stat().st_size
         t1, m1 = measure(lambda p=p: v1.open_raster(p), 3)
         t2, m2 = measure(lambda p=p: v2.open_raster(p), 5)
-        rows[f"open {name}"] = {"v1_s": t1, "v2_s": t2, "v1_peak_B": m1, "v2_peak_B": m2, "file_B": size,
-                                "v2_bytes_read": v2.open_raster(p).header_bytes}
+        rows[f"open {name}"] = {
+            "v1_s": t1,
+            "v2_s": t2,
+            "v1_peak_B": m1,
+            "v2_peak_B": m2,
+            "file_B": size,
+            "v2_bytes_read": v2.open_raster(p).header_bytes,
+        }
         print(name, rows[f"open {name}"])
     for name in ("collar_2048_raw", "collar_2048_deflate_pred"):
         p = files[name]
@@ -89,7 +99,13 @@ def main():
         assert v1.valid_spans(r1) == v2.valid_spans(r2)
         t1, m1 = measure(lambda r1=r1: v1.valid_spans(r1), 1)
         t2, m2 = measure(lambda r2=r2: v2.valid_spans(r2), 3)
-        rows[f"valid_spans {name}"] = {"v1_s": t1, "v2_s": t2, "v1_peak_B": m1, "v2_peak_B": m2, "file_B": p.stat().st_size}
+        rows[f"valid_spans {name}"] = {
+            "v1_s": t1,
+            "v2_s": t2,
+            "v1_peak_B": m1,
+            "v2_peak_B": m2,
+            "file_B": p.stat().st_size,
+        }
         print(name, rows[f"valid_spans {name}"])
     truth = json.loads((CORPUS / "truth.json").read_text(encoding="utf-8"))
 
@@ -99,8 +115,14 @@ def main():
     assert batch(v1) == batch(v2)
     t1, m1 = measure(lambda: batch(v1), 1)
     t2, m2 = measure(lambda: batch(v2), 3)
-    rows["corpus audit (236 pairs)"] = {"v1_s": t1, "v2_s": t2, "v1_peak_B": m1, "v2_peak_B": m2,
-                                        "v1_pairs_per_s": len(truth) / t1, "v2_pairs_per_s": len(truth) / t2}
+    rows["corpus audit (236 pairs)"] = {
+        "v1_s": t1,
+        "v2_s": t2,
+        "v1_peak_B": m1,
+        "v2_peak_B": m2,
+        "v1_pairs_per_s": len(truth) / t1,
+        "v2_pairs_per_s": len(truth) / t2,
+    }
     print(rows["corpus audit (236 pairs)"])
     for r in rows.values():
         r["speedup"] = r["v1_s"] / r["v2_s"]

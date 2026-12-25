@@ -15,8 +15,12 @@ import numpy as np
 # TIFF field types: code -> (struct char, size)
 _T = {1: ("B", 1), 2: ("s", 1), 3: ("H", 2), 4: ("I", 4), 12: ("d", 8), 16: ("Q", 8)}
 _DT = {
-    "u8": (np.uint8, 1, 8), "u16": (np.uint16, 1, 16), "i16": (np.int16, 2, 16),
-    "u32": (np.uint32, 1, 32), "i32": (np.int32, 2, 32), "f32": (np.float32, 3, 32),
+    "u8": (np.uint8, 1, 8),
+    "u16": (np.uint16, 1, 16),
+    "i16": (np.int16, 2, 16),
+    "u32": (np.uint32, 1, 32),
+    "i32": (np.int32, 2, 32),
+    "f32": (np.float32, 3, 32),
     "f64": (np.float64, 3, 64),
 }
 
@@ -88,11 +92,11 @@ def write_tiff(
         pad[:h, :w] = arr
         for r in range(ty):
             for c in range(tx):
-                chunks.append(encode(pad[r * tile:(r + 1) * tile, c * tile:(c + 1) * tile]))
+                chunks.append(encode(pad[r * tile : (r + 1) * tile, c * tile : (c + 1) * tile]))
     else:
         rps = rows_per_strip or max(1, min(h, 8192 // max(1, w * b * bits // 8)))
         for r0 in range(0, h, rps):
-            chunks.append(encode(arr[r0:r0 + rps]))
+            chunks.append(encode(arr[r0 : r0 + rps]))
 
     tags: dict[int, tuple[int, object]] = {
         256: (3 if w < 65536 else 4, [w]),

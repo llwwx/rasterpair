@@ -69,13 +69,29 @@ def _sparse_tiff(path: Path, side: int, big: bool) -> None:
     bo = "<"
     data_off = 4096
     nbytes = side * side
-    tags = [(256, 4, side), (257, 4, side), (258, 3, 8), (259, 3, 1), (273, 16 if big else 4, data_off),
-            (277, 3, 1), (278, 4, side), (279, 16 if big else 4, nbytes)]
+    tags = [
+        (256, 4, side),
+        (257, 4, side),
+        (258, 3, 8),
+        (259, 3, 1),
+        (273, 16 if big else 4, data_off),
+        (277, 3, 1),
+        (278, 4, side),
+        (279, 16 if big else 4, nbytes),
+    ]
     if big:
-        ifd = struct.pack(bo + "Q", len(tags)) + b"".join(struct.pack(bo + "HHQQ", t, ty, 1, v) for t, ty, v in tags) + bytes(8)
+        ifd = (
+            struct.pack(bo + "Q", len(tags))
+            + b"".join(struct.pack(bo + "HHQQ", t, ty, 1, v) for t, ty, v in tags)
+            + bytes(8)
+        )
         head = b"II" + struct.pack(bo + "HHHQ", 43, 8, 0, 16)
     else:
-        ifd = struct.pack(bo + "H", len(tags)) + b"".join(struct.pack(bo + "HHII", t, ty, 1, v) for t, ty, v in tags) + bytes(4)
+        ifd = (
+            struct.pack(bo + "H", len(tags))
+            + b"".join(struct.pack(bo + "HHII", t, ty, 1, v) for t, ty, v in tags)
+            + bytes(4)
+        )
         head = b"II" + struct.pack(bo + "HI", 42, 8)
     with open(path, "wb") as fh:
         fh.write(head + ifd)

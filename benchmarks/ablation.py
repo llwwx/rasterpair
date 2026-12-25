@@ -90,7 +90,9 @@ def make_variants(rp):
             rep.add("FLIP", "FAIL", "flip")
         fa = [A.apply(x, y) for x, y in ((0, 0), (img.width, 0), (img.width, img.height), (0, img.height))]
         fb = [B.apply(x, y) for x, y in ((0, 0), (lbl.width, 0), (lbl.width, lbl.height), (0, lbl.height))]
-        bb = [(min(p[0] for p in f), min(p[1] for p in f), max(p[0] for p in f), max(p[1] for p in f)) for f in (fa, fb)]
+        bb = [
+            (min(p[0] for p in f), min(p[1] for p in f), max(p[0] for p in f), max(p[1] for p in f)) for f in (fa, fb)
+        ]
         ix = max(0.0, min(bb[0][2], bb[1][2]) - max(bb[0][0], bb[1][0]))
         iy = max(0.0, min(bb[0][3], bb[1][3]) - max(bb[0][1], bb[1][1]))
         ua = sum((b[2] - b[0]) * (b[3] - b[1]) for b in bb) - ix * iy
@@ -112,9 +114,9 @@ def make_variants(rp):
         "replace: origin+res+flip checks": lambda i, lb: with_check(decomposed, BASE + ("VALID",))(i, lb),
     }
     for rule in ("RTYPE", "RES", "ORIGIN", "FLIP", "BBOX", "SRC", "CRS", "VALID", "DRIFT"):
-        v[f"pre-upgrade -{rule}"] = (lambda rr: (lambda i, lb: pre_upgrade(i, lb, (rr,))))(rule)
+        v[f"pre-upgrade -{rule}"] = (lambda rr: lambda i, lb: pre_upgrade(i, lb, (rr,)))(rule)
     for rule in ("SRC", "CRS", "VALID", "DRIFT"):
-        v[f"full -{rule}"] = (lambda rr: (lambda i, lb: run(i, lb, tuple(r for r in ALL if r != rr))))(rule)
+        v[f"full -{rule}"] = (lambda rr: lambda i, lb: run(i, lb, tuple(r for r in ALL if r != rr)))(rule)
     return v
 
 
@@ -151,7 +153,10 @@ def evaluate_pairs(rp, variants):
             "recall": tp / max(1, tp + fn_),
             "fpr": fp / max(1, fp + tn),
             "precision": tp / max(1, tp + fp),
-            "tp": tp, "fp": fp, "fn": fn_, "tn": tn,
+            "tp": tp,
+            "fp": fp,
+            "fn": fn_,
+            "tn": tn,
             "damage_intercepted": dmg_hit / dmg_all if dmg_all else 0.0,
             "damage_escaped_miou_pts": 100 * (dmg_all - dmg_hit),
             "per_category": {k: v[0] / v[1] for k, v in sorted(per_cat.items())},
@@ -172,8 +177,10 @@ def unique_contribution(rp, pair_results):
         for name, res in pair_results.items():
             if name.startswith(prefix):
                 lost = base - set(res["detected"])
-                rows[name[len(prefix):]] = {"unique_tp": sum(truth[i]["defect"] for i in lost),
-                                            "unique_fp": sum(not truth[i]["defect"] for i in lost)}
+                rows[name[len(prefix) :]] = {
+                    "unique_tp": sum(truth[i]["defect"] for i in lost),
+                    "unique_fp": sum(not truth[i]["defect"] for i in lost),
+                }
         out["pre_upgrade" if ref.startswith("pre") else "upgraded"] = rows
     return out
 
@@ -315,7 +322,9 @@ def main():
     save(f"ablation_{tag}", {"pairs": pr, "unique": uc, "batch": br})
     print(f"{'variant':44s} recall   FPR   prec  dmg-int  escaped(mIoU-pt)")
     for k, v in pr.items():
-        print(f"{k:44s} {v['recall']:.3f}  {v['fpr']:.3f}  {v['precision']:.3f}  {v['damage_intercepted']:.3f}  {v['damage_escaped_miou_pts']:8.1f}  fp:{v['fp_codes']}")
+        print(
+            f"{k:44s} {v['recall']:.3f}  {v['fpr']:.3f}  {v['precision']:.3f}  {v['damage_intercepted']:.3f}  {v['damage_escaped_miou_pts']:8.1f}  fp:{v['fp_codes']}"
+        )
     print("\nunique contribution per rule:", json.dumps(uc))
     print()
     for k, v in br.items():

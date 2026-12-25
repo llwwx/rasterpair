@@ -29,18 +29,48 @@ DPI = 800
 MM = 1 / 25.4
 FULL_W = 180 * MM  # double-column width
 C_IMG, C_LBL, C_OV = STYLE["image"], STYLE["label"], STYLE["overlap"]
-C_WARN, C_FAIL, C_PASS, INK, MUTED, RULE = STYLE["WARN"], STYLE["FAIL"], STYLE["PASS"], STYLE["ink"], STYLE["muted"], STYLE["rule"]
+C_WARN, C_FAIL, C_PASS, INK, MUTED, RULE = (
+    STYLE["WARN"],
+    STYLE["FAIL"],
+    STYLE["PASS"],
+    STYLE["ink"],
+    STYLE["muted"],
+    STYLE["rule"],
+)
 GREY = "#9A9A9A"
 
-mpl.rcParams.update({
-    "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"], "font.size": 7,
-    "axes.titlesize": 7.5, "axes.labelsize": 7, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 6.5,
-    "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5,
-    "ytick.major.size": 2.5, "lines.linewidth": 1.0, "axes.spines.top": False, "axes.spines.right": False,
-    "axes.edgecolor": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "text.color": INK,
-    "legend.frameon": False, "ps.fonttype": 42, "pdf.fonttype": 42, "savefig.dpi": DPI, "axes.titleweight": "regular",
-    "axes.titlepad": 4, "figure.dpi": 150,
-})
+mpl.rcParams.update(
+    {
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+        "font.size": 7,
+        "axes.titlesize": 7.5,
+        "axes.labelsize": 7,
+        "xtick.labelsize": 6.5,
+        "ytick.labelsize": 6.5,
+        "legend.fontsize": 6.5,
+        "axes.linewidth": 0.6,
+        "xtick.major.width": 0.6,
+        "ytick.major.width": 0.6,
+        "xtick.major.size": 2.5,
+        "ytick.major.size": 2.5,
+        "lines.linewidth": 1.0,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.edgecolor": INK,
+        "axes.labelcolor": INK,
+        "xtick.color": INK,
+        "ytick.color": INK,
+        "text.color": INK,
+        "legend.frameon": False,
+        "ps.fonttype": 42,
+        "pdf.fonttype": 42,
+        "savefig.dpi": DPI,
+        "axes.titleweight": "regular",
+        "axes.titlepad": 4,
+        "figure.dpi": 150,
+    }
+)
 
 
 def tint(c, k):
@@ -68,7 +98,9 @@ def pair(case):
 
 
 def segs_xy(aff, segs, ox, oy):
-    return [[(np.array(aff.apply(i0, j0)) - (ox, oy)), (np.array(aff.apply(i1, j1)) - (ox, oy))] for i0, j0, i1, j1 in segs]
+    return [
+        [(np.array(aff.apply(i0, j0)) - (ox, oy)), (np.array(aff.apply(i1, j1)) - (ox, oy))] for i0, j0, i1, j1 in segs
+    ]
 
 
 def rgb(r):
@@ -87,7 +119,9 @@ def fig_alignment():
     lsegs = segs_xy(B, edge_segments([list(r) for r in rp.read_band(lbl, 0)], "label"), ox, oy)
 
     fig = plt.figure(figsize=(FULL_W, 118 * MM))
-    gs = fig.add_gridspec(2, 3, width_ratios=[1.05, 1, 1], hspace=0.55, wspace=0.42, left=0.05, right=0.985, top=0.94, bottom=0.09)
+    gs = fig.add_gridspec(
+        2, 3, width_ratios=[1.05, 1, 1], hspace=0.55, wspace=0.42, left=0.05, right=0.985, top=0.94, bottom=0.09
+    )
 
     # a — whole 512 x 512 tile, both rasters at their own affine
     ax = fig.add_subplot(gs[0, 0])
@@ -110,8 +144,9 @@ def fig_alignment():
     gray = im[:n, :n].mean(-1)
     xi = A.c - ox + A.a * np.arange(n + 1)
     yi = A.f - oy + A.e * np.arange(n + 1)
-    ax.pcolormesh(xi, yi, gray, cmap=LinearSegmentedColormap.from_list("g", ["#E8E8E4", "#B9BDB4"]), shading="flat",
-                  zorder=0)
+    ax.pcolormesh(
+        xi, yi, gray, cmap=LinearSegmentedColormap.from_list("g", ["#E8E8E4", "#B9BDB4"]), shading="flat", zorder=0
+    )
     xl = B.c - ox + B.a * np.arange(n + 2)
     yl = B.f - oy + B.e * np.arange(n + 2)
     for x in xi:
@@ -124,10 +159,21 @@ def fig_alignment():
         ax.plot([xl[0], xl[-1]], [y, y], color=C_LBL, lw=0.55, zorder=2)
     ax.plot(A.c - ox, A.f - oy, "o", ms=3.2, color=C_IMG, mec="white", mew=0.5, zorder=4)
     ax.plot(B.c - ox, B.f - oy, "o", ms=3.2, color=C_LBL, mec="white", mew=0.5, zorder=4)
-    ax.annotate("", xy=(B.c - ox, B.f - oy), xytext=(A.c - ox, A.f - oy),
-                arrowprops=dict(arrowstyle="-|>", lw=0.7, color=INK, shrinkA=2, shrinkB=2, mutation_scale=5), zorder=5)
-    ax.text(A.c - ox + 0.3, A.f - oy - 0.7, "offset (−0.5, −0.5) px", fontsize=6.5, zorder=6,
-            bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none"))
+    ax.annotate(
+        "",
+        xy=(B.c - ox, B.f - oy),
+        xytext=(A.c - ox, A.f - oy),
+        arrowprops=dict(arrowstyle="-|>", lw=0.7, color=INK, shrinkA=2, shrinkB=2, mutation_scale=5),
+        zorder=5,
+    )
+    ax.text(
+        A.c - ox + 0.3,
+        A.f - oy - 0.7,
+        "offset (−0.5, −0.5) px",
+        fontsize=6.5,
+        zorder=6,
+        bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none"),
+    )
     ax.set_xlim(A.c - ox - 0.6, A.c - ox + 4.2)
     ax.set_ylim(A.f - oy - 4.2, A.f - oy + 0.6)
     ax.set_aspect("equal")
@@ -135,8 +181,15 @@ def fig_alignment():
     ax.set_title("Upper-left corner, both pixel lattices", loc="left")
     ax.plot([], [], color=C_IMG, lw=0.8, ls=(0, (3, 2)), label="image (PixelIsArea)")
     ax.plot([], [], color=C_LBL, lw=0.8, label="label (PixelIsPoint)")
-    ax.legend(loc="lower right", handlelength=1.8, borderaxespad=0.3, frameon=True, facecolor="white", edgecolor="none",
-              framealpha=1)
+    ax.legend(
+        loc="lower right",
+        handlelength=1.8,
+        borderaxespad=0.3,
+        frameon=True,
+        facecolor="white",
+        edgecolor="none",
+        framealpha=1,
+    )
     letter(ax, "b")
 
     # c — drift field of the resolution micro-mismatch (affine, maximum at a corner)
@@ -155,8 +208,16 @@ def fig_alignment():
     ax.clabel(cs, fmt=lambda v: f"{v:g} px", fontsize=5.5, inline_spacing=2)
     for (cx, cy), (dx, dy) in zip(((0, 0), (512, 0), (0, 512), (512, 512)), r2["metrics"]["corner_drift_px"]):
         v = max(abs(dx), abs(dy))
-        ax.text(cx + (-12 if cx else 12), cy + (-14 if cy else 14), f"{v:.2f}", fontsize=6, ha="right" if cx else "left",
-                va="bottom" if cy else "top", color="white" if v > 1.2 else INK, fontweight="bold")
+        ax.text(
+            cx + (-12 if cx else 12),
+            cy + (-14 if cy else 14),
+            f"{v:.2f}",
+            fontsize=6,
+            ha="right" if cx else "left",
+            va="bottom" if cy else "top",
+            color="white" if v > 1.2 else INK,
+            fontweight="bold",
+        )
     ax.set_xlim(0, 512)
     ax.set_ylim(512, 0)
     ax.set_aspect("equal")
@@ -170,8 +231,12 @@ def fig_alignment():
 
     # d — per-case audit of examples/broken (drift, log scale)
     ax = fig.add_subplot(gs[1, 0])
-    cases = [("half_pixel_area_point", "Area/Point mix"), ("window_rounding", "window rounding"),
-             ("resolution_drift", "resolution 0.4 %"), ("north_south_flip", "N–S flip")]
+    cases = [
+        ("half_pixel_area_point", "Area/Point mix"),
+        ("window_rounding", "window rounding"),
+        ("resolution_drift", "resolution 0.4 %"),
+        ("north_south_flip", "N–S flip"),
+    ]
     vals = [pair(f"broken/{c}")[2]["metrics"]["drift_max_px"] for c, _ in cases]
     origins = [max(map(abs, pair(f"broken/{c}")[2]["metrics"]["offset_px"])) for c, _ in cases]
     y = np.arange(len(cases))[::-1]
@@ -200,7 +265,11 @@ def fig_alignment():
         return np.array(mags), np.array([np.mean(r) for r in rows]), np.array([np.std(r) for r in rows])
 
     ax = fig.add_subplot(gs[1, 1])
-    for defect, color, lab_, mk in (("shift", INK, "translation", "o"), ("scale", C_LBL, "scale", "s"), ("rotate", C_IMG, "rotation", "^")):
+    for defect, color, lab_, mk in (
+        ("shift", INK, "translation", "o"),
+        ("scale", C_LBL, "scale", "s"),
+        ("rotate", C_IMG, "rotation", "^"),
+    ):
         x, m, s = curve(defect, "miou")
         if defect == "shift":
             x, m, s = x[1:], m[1:], s[1:]
@@ -209,7 +278,16 @@ def fig_alignment():
     tr = dmg["training"]
     tx = sorted({r["magnitude"] for r in tr if r["defect"] == "shift" and r["magnitude"] > 0})
     base = {r["kind"] + str(r["seed"]): r["miou"] for r in tr if r["defect"] == "shift" and r["magnitude"] == 0}
-    ty = [np.mean([100 * (base[r["kind"] + str(r["seed"])] - r["miou"]) for r in tr if r["defect"] == "shift" and r["magnitude"] == m]) for m in tx]
+    ty = [
+        np.mean(
+            [
+                100 * (base[r["kind"] + str(r["seed"])] - r["miou"])
+                for r in tr
+                if r["defect"] == "shift" and r["magnitude"] == m
+            ]
+        )
+        for m in tx
+    ]
     ax.plot(tx, ty, ls="none", marker="D", ms=3, mfc="white", mec=C_OV, mew=0.9, label="trained on shifted labels")
     ax.axvspan(0.05, 0.25, color=tint(C_WARN, 0.18), lw=0, zorder=0)
     ax.axvspan(0.25, 4.5, color=tint(C_FAIL, 0.08), lw=0, zorder=0)
@@ -223,7 +301,11 @@ def fig_alignment():
     letter(ax, "e")
 
     ax = fig.add_subplot(gs[1, 2])
-    for key, color, lab_ in (("miou", INK, "mIoU"), ("bf0", C_LBL, "boundary F1 @0 px"), ("bf1", C_IMG, "boundary F1 @1 px")):
+    for key, color, lab_ in (
+        ("miou", INK, "mIoU"),
+        ("bf0", C_LBL, "boundary F1 @0 px"),
+        ("bf1", C_IMG, "boundary F1 @1 px"),
+    ):
         x, m, s = curve("shift", key)
         ax.plot(x[1:], m[1:], marker="o", ms=2.4, color=color, label=lab_)
     ax.set_xscale("log")
@@ -244,24 +326,59 @@ def fig_dataset():
     gs = fig.add_gridspec(1, 3, width_ratios=[1.35, 1, 1], wspace=0.55, left=0.17, right=0.985, top=0.86, bottom=0.2)
 
     ax = fig.add_subplot(gs[0, 0])
-    order = ["full M3", "-M3b collision/cross-split interception", "-M3a stem normalisation", "naive _img→_label lookup",
-             "replace: fuzzy difflib match"]
-    names = ["rasterpair M3", "− collision / cross-split pass", "− stem normalisation", "naive _img→_label", "fuzzy name match"]
-    cols = [("pair_recall", "pairs"), ("orphan_image_recall", "orphan img"), ("orphan_label_recall", "orphan lbl"),
-            ("collision_recall", "collision"), ("cross_split_recall", "cross-split")]
+    order = [
+        "full M3",
+        "-M3b collision/cross-split interception",
+        "-M3a stem normalisation",
+        "naive _img→_label lookup",
+        "replace: fuzzy difflib match",
+    ]
+    names = [
+        "rasterpair M3",
+        "− collision / cross-split pass",
+        "− stem normalisation",
+        "naive _img→_label",
+        "fuzzy name match",
+    ]
+    cols = [
+        ("pair_recall", "pairs"),
+        ("orphan_image_recall", "orphan img"),
+        ("orphan_label_recall", "orphan lbl"),
+        ("collision_recall", "collision"),
+        ("cross_split_recall", "cross-split"),
+    ]
     mat = np.array([[ab["batch"][o][k] for k, _ in cols] for o in order])
     cmap = LinearSegmentedColormap.from_list("r", ["#FFFFFF", tint(C_OV, 0.45), C_OV])
-    ax.pcolormesh(np.arange(len(cols) + 1) - 0.5, np.arange(len(order) + 1) - 0.5, mat, cmap=cmap, vmin=0, vmax=1,
-                  edgecolors="white", linewidth=0.8)
+    ax.pcolormesh(
+        np.arange(len(cols) + 1) - 0.5,
+        np.arange(len(order) + 1) - 0.5,
+        mat,
+        cmap=cmap,
+        vmin=0,
+        vmax=1,
+        edgecolors="white",
+        linewidth=0.8,
+    )
     ax.set_ylim(len(order) - 0.5, -0.5)
     for (i, j), v in np.ndenumerate(mat):
         ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=6, color="white" if v > 0.75 else INK)
     for i, o in enumerate(order):
         b = ab["batch"][o]
-        ax.text(len(cols) + 0.35, i, f"{b['false_orphans']} / {b['wrong_pairs']}", va="center", ha="center", fontsize=6,
-                color=C_FAIL if b["false_orphans"] or b["wrong_pairs"] else INK)
-    ax.set_xticks(list(range(len(cols))) + [len(cols) + 0.35], [c for _, c in cols] + ["false orph. / wrong"],
-                  rotation=30, ha="right")
+        ax.text(
+            len(cols) + 0.35,
+            i,
+            f"{b['false_orphans']} / {b['wrong_pairs']}",
+            va="center",
+            ha="center",
+            fontsize=6,
+            color=C_FAIL if b["false_orphans"] or b["wrong_pairs"] else INK,
+        )
+    ax.set_xticks(
+        list(range(len(cols))) + [len(cols) + 0.35],
+        [c for _, c in cols] + ["false orph. / wrong"],
+        rotation=30,
+        ha="right",
+    )
     ax.set_yticks(range(len(order)), names)
     ax.tick_params(length=0)
     for s in ax.spines.values():
@@ -277,27 +394,54 @@ def fig_dataset():
             rep = rp.audit_pair(rp.open_raster(r["image"]), rp.open_raster(r["label"])).metrics
             vals.setdefault(r["category"], []).append(rep.get("valid_iou", 1.0))
     bins = np.linspace(0.3, 1.0, 29)
-    cats = (("collar", C_FAIL, "collar, full label"), ("healthy_collar", C_OV, "matched NoData"),
-            ("healthy", tint(GREY, 0.6), "no NoData"))
-    ax.hist([np.clip(vals[c], 0.3, 1.0) for c, _, _ in cats], bins=bins, stacked=True, color=[c for _, c, _ in cats],
-            label=[f"{t} ({len(vals[c])})" for c, _, t in cats], rwidth=0.9)
+    cats = (
+        ("collar", C_FAIL, "collar, full label"),
+        ("healthy_collar", C_OV, "matched NoData"),
+        ("healthy", tint(GREY, 0.6), "no NoData"),
+    )
+    ax.hist(
+        [np.clip(vals[c], 0.3, 1.0) for c, _, _ in cats],
+        bins=bins,
+        stacked=True,
+        color=[c for _, c, _ in cats],
+        label=[f"{t} ({len(vals[c])})" for c, _, t in cats],
+        rwidth=0.9,
+    )
     top = 18
     ax.set_ylim(0, top)
-    ax.text(0.988, top * 1.01, f"{len(vals['healthy']) + len(vals['healthy_collar'])}↑", fontsize=6, ha="center", va="bottom",
-            clip_on=False)
+    ax.text(
+        0.988,
+        top * 1.01,
+        f"{len(vals['healthy']) + len(vals['healthy_collar'])}↑",
+        fontsize=6,
+        ha="center",
+        va="bottom",
+        clip_on=False,
+    )
     for t, c, n in ((0.9, C_WARN, "WARN"), (0.5, C_FAIL, "FAIL")):
         ax.axvline(t, color=c, lw=0.6, ls=(0, (2, 2)))
         ax.text(t - 0.01, top * 0.55, n, color=c, fontsize=5.8, ha="right", rotation=90)
     ax.set_xlabel("common valid-area IoU")
     ax.set_ylabel("pairs")
-    ax.legend(loc="upper left", handlelength=1.0, bbox_to_anchor=(0.0, 1.0), frameon=True, facecolor="white",
-              edgecolor="none", framealpha=1)
+    ax.legend(
+        loc="upper left",
+        handlelength=1.0,
+        bbox_to_anchor=(0.0, 1.0),
+        frameon=True,
+        facecolor="white",
+        edgecolor="none",
+        framealpha=1,
+    )
     ax.set_title("NoData collar audit", loc="left")
     letter(ax, "b", -0.3)
 
     ax = fig.add_subplot(gs[0, 2])
     healthy = [r for r in truth if not r["defect"]]
-    defect = [r for r in truth if r["defect"] and r["category"] in ("shift", "scale", "rotate", "rotate_ul", "half_area_point", "flip")]
+    defect = [
+        r
+        for r in truth
+        if r["defect"] and r["category"] in ("shift", "scale", "rotate", "rotate_ul", "half_area_point", "flip")
+    ]
     xs = np.logspace(-3, 3, 200)
     for grp, color, lab_ in ((healthy, C_OV, "healthy"), (defect, C_FAIL, "defective")):
         d = np.array([r["drift_true"] for r in grp])
@@ -327,17 +471,39 @@ VARIANTS = [
     ("raw UL numbers (shape+CRS+origin)", "raw UL numbers"),
     ("shape-only baseline", "shape only"),
 ]
-CATS = [("half_area_point", "Area/Point"), ("shift", "shift"), ("scale", "scale"), ("rotate", "rot. centre"),
-        ("rotate_ul", "rot. UL"), ("flip", "flip"), ("zone", "UTM zone"), ("collar", "NoData collar"), ("shape", "shape"),
-        ("sidecar_conflict", "sidecar"), ("healthy", "healthy*"), ("healthy_subtol", "sub-tol.*"), ("healthy_collar", "coll. ok*")]
+CATS = [
+    ("half_area_point", "Area/Point"),
+    ("shift", "shift"),
+    ("scale", "scale"),
+    ("rotate", "rot. centre"),
+    ("rotate_ul", "rot. UL"),
+    ("flip", "flip"),
+    ("zone", "UTM zone"),
+    ("collar", "NoData collar"),
+    ("shape", "shape"),
+    ("sidecar_conflict", "sidecar"),
+    ("healthy", "healthy*"),
+    ("healthy_subtol", "sub-tol.*"),
+    ("healthy_collar", "coll. ok*"),
+]
 
 
 def fig_ablation():
     ab = json.loads((RES / "ablation_main.json").read_text())["pairs"]
     perf = json.loads((RES / "perf.json").read_text())
     fig = plt.figure(figsize=(FULL_W, 112 * MM))
-    gs = fig.add_gridspec(2, 2, width_ratios=[1, 1.45], height_ratios=[1, 0.8], hspace=0.62, wspace=0.62,
-                          left=0.17, right=0.985, top=0.95, bottom=0.08)
+    gs = fig.add_gridspec(
+        2,
+        2,
+        width_ratios=[1, 1.45],
+        height_ratios=[1, 0.8],
+        hspace=0.62,
+        wspace=0.62,
+        left=0.17,
+        right=0.985,
+        top=0.95,
+        bottom=0.08,
+    )
     names = [n for _, n in VARIANTS]
     y = np.arange(len(VARIANTS))[::-1]
 
@@ -362,14 +528,30 @@ def fig_ablation():
     ax = fig.add_subplot(gs[0, 1])
     mat = np.array([[ab[k]["per_category"].get(c, np.nan) for c, _ in CATS] for k, _ in VARIANTS])
     cmap = LinearSegmentedColormap.from_list("h", ["#FFFFFF", tint(C_IMG, 0.45), C_IMG])
-    ax.pcolormesh(np.arange(len(CATS) + 1) - 0.5, np.arange(len(VARIANTS) + 1) - 0.5, mat, cmap=cmap, vmin=0, vmax=1,
-                  edgecolors="white", linewidth=0.6)
+    ax.pcolormesh(
+        np.arange(len(CATS) + 1) - 0.5,
+        np.arange(len(VARIANTS) + 1) - 0.5,
+        mat,
+        cmap=cmap,
+        vmin=0,
+        vmax=1,
+        edgecolors="white",
+        linewidth=0.6,
+    )
     ax.set_ylim(len(VARIANTS) - 0.5, -0.5)
     for (i, j), v in np.ndenumerate(mat):
         healthy = CATS[j][1].endswith("*")
         txt = f"{v:.2f}".lstrip("0") if 0 < v < 1 else f"{v:.0f}"
-        ax.text(j, i, txt, ha="center", va="center", fontsize=5.6,
-                color=(C_FAIL if healthy and v > 0 else "white" if v > 0.7 else INK), fontweight="bold" if healthy and v > 0 else None)
+        ax.text(
+            j,
+            i,
+            txt,
+            ha="center",
+            va="center",
+            fontsize=5.6,
+            color=(C_FAIL if healthy and v > 0 else "white" if v > 0.7 else INK),
+            fontweight="bold" if healthy and v > 0 else None,
+        )
     ax.set_xticks(range(len(CATS)), [c for _, c in CATS], rotation=40, ha="right")
     ax.set_yticks(range(len(VARIANTS)), [])
     ax.tick_params(length=0)
@@ -392,9 +574,13 @@ def fig_ablation():
 
     ax = fig.add_subplot(gs[1, 1])
     rows = perf["rows"]
-    keys = [("open classic_201MB", "open 201 MB TIFF"), ("open bigtiff_mm_201MB", "open 201 MB BigTIFF (MM)"),
-            ("valid_spans collar_2048_raw", "NoData scan, raw"), ("valid_spans collar_2048_deflate_pred", "NoData scan, Deflate+pred."),
-            ("corpus audit (236 pairs)", "audit 236 pairs")]
+    keys = [
+        ("open classic_201MB", "open 201 MB TIFF"),
+        ("open bigtiff_mm_201MB", "open 201 MB BigTIFF (MM)"),
+        ("valid_spans collar_2048_raw", "NoData scan, raw"),
+        ("valid_spans collar_2048_deflate_pred", "NoData scan, Deflate+pred."),
+        ("corpus audit (236 pairs)", "audit 236 pairs"),
+    ]
     yy = np.arange(len(keys))[::-1]
     sp = [rows[k]["speedup"] for k, _ in keys]
     mem = [rows[k]["memory_ratio"] for k, _ in keys]

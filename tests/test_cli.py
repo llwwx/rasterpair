@@ -21,11 +21,16 @@ def pair(d: Path):
 
 
 EXPECTED = {
-    "broken/half_pixel_area_point": ("FAIL", EXIT_FAIL), "broken/window_rounding": ("FAIL", EXIT_FAIL),
-    "broken/resolution_drift": ("FAIL", EXIT_FAIL), "broken/north_south_flip": ("FAIL", EXIT_FAIL),
-    "broken/utm_zone_mismatch": ("FAIL", EXIT_FAIL), "broken/oblique_nodata": ("WARN", EXIT_OK),
-    "healthy/building_area": ("PASS", EXIT_OK), "healthy/farmland_point_compensated": ("PASS", EXIT_OK),
-    "healthy/road_bigtiff_mm": ("PASS", EXIT_OK), "healthy/change_worldfile": ("PASS", EXIT_OK),
+    "broken/half_pixel_area_point": ("FAIL", EXIT_FAIL),
+    "broken/window_rounding": ("FAIL", EXIT_FAIL),
+    "broken/resolution_drift": ("FAIL", EXIT_FAIL),
+    "broken/north_south_flip": ("FAIL", EXIT_FAIL),
+    "broken/utm_zone_mismatch": ("FAIL", EXIT_FAIL),
+    "broken/oblique_nodata": ("WARN", EXIT_OK),
+    "healthy/building_area": ("PASS", EXIT_OK),
+    "healthy/farmland_point_compensated": ("PASS", EXIT_OK),
+    "healthy/road_bigtiff_mm": ("PASS", EXIT_OK),
+    "healthy/change_worldfile": ("PASS", EXIT_OK),
     "healthy/envi_pair": ("PASS", EXIT_OK),
 }
 
@@ -66,16 +71,26 @@ def test_usage_and_io_errors(tmp_path, capsys):
 
 
 def test_module_entry_point_exit_code():
-    r = subprocess.run([sys.executable, "-m", "rasterpair", "check", *pair(EX / "broken/half_pixel_area_point")],
-                       capture_output=True, text=True)
+    r = subprocess.run(
+        [sys.executable, "-m", "rasterpair", "check", *pair(EX / "broken/half_pixel_area_point")],
+        capture_output=True,
+        text=True,
+    )
     assert r.returncode == EXIT_FAIL and "DRIFT" in r.stdout
 
 
-@pytest.mark.parametrize("args", [
-    ["--drift-warn", "nan"], ["--drift-fail", "inf"], ["--drift-warn", "-0.1"],
-    ["--drift-warn", "1", "--drift-fail", "0.5"], ["--valid-fail", "0.95"],
-    ["--valid-warn", "1.01"], ["--valid-warn", "nan"],
-])
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["--drift-warn", "nan"],
+        ["--drift-fail", "inf"],
+        ["--drift-warn", "-0.1"],
+        ["--drift-warn", "1", "--drift-fail", "0.5"],
+        ["--valid-fail", "0.95"],
+        ["--valid-warn", "1.01"],
+        ["--valid-warn", "nan"],
+    ],
+)
 def test_invalid_thresholds_fail_without_audit(args, capsys):
     assert main(["check", *pair(EX / "healthy/building_area"), *args]) == EXIT_USAGE
     captured = capsys.readouterr()

@@ -58,7 +58,9 @@ def raster_data(draw, max_side=24, allow_float=True):
     else:
         arr = rng.integers(0, 4 if draw(st.booleans()) else 250, (h, w, b)).astype(DTYPES[dt])
     nodata = draw(st.sampled_from([None, 0.0, 0.0, 1.0, -1.0, 255.0, 3.5]))
-    representable = nodata is not None and (dt == "f32" or (nodata == int(nodata) and np.iinfo(DTYPES[dt]).min <= nodata <= np.iinfo(DTYPES[dt]).max))
+    representable = nodata is not None and (
+        dt == "f32" or (nodata == int(nodata) and np.iinfo(DTYPES[dt]).min <= nodata <= np.iinfo(DTYPES[dt]).max)
+    )
     if representable and draw(st.booleans()):  # oblique-ish collar of NoData
         cut = rng.integers(0, w + 1, size=h)
         for y in range(h):

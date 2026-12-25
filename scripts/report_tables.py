@@ -14,7 +14,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "benchmarks" / "results"
-DOCS = [ROOT / "README.md", ROOT / "README.zh-CN.md", ROOT / "docs" / "ablation.md", ROOT / "docs" / "technical_report.md"]
+DOCS = [
+    ROOT / "README.md",
+    ROOT / "README.zh-CN.md",
+    ROOT / "docs" / "ablation.md",
+    ROOT / "docs" / "technical_report.md",
+]
 
 
 def _load(name):
@@ -22,7 +27,10 @@ def _load(name):
 
 
 def _md(header, rows):
-    out = ["| " + " | ".join(header) + " |", "|" + "|".join("---" if k == 0 else "---:" for k in range(len(header))) + "|"]
+    out = [
+        "| " + " | ".join(header) + " |",
+        "|" + "|".join("---" if k == 0 else "---:" for k in range(len(header))) + "|",
+    ]
     return "\n".join(out + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows])
 
 
@@ -42,9 +50,20 @@ PAIR_ROWS = [
 
 def t_ablation():
     p = _load("ablation_main")["pairs"]
-    return _md(["variant", "recall", "FPR", "precision", "damage intercepted", "escaped Σ mIoU-pt"],
-               [[n, f"{p[k]['recall']:.3f}", f"{p[k]['fpr']:.3f}", f"{p[k]['precision']:.3f}",
-                 f"{p[k]['damage_intercepted']:.3f}", f"{p[k]['damage_escaped_miou_pts']:.1f}"] for k, n in PAIR_ROWS])
+    return _md(
+        ["variant", "recall", "FPR", "precision", "damage intercepted", "escaped Σ mIoU-pt"],
+        [
+            [
+                n,
+                f"{p[k]['recall']:.3f}",
+                f"{p[k]['fpr']:.3f}",
+                f"{p[k]['precision']:.3f}",
+                f"{p[k]['damage_intercepted']:.3f}",
+                f"{p[k]['damage_escaped_miou_pts']:.1f}",
+            ]
+            for k, n in PAIR_ROWS
+        ],
+    )
 
 
 def t_rules():
@@ -56,13 +75,38 @@ def t_rules():
 
 def t_batch():
     b = _load("ablation_main")["batch"]
-    names = {"full M3": "**rasterpair M3**", "-M3a stem normalisation": "− stem normalisation",
-             "-M3b collision/cross-split interception": "− collision / cross-split pass",
-             "naive _img→_label lookup": "naive `_img`→`_label` lookup", "replace: fuzzy difflib match": "replace: fuzzy name match"}
-    return _md(["variant", "pair recall", "orphan img", "orphan lbl", "collision", "cross-split", "false orphans", "wrong pairs"],
-               [[n, f"{b[k]['pair_recall']:.3f}", f"{b[k]['orphan_image_recall']:.2f}", f"{b[k]['orphan_label_recall']:.2f}",
-                 f"{b[k]['collision_recall']:.2f}", f"{b[k]['cross_split_recall']:.2f}", b[k]["false_orphans"], b[k]["wrong_pairs"]]
-                for k, n in names.items()])
+    names = {
+        "full M3": "**rasterpair M3**",
+        "-M3a stem normalisation": "− stem normalisation",
+        "-M3b collision/cross-split interception": "− collision / cross-split pass",
+        "naive _img→_label lookup": "naive `_img`→`_label` lookup",
+        "replace: fuzzy difflib match": "replace: fuzzy name match",
+    }
+    return _md(
+        [
+            "variant",
+            "pair recall",
+            "orphan img",
+            "orphan lbl",
+            "collision",
+            "cross-split",
+            "false orphans",
+            "wrong pairs",
+        ],
+        [
+            [
+                n,
+                f"{b[k]['pair_recall']:.3f}",
+                f"{b[k]['orphan_image_recall']:.2f}",
+                f"{b[k]['orphan_label_recall']:.2f}",
+                f"{b[k]['collision_recall']:.2f}",
+                f"{b[k]['cross_split_recall']:.2f}",
+                b[k]["false_orphans"],
+                b[k]["wrong_pairs"],
+            ]
+            for k, n in names.items()
+        ],
+    )
 
 
 def t_damage():
@@ -82,20 +126,50 @@ def t_damage():
             continue
         e = ev[m]
         mean = lambda k, e=e: 100 * (1 - sum(r[k] for r in e) / len(e))  # noqa: E731
-        rows.append([f"{m:g}", f"{mean('miou'):.2f}", f"{sum(tr[m]) / len(tr[m]):.2f}" if tr.get(m) else "–",
-                     f"{mean('bf0'):.2f}", f"{mean('bf1'):.2f}"])
+        rows.append(
+            [
+                f"{m:g}",
+                f"{mean('miou'):.2f}",
+                f"{sum(tr[m]) / len(tr[m]):.2f}" if tr.get(m) else "–",
+                f"{mean('bf0'):.2f}",
+                f"{mean('bf1'):.2f}",
+            ]
+        )
     return _md(["translation (px)", "mIoU loss, eval ceiling", "mIoU loss, trained", "BF@0 loss", "BF@1 loss"], rows)
 
 
 def t_perf():
     p = _load("perf")
-    names = {"open classic_201MB": "open 201 MB Classic TIFF", "open bigtiff_mm_201MB": "open 201 MB BigTIFF (MM, tiled)",
-             "valid_spans collar_2048_raw": "NoData scan 2048² RGB, raw", "valid_spans collar_2048_deflate_pred": "NoData scan 2048² RGB, Deflate + predictor",
-             "corpus audit (236 pairs)": "audit 236-pair corpus"}
-    rows = [[n, f"{p['rows'][k]['v1_s'] * 1e3:.1f}", f"{p['rows'][k]['v2_s'] * 1e3:.2f}", f"{p['rows'][k]['speedup']:,.0f}×",
-             f"{p['rows'][k]['v1_peak_B'] / 2**20:.1f}", f"{p['rows'][k]['v2_peak_B'] / 2**20:.3f}", f"{p['rows'][k]['memory_ratio']:,.0f}×"]
-            for k, n in names.items()]
-    rows.append(["source lines (non-blank, non-comment)", p["sloc"]["v1"], p["sloc"]["v2"], f"−{100 * p['sloc']['reduction']:.0f} %", "", "", ""])
+    names = {
+        "open classic_201MB": "open 201 MB Classic TIFF",
+        "open bigtiff_mm_201MB": "open 201 MB BigTIFF (MM, tiled)",
+        "valid_spans collar_2048_raw": "NoData scan 2048² RGB, raw",
+        "valid_spans collar_2048_deflate_pred": "NoData scan 2048² RGB, Deflate + predictor",
+        "corpus audit (236 pairs)": "audit 236-pair corpus",
+    }
+    rows = [
+        [
+            n,
+            f"{p['rows'][k]['v1_s'] * 1e3:.1f}",
+            f"{p['rows'][k]['v2_s'] * 1e3:.2f}",
+            f"{p['rows'][k]['speedup']:,.0f}×",
+            f"{p['rows'][k]['v1_peak_B'] / 2**20:.1f}",
+            f"{p['rows'][k]['v2_peak_B'] / 2**20:.3f}",
+            f"{p['rows'][k]['memory_ratio']:,.0f}×",
+        ]
+        for k, n in names.items()
+    ]
+    rows.append(
+        [
+            "source lines (non-blank, non-comment)",
+            p["sloc"]["v1"],
+            p["sloc"]["v2"],
+            f"−{100 * p['sloc']['reduction']:.0f} %",
+            "",
+            "",
+            "",
+        ]
+    )
     return _md(["workload", "v1 ms", "v2 ms", "speed-up", "v1 peak MiB", "v2 peak MiB", "memory ÷"], rows)
 
 
@@ -103,17 +177,30 @@ def t_headline():
     p = _load("ablation_main")["pairs"]
     f, pre = p["full (M1+M2+M3)"], p["pre-upgrade v1 (11 rules)"]
     perf = _load("perf")["rows"]
-    return _md(["measure", "value"], [
-        ["defect recall / false-positive rate (236 pairs)", f"{f['recall']:.3f} / {f['fpr']:.3f}"],
-        ["false-positive rate before ablation-driven pruning", f"{pre['fpr']:.3f}"],
-        ["recall of array-shape check alone", f"{p['shape-only baseline']['recall']:.3f}"],
-        ["batch pairing: pairs / collisions / cross-split recall", "1.00 / 1.00 / 1.00"],
-        ["open a 201 MB TIFF: bytes read, speed-up", f"{_load('perf')['rows']['open classic_201MB']['v2_bytes_read']} B, "
-                                                    f"{perf['open classic_201MB']['speedup']:,.0f}×"],
-    ])
+    return _md(
+        ["measure", "value"],
+        [
+            ["defect recall / false-positive rate (236 pairs)", f"{f['recall']:.3f} / {f['fpr']:.3f}"],
+            ["false-positive rate before ablation-driven pruning", f"{pre['fpr']:.3f}"],
+            ["recall of array-shape check alone", f"{p['shape-only baseline']['recall']:.3f}"],
+            ["batch pairing: pairs / collisions / cross-split recall", "1.00 / 1.00 / 1.00"],
+            [
+                "open a 201 MB TIFF: bytes read, speed-up",
+                f"{_load('perf')['rows']['open classic_201MB']['v2_bytes_read']} B, "
+                f"{perf['open classic_201MB']['speedup']:,.0f}×",
+            ],
+        ],
+    )
 
 
-TABLES = {"ablation": t_ablation, "rules": t_rules, "batch": t_batch, "damage": t_damage, "perf": t_perf, "headline": t_headline}
+TABLES = {
+    "ablation": t_ablation,
+    "rules": t_rules,
+    "batch": t_batch,
+    "damage": t_damage,
+    "perf": t_perf,
+    "headline": t_headline,
+}
 MARK = re.compile(r"(<!-- table:(\w+) -->\n)(.*?)(\n<!-- /table:\2 -->)", re.S)
 
 

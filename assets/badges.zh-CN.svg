@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="22" viewBox="0 0 540 22" xml:lang="zh-CN" role="img" aria-labelledby="title">
+<title id="title">rasterpair · Python 3.9+ · 运行依赖 标准库 · 版本 0.2.1 · Ruff 0.17.8 · 许可 MIT</title>
+<rect x="0" y="0" width="103" height="22" rx="5" fill="#223045" stroke="none"/>
+<rect x="59" y="0" width="44" height="22" rx="5" fill="#81e4bf" stroke="none"/>
+<rect x="59" y="0" width="5" height="22" rx="0" fill="#81e4bf" stroke="none"/>
+<text x="29.5" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.4" fill="#f5f8ff" text-anchor="middle" font-weight="650">Python</text>
+<text x="81.0" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#0a1221" text-anchor="middle" font-weight="650">3.9+</text>
+<rect x="111" y="0" width="129" height="22" rx="5" fill="#223045" stroke="none"/>
+<rect x="181" y="0" width="59" height="22" rx="5" fill="#81e4bf" stroke="none"/>
+<rect x="181" y="0" width="5" height="22" rx="0" fill="#81e4bf" stroke="none"/>
+<text x="146.0" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.4" fill="#f5f8ff" text-anchor="middle" font-weight="650">运行依赖</text>
+<text x="210.5" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#0a1221" text-anchor="middle" font-weight="650">标准库</text>
+<rect x="248" y="0" width="93" height="22" rx="5" fill="#223045" stroke="none"/>
+<rect x="292" y="0" width="49" height="22" rx="5" fill="#81e4bf" stroke="none"/>
+<rect x="292" y="0" width="5" height="22" rx="0" fill="#81e4bf" stroke="none"/>
+<text x="270.0" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.4" fill="#f5f8ff" text-anchor="middle" font-weight="650">版本</text>
+<text x="316.5" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#0a1221" text-anchor="middle" font-weight="650">0.2.1</text>
+<rect x="349" y="0" width="97" height="22" rx="5" fill="#223045" stroke="none"/>
+<rect x="390" y="0" width="56" height="22" rx="5" fill="#81e4bf" stroke="none"/>
+<rect x="390" y="0" width="5" height="22" rx="0" fill="#81e4bf" stroke="none"/>
+<text x="369.5" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.4" fill="#f5f8ff" text-anchor="middle" font-weight="650">Ruff</text>
+<text x="418.0" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#0a1221" text-anchor="middle" font-weight="650">0.17.8</text>
+<rect x="454" y="0" width="86" height="22" rx="5" fill="#223045" stroke="none"/>
+<rect x="498" y="0" width="42" height="22" rx="5" fill="#81e4bf" stroke="none"/>
+<rect x="498" y="0" width="5" height="22" rx="0" fill="#81e4bf" stroke="none"/>
+<text x="476.0" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.4" fill="#f5f8ff" text-anchor="middle" font-weight="650">许可</text>
+<text x="519.0" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#0a1221" text-anchor="middle" font-weight="650">MIT</text>
+</svg>

@@ -43,10 +43,17 @@ def _decimal_relative(target, source):
         a, b, c, d, e, f = map(Decimal.from_float, target)
         x, y, z, u, v, w = map(Decimal.from_float, source)
         det = a * e - b * d
-        return [float(q / det) for q in (
-            e*x-b*u, e*y-b*v, e*(z-c)-b*(w-f),
-            -d*x+a*u, -d*y+a*v, -d*(z-c)+a*(w-f),
-        )]
+        return [
+            float(q / det)
+            for q in (
+                e * x - b * u,
+                e * y - b * v,
+                e * (z - c) - b * (w - f),
+                -d * x + a * u,
+                -d * y + a * v,
+                -d * (z - c) + a * (w - f),
+            )
+        ]
 
 
 def _relative_error_bound(target, source, width, height):
@@ -59,10 +66,16 @@ def _relative_error_bound(target, source, width, height):
     explicitly instead of a blanket metric tolerance.
     """
     inv = target.inverse()
-    span = max(abs(target.c), abs(target.f), abs(source.c), abs(source.f),
-               abs(source.a)*width + abs(source.b)*height,
-               abs(source.d)*width + abs(source.e)*height, 1)
-    weight = max(abs(inv.a)+abs(inv.b), abs(inv.d)+abs(inv.e))
+    span = max(
+        abs(target.c),
+        abs(target.f),
+        abs(source.c),
+        abs(source.f),
+        abs(source.a) * width + abs(source.b) * height,
+        abs(source.d) * width + abs(source.e) * height,
+        1,
+    )
+    weight = max(abs(inv.a) + abs(inv.b), abs(inv.d) + abs(inv.e))
     return 32 * sys.float_info.epsilon * max(1, span * weight)
 
 
@@ -82,10 +95,9 @@ def _verify_geometry_bounds(A, B, ia, ib, ma, mb):
         error = _relative_error_bound(target, source, w, h)
         for i, j in ((0, 0), (w, 0), (0, h), (w, h)):
             ref = Affine(*exact).apply(i, j)
-            assert max(abs(x-y) for x, y in zip(old.apply(i, j), ref)) <= error
+            assert max(abs(x - y) for x, y in zip(old.apply(i, j), ref)) <= error
 
-    pixel_eps = max(_relative_error_bound(A, B, ib.width, ib.height),
-                    _relative_error_bound(B, A, ia.width, ia.height))
+    pixel_eps = max(_relative_error_bound(A, B, ib.width, ib.height), _relative_error_bound(B, A, ia.width, ia.height))
     for key in ma:
         if close(ma[key], mb[key]):
             continue
@@ -106,10 +118,10 @@ def _verify_geometry_bounds(A, B, ia, ib, ma, mb):
             area_eps = (perimeter * displacement + 4 * ia.height * displacement**2) * abs(B.determinant)
             assert abs(inter1 - inter2) <= area_eps + 1e-9 * max(1, abs(inter1), abs(inter2))
             if key == "valid_iou":
-                denom = min(aa+ab-inter1, aa2+ab2-inter2)
-                assert denom > 0 and abs(ma[key]-mb[key]) <= 2 * area_eps / denom + 1e-9
+                denom = min(aa + ab - inter1, aa2 + ab2 - inter2)
+                assert denom > 0 and abs(ma[key] - mb[key]) <= 2 * area_eps / denom + 1e-9
             if key == "label_valid_covered":
-                assert ab > 0 and abs(ma[key]-mb[key]) <= area_eps / ab + 1e-9
+                assert ab > 0 and abs(ma[key] - mb[key]) <= area_eps / ab + 1e-9
         else:
             raise AssertionError((key, ma[key], mb[key]))
 
@@ -134,7 +146,7 @@ def same_report(img, lbl):
             elif f["code"] == "DRIFT":
                 prefix = f"max corner drift {report['metrics']['drift_max_px']:.3f} px ("
                 assert msg.startswith(prefix)
-                detail = msg[len(prefix):].replace("-0.000,", "+0.000,").replace("-0.000)", "+0.000)")
+                detail = msg[len(prefix) :].replace("-0.000,", "+0.000,").replace("-0.000)", "+0.000)")
                 msg = "max corner drift [rounded metric] px (" + detail
             findings.append({**f, "message": msg})
         return {**fields, "findings": findings}
@@ -149,8 +161,12 @@ def same_report(img, lbl):
 
 
 @SETTINGS
-@given(data=raster_data(), grid=north_up_grid(), layout=tiff_layout(),
-       enc=st.sampled_from(["area_tp", "point_tp", "norastertype", "matrix", "matrix_point", "tfw", "envi"]))
+@given(
+    data=raster_data(),
+    grid=north_up_grid(),
+    layout=tiff_layout(),
+    enc=st.sampled_from(["area_tp", "point_tp", "norastertype", "matrix", "matrix_point", "tfw", "envi"]),
+)
 def test_random_rasters_equivalent(data, grid, layout, enc):
     arr, dt, nodata = data
     with tempfile.TemporaryDirectory() as d:
@@ -158,8 +174,15 @@ def test_random_rasters_equivalent(data, grid, layout, enc):
 
 
 @SETTINGS
-@given(a=raster_data(max_side=16), b=raster_data(max_side=16), ga=general_grid(), shift=st.sampled_from([0.0, 0.03, 0.5, 2.0]),
-       la=tiff_layout(), lb=tiff_layout(), zone=st.sampled_from([32650, 32650, 32651]))
+@given(
+    a=raster_data(max_side=16),
+    b=raster_data(max_side=16),
+    ga=general_grid(),
+    shift=st.sampled_from([0.0, 0.03, 0.5, 2.0]),
+    la=tiff_layout(),
+    lb=tiff_layout(),
+    zone=st.sampled_from([32650, 32650, 32651]),
+)
 def test_random_pairs_equivalent(a, b, ga, shift, la, lb, zone):
     gb = (ga[0], ga[1], ga[2] + shift * ga[0], ga[3], ga[4], ga[5] + shift * ga[3])
     with tempfile.TemporaryDirectory() as d:
@@ -233,16 +256,17 @@ def test_reg_corrupt_headers_raise_value_error(tmp_path, bad):
 def test_projected_valid_overlap_matches_independent_decimal(tmp_path):
     # Same general map linear part, with an accurately represented relative
     # translation. Independent analytic rectangle intersection in pixel space.
-    A = Affine(0.28301025023694754, -0.09952486252600562, 100000.0,
-               0.09952486252600562, -0.28301025023694754, 1000000.0)
+    A = Affine(
+        0.28301025023694754, -0.09952486252600562, 100000.0, 0.09952486252600562, -0.28301025023694754, 1000000.0
+    )
     B = A * Affine(1, 0, 0.03, 0, 1, 0)
     data = np.ones((1, 1), dtype=np.uint8)
     pi = write_tiff(tmp_path / "i.tif", data, geo=Geo(matrix=tuple(A)))
     pl = write_tiff(tmp_path / "l.tif", data, geo=Geo(matrix=tuple(B)))
     rep = same_report(pi, pl)["metrics"]
     exact = _decimal_relative(A, B)
-    iou_px = (1-abs(exact[2])) * (1-abs(exact[5]))
-    assert abs(rep["valid_iou"] - (iou_px / (2-iou_px))) <= 1e-12
+    iou_px = (1 - abs(exact[2])) * (1 - abs(exact[5]))
+    assert abs(rep["valid_iou"] - (iou_px / (2 - iou_px))) <= 1e-12
 
 
 def test_counterexample_single_sided_drift_is_not_swap_symmetric():
