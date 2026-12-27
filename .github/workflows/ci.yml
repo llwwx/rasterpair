@@ -44,5 +44,5 @@ jobs:
           ruff format --check .
       - name: Tests
         run: python -m pytest -ra
-      - name: Exercise installed CLI outside checkout
-        run: python -c "import shutil, subprocess, tempfile; d=tempfile.TemporaryDirectory(); subprocess.check_call([shutil.which('rasterpair'), '--help'], cwd=d.name); d.cleanup()"
+      - name: Exercise isolated installed wheel with real fixtures
+        run: python tools/check_installed.py dist
