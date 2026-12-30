@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>rasterpair • Walkthrough / 操作演示</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --accent: #55e8c8;
+        --muted: #b9c8d9;
+        --edge: #32475f;
+        --surface: #132538;
+        --base: #091524;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #f4f8ff;
+        background: var(--base);
+        font:
+          16px/1.5 system-ui,
+          "Microsoft YaHei UI",
+          sans-serif;
+      }
+      main {
+        width: min(1440px, 93vw);
+        margin: auto;
+        padding: 28px 0 36px;
+      }
+      header,
+      footer,
+      nav,
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid var(--edge);
+        padding-bottom: 17px;
+      }
+      .brand {
+        gap: 14px;
+        justify-content: start;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      em {
+        display: inline-flex;
+        align-items: end;
+        gap: 3px;
+        height: 25px;
+      }
+      i {
+        display: block;
+        background: var(--accent);
+        height: 12px;
+        width: 5px;
+        border-radius: 3px;
+      }
+      i:nth-child(2) {
+        height: 18px;
+      }
+      i:last-child {
+        height: 24px;
+      }
+      header strong {
+        font-size: clamp(18px, 2.3vw, 24px);
+      }
+      small,
+      footer,
+      header span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      h1 {
+        margin: 25px 0 2px;
+        font-size: clamp(22px, 2.45vw, 35px);
+        line-height: 1.22;
+        letter-spacing: -0.025em;
+      }
+      .question {
+        margin: 5px 0 24px;
+        font-size: 18px;
+        color: var(--muted);
+      }
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 2.3fr) minmax(318px, 1fr);
+        align-items: start;
+        gap: 24px;
+      }
+      .screen {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--edge);
+        border-radius: 10px;
+        background: #060c13;
+      }
+      #posterplay {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        width: 100%;
+        background: transparent;
+        border: none;
+        padding: 0;
+      }
+      #posterplay:focus-visible {
+        outline-offset: -4px;
+      }
+      #posterplay:hover::after,
+      #posterplay:focus-visible::after {
+        content: "▶";
+        display: grid;
+        place-items: center;
+        height: 64px;
+        width: 64px;
+        margin: auto;
+        border-radius: 50%;
+        color: var(--base);
+        background: var(--accent);
+        font-size: 25px;
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: #060c13;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button,
+      .pick {
+        appearance: none;
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+        display: inline-block;
+        padding: 10px 14px;
+        border-radius: 7px;
+        color: inherit;
+        border: 1px solid var(--edge);
+        background: var(--surface);
+      }
+      button:focus-visible,
+      a:focus-visible,
+      .pick:focus-within {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      button:hover,
+      .pick:hover {
+        border-color: var(--accent);
+      }
+      #play {
+        background: var(--accent);
+        color: #091524;
+        font-weight: 700;
+        border-color: var(--accent);
+      }
+      .pick {
+        position: relative;
+        overflow: hidden;
+      }
+      .pick input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+      }
+      nav {
+        justify-content: start;
+        margin: 18px 0 12px;
+        gap: 10px;
+      }
+      #note {
+        display: block;
+        min-height: 3em;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 4px;
+      }
+      aside h2 {
+        font: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 12px;
+      }
+      ol {
+        display: grid;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        gap: 7px;
+      }
+      li button {
+        width: 100%;
+        display: grid;
+        gap: 0 12px;
+        grid-template-columns: 50px 1fr;
+        text-align: left;
+        padding: 10px 12px;
+        background: #0f2032;
+      }
+      li button[aria-current="true"] {
+        background: #193047;
+        border-color: var(--accent);
+      }
+      time {
+        font:
+          600 14px/1.6 Consolas,
+          monospace;
+        color: var(--accent);
+      }
+      li span {
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      li [lang] {
+        display: block;
+        grid-column: 2;
+        font-size: 13px;
+        font-weight: 400;
+        color: #c4d4e6;
+        margin-top: 3px;
+      }
+      footer {
+        margin-top: 26px;
+        padding-top: 16px;
+        border-top: 1px solid var(--edge);
+      }
+      footer div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+      }
+      @media (max-width: 900px) {
+        .split {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+        main {
+          width: min(93vw, 780px);
+          padding-top: 19px;
+        }
+        .question {
+          margin-bottom: 16px;
+        }
+        #note {
+          min-height: 0;
+        }
+      }
+      @media (max-width: 480px) {
+        header {
+          gap: 4px;
+        }
+        nav > * {
+          width: 100%;
+          text-align: center;
+        }
+        li button {
+          padding: 10px;
+        }
+        h1 {
+          margin-top: 18px;
+        }
+        li button {
+          gap: 0 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <em aria-hidden="true"><i></i><i></i><i></i></em><strong>rasterpair</strong>
+        </div>
+        <span>Raster alignment / <span lang="zh-CN">栅格对齐</span> · 1080p · 40.2 s</span>
+      </header>
+      <h1>Can two equally sized maps be half a pixel apart?</h1>
+      <p class="question" lang="zh-CN">尺寸相同的两幅栅格，能否错开半个像元？</p>
+      <div class="split">
+        <section aria-label="Player / 播放器">
+          <div class="screen">
+            <video
+              playsinline
+              preload="none"
+              poster="preview.webp"
+              aria-label="rasterpair • English and Chinese captions / 中英字幕"
+            ></video
+            ><button type="button" id="posterplay" aria-label="Play from GitHub / 在线观看"></button>
+          </div>
+          <nav aria-label="Playback / 播放">
+            <button type="button" id="play">
+              Play from GitHub / <span lang="zh-CN">在线播放</span>
+            </button>
+            <label class="pick"
+              >Open local MP4 / <span lang="zh-CN">选取本地视频</span
+              ><input type="file" accept="video/mp4,.mp4" id="local"
+            /></label>
+          </nav>
+          <small id="note" role="status"
+            >Play or choose a chapter to stream from GitHub. You can also open the downloaded MP4
+            offline.<br /><span lang="zh-CN"
+              >点击播放或章节会从 GitHub 加载影片。也可选取已下载的 MP4 离线观看。</span
+            ></small
+          >
+        </section>
+        <aside aria-label="Transcript / 双语文稿">
+          <h2>Chapters / <span lang="zh-CN">章节</span></h2>
+          <ol>
+            <li>
+              <button type="button" data-start="0.0">
+                <time datetime="PT0.0S">00:00</time
+                ><span>Both rasters measure 512 × 512. Do their pixels line up?</span
+                ><span lang="zh-CN">两幅栅格都是 512 × 512。像元真的对齐了吗？</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-start="4.9">
+                <time datetime="PT4.9S">00:04</time
+                ><span>The origin differs by half a pixel on each axis. The alignment check fails.</span
+                ><span lang="zh-CN">两个方向的原点都差半个像元，对齐检查未通过。</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-start="10.5">
+                <time datetime="PT10.5S">00:10</time
+                ><span>At 40×, the dashed blue grid and the solid orange grid are offset.</span
+                ><span lang="zh-CN">放大 40 倍后，蓝色虚线网格与橙色实线网格明显错开。</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-start="16.7">
+                <time datetime="PT16.7S">00:16</time
+                ><span>Checkerboard view alternates the layers. Check the area and point anchors.</span
+                ><span lang="zh-CN">棋盘格交替显示影像与标签。留意右侧的像元面积与中心点定位方式。</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-start="22.9">
+                <time datetime="PT22.9S">00:22</time
+                ><span>Seven pairs were audited. One pair fails and two files are unpaired.</span
+                ><span lang="zh-CN">批量检查完成。7 对文件中有 1 对未通过，另有 2 个文件未配对。</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-start="28.7">
+                <time datetime="PT28.7S">00:28</time
+                ><span>The same tile appears across train and validation. Both checks fail.</span
+                ><span lang="zh-CN"
+                  >同一瓦片同时出现在训练集和验证集。请复核文件名与空间范围两条线索。</span
+                >
+              </button>
+            </li>
+            <li>
+              <button type="button" data-start="34.8">
+                <time datetime="PT34.8S">00:34</time
+                ><span>Save the JSON report with pairing details. The rasters remain unchanged.</span
+                ><span lang="zh-CN">保存包含配对详情的 JSON 报告，原始栅格保持不变。</span>
+              </button>
+            </li>
+          </ol>
+        </aside>
+      </div>
+      <footer>
+        <div>
+          <a
+            id="mp4"
+            href="https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.mp4"
+            >MP4 · 4.8 MB</a
+          >
+          <a
+            href="https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.vtt"
+            >Captions / <span lang="zh-CN">字幕</span></a
+          ><a href="https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair.json"
+            >Output / <span lang="zh-CN">导出结果</span></a
+          >
+          <a href="https://github.com/llwwx/rasterpair/releases/tag/demo-20261230"
+            >Release / <span lang="zh-CN">发布页</span></a
+          >
+        </div>
+        <a href="https://github.com/llwwx/rasterpair/commit/552dbd092875228baa1788e3581a8c3a061d8507"
+          >552dbd0928</a
+        >
+      </footer>
+    </main>
+    <script>
+      const find = (s) => document.querySelector(s);
+      const player = find("video");
+      const pick = find("#local");
+      const play = find("#play");
+      const statusText = find("#note");
+      const chapters = [...document.querySelectorAll("li button")];
+      const remote = find("#mp4").href;
+      let local = "",
+        sequence = 0,
+        seek = 0;
+      function note(en, zh) {
+        const cn = document.createElement("span");
+        cn.lang = "zh-CN";
+        cn.textContent = zh;
+        statusText.replaceChildren(en, document.createElement("br"), cn);
+      }
+      function trouble() {
+        note(
+          "Playback stopped. Download MP4 and open the file here.",
+          "无法播放时，请下载 MP4，再选取本地视频。",
+        );
+      }
+      function selectChapter() {
+        let current = 0;
+        chapters.forEach((el, i) => {
+          if (player.currentTime + 0.005 >= Number(el.dataset.start)) current = i;
+        });
+        chapters.forEach((el, i) => el.setAttribute("aria-current", String(i === current)));
+      }
+      function start(source, time) {
+        seek = time;
+        find("#posterplay").hidden = true;
+        player.controls = true;
+        if (player.src !== source || player.error) player.src = source;
+        if (player.readyState >= 1) player.currentTime = time;
+        if (source === remote)
+          note("Streaming the recorded demo from GitHub.", "影片来自 GitHub 演示发布页。");
+        else note("Playing the verified local recording offline.", "本地文件核验通过，正在离线播放。");
+        player.play().catch((e) => {
+          if (e.name !== "AbortError") trouble();
+        });
+      }
+      play.addEventListener("click", () => {
+        sequence++;
+        if (local) {
+          URL.revokeObjectURL(local);
+          local = "";
+        }
+        start(remote, 0);
+      });
+      find("#posterplay").addEventListener("click", () => play.click());
+      player.addEventListener("loadedmetadata", () => {
+        if (seek) player.currentTime = seek;
+      });
+      player.addEventListener("error", trouble);
+      player.addEventListener("timeupdate", selectChapter);
+      player.addEventListener("seeked", selectChapter);
+      chapters.forEach((el) =>
+        el.addEventListener("click", () => {
+          sequence++;
+          start(local || remote, Number(el.dataset.start));
+        }),
+      );
+      pick.addEventListener("change", async () => {
+        const file = pick.files[0];
+        if (!file) return;
+        const version = ++sequence;
+        pick.value = "";
+        try {
+          if (file.size !== 4831683) throw new Error();
+          const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+          const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+          if (hex !== "34a9be6e7f588171b3ade6c5e120fb7fd11aeab6f574a77ea737d7b0ae6c3dce")
+            throw new Error();
+          if (version !== sequence) return;
+          if (local) URL.revokeObjectURL(local);
+          local = URL.createObjectURL(file);
+          start(local, 0);
+        } catch (err) {
+          if (version === sequence)
+            note(
+              "Use the MP4 linked below. Other files cannot be verified.",
+              "请选择下方链接对应的原始 MP4，其他文件无法通过核验。",
+            );
+        }
+      });
+      window.addEventListener("pagehide", (event) => {
+        if (local && !event.persisted) URL.revokeObjectURL(local);
+      });
+    </script>
+  </body>
+</html>

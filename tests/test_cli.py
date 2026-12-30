@@ -191,3 +191,27 @@ def test_keep_going_preserves_confirmed_defects(capsys):
     partial = json.loads(capsys.readouterr().out)
     assert partial["pairs"] == regular["pairs"] and partial["errors"] == []
     assert partial["summary"]["matched"] == 7
+
+
+@pytest.mark.parametrize(
+    ("suffix", "header", "reason"),
+    [
+        (".hdr", b"ENVI\nlines = 4\n", "samples"),
+        (".hdr", b"ENVI\nsamples = 4\n", "lines"),
+        (".hdr", b"ENVI\nsamples = 0\nlines = 4\n", "samples"),
+        (".hdr", b"ENVI\nsamples = 1\nlines = 4\nbands = -1\n", "bands"),
+        (".hdr", b"ENVI\nsamples = 1\nlines = 4\nmap info = {UTM,1,1,nan,0,1,1}\n", "map info"),
+        (".png", b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR", "PNG"),
+        (".tif", b"II*\0\x08\0\0\0\x01\0\0\x01\x04\0" + b"\0" * 12, "empty TIFF tag 256"),
+    ],
+)
+def test_malformed_metadata_preserves_the_rest_of_the_batch(tmp_path, capsys, suffix, header, reason):
+    args = mixed_batch(tmp_path)
+    image = tmp_path / "images/a_img.tif"
+    image.unlink()
+    image.with_suffix(suffix).write_bytes(header)
+    assert main([*args, "--keep-going", "--json"]) == EXIT_USAGE
+    report = json.loads(capsys.readouterr().out)
+    assert report["summary"]["verdicts"] == {"PASS": 1}
+    assert report["summary"]["unreadable"] == 2
+    assert reason in report["errors"][0]["error"]

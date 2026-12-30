@@ -23,7 +23,13 @@ rasterpair batch --images examples/broken/batch/images --labels examples/broken/
 7 pairs  {'FAIL': 1, 'PASS': 6}  orphans 1/1  collisions 1  cross-split 2
 ```
 
-This example exits `1` for confirmed defects. `--keep-going` continues past unreadable pairs, lists them separately under `errors` with `--json`, and exits `2` for any incomplete audit. Counts and drift use successfully audited pairs with measurements. Output errors still stop immediately. No raster is rewritten. For the [interactive overlay](space/index.html), run `python -m http.server 8000 --bind 127.0.0.1 --directory space` and visit `http://127.0.0.1:8000/`.
+This example exits `1` for confirmed defects. `--keep-going` continues past unreadable pairs, lists them separately under `errors` with `--json`, and exits `2` for any incomplete audit. Counts and drift use successfully audited pairs with measurements. Missing or invalid ENVI dimensions, empty TIFF metadata fields and truncated PNG headers count as unreadable. TIFF NoData can be numeric or text. Output errors still stop immediately. No raster is rewritten. For the [interactive overlay](space/index.html), run `python -m http.server 8000 --bind 127.0.0.1 --directory space` and visit `http://127.0.0.1:8000/`.
+
+[Download demo · 40.2 s · 1080p · 4.8 MB](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.mp4) · [Bilingual captions](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.vtt) · [Actual export `rasterpair.json`](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair.json) · [Release](https://github.com/llwwx/rasterpair/releases/tag/demo-20261230)
+
+<a href="https://github.com/llwwx/rasterpair/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="Can two equally sized maps be half a pixel apart?" width="880"></a>
+
+Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
 
 ## Why rasterpair?
 
@@ -178,7 +184,7 @@ Every figure is reproducible with `python benchmarks/run_all.py` (800 dpi PNG + 
 
 ## Static demo
 
-`space/` is a Hugging Face static Space: plain HTML/CSS/JS, no build step, no server. Drop GeoTIFF / world-file / ENVI files or folders, or load the bundled broken cases; the page pairs, audits and shows both grids in map coordinates (edges, checkerboard, blend, ×40 magnifier) with each pixel drawn as its own footprint. `space/rasterpair-core.js` is checked against the Python engine on the examples and on Hypothesis-generated rasters (`tests/test_space_js.py`, Node).
+`space/` contains static HTML, CSS and JavaScript. Run `python -m http.server 8000 --bind 127.0.0.1 --directory space` and open `http://127.0.0.1:8000/` so the browser can load the bundled examples. File processing stays in your browser. Drop GeoTIFF / world-file / ENVI files or folders, or load the bundled broken cases; the page pairs, audits and shows both grids in map coordinates (edges, checkerboard, blend, ×40 magnifier) with each pixel drawn as its own footprint. `space/rasterpair-core.js` is checked against the Python engine on the examples and on Hypothesis-generated rasters (`tests/test_space_js.py`, Node).
 
 ## Python API
 

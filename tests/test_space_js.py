@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import random
 import shutil
+import struct
 import subprocess
 import tempfile
 from pathlib import Path
@@ -156,3 +157,38 @@ def test_random_pairs_js_equivalent(a, b, ga, shift, seed):
             epsg=rnd.choice([32650, 32650, 32651]),
         )
         compare_pairs([(pi.as_posix(), pl.as_posix())])
+
+
+def test_malformed_metadata_and_numeric_nodata_match(tmp_path):
+    def tiff(*entries, data=b""):
+        header = b"II" + struct.pack("<HIH", 42, 8, len(entries))
+        return header + b"".join(struct.pack("<HHII", *e) for e in entries) + b"\0" * 4 + data
+
+    dimensions = [(256, 4, 1, 2), (257, 4, 1, 1)]
+    files = {
+        "missing.hdr": b"ENVI\nlines = 4\n",
+        "zero.hdr": b"ENVI\nsamples = 4\nlines = 0\n",
+        "fractional.hdr": b"ENVI\nsamples = 4\nlines = 1.5\n",
+        "invalid-map.hdr": b"ENVI\nsamples = 4\nlines = 1\nmap info = {UTM,1,1,0,nan,1,1}\n",
+        "short.png": b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR",
+        "empty.tif": tiff((256, 4, 0, 0), dimensions[1]),
+        "zero-width.tif": tiff((256, 4, 1, 0), dimensions[1]),
+        "bad-tile.tif": tiff(*dimensions, (324, 4, 1, 22)),
+        "bad-strip.tif": tiff(*dimensions, (278, 4, 1, 0)),
+        "short-scale.tif": tiff(*dimensions, (33922, 3, 6, 62), (33550, 4, 1, 1), data=b"\0" * 12),
+        "bad-world.tif": tiff(*dimensions),
+    }
+    (tmp_path / "bad-world.tfw").write_bytes(b"1\n0\n0\n-1\n0\ninf\n")
+    for name, content in files.items():
+        path = tmp_path / name
+        path.write_bytes(content)
+        with pytest.raises(ValueError):
+            rp.open_raster(path)
+
+    # Six IFD entries, then a one-row strip. Zero is NoData and only column 1 is valid.
+    numeric = tmp_path / "numeric.tif"
+    numeric.write_bytes(
+        tiff(*dimensions, (258, 3, 1, 8), (273, 4, 1, 86), (279, 4, 1, 2), (42113, 4, 1, 0), data=b"\0\x07")
+    )
+    assert rp.valid_spans(rp.open_raster(numeric)) == [(1, 1)]
+    compare_rasters([(tmp_path / name).as_posix() for name in files] + [numeric.as_posix()])

@@ -177,8 +177,8 @@ def world_file_for(path: Path) -> Path | None:
 def read_world(path: Path) -> Affine:
     """World file lines A D B E C F; (C, F) is the centre of the upper-left pixel (raw, centre-anchored)."""
     v = [float(x) for x in path.read_text(encoding="latin-1").split()]
-    if len(v) != 6:
-        raise ValueError("world file must contain exactly 6 numbers")
+    if len(v) != 6 or not all(map(math.isfinite, v)):
+        raise ValueError("world file must contain exactly 6 finite numbers")
     return Affine(v[0], v[2], v[4], v[1], v[3], v[5])
 
 
@@ -232,6 +232,8 @@ def _tag(f: _File, bo: str, entries: dict, tag: int, default=None) -> list | Non
     if tag not in entries:
         return default
     typ, count, val = entries[tag]
+    if not count:
+        raise TiffError(f"empty TIFF tag {tag}")
     ch = TIFF_TYPE[typ]
     buf = val if isinstance(val, bytes) else f.at(val, struct.calcsize(ch) * count)
     if typ == 2:
@@ -247,6 +249,8 @@ def _geokeys(t: dict[int, list]) -> dict[int, object]:
     if not d or len(d) < 4:
         return {}
     doubles, ascii_ = t.get(34736) or [], (t.get(34737) or [""])[0]
+    if not all(isinstance(x, int) and x >= 0 for x in d) or not isinstance(ascii_, str):
+        raise TiffError("invalid GeoKey directory")
     out: dict[int, object] = {}
     for k in range(d[3]):
         base = 4 + 4 * k
@@ -271,14 +275,26 @@ def _open_tiff(p: Path) -> GeoRaster:
         header_bytes = f.read_bytes
     if 256 not in t or 257 not in t:
         raise TiffError("missing ImageWidth/ImageLength")
-    first = lambda tag, dflt: int(t.get(tag, [dflt])[0])  # noqa: E731
+
+    def first(tag, dflt):
+        value = t.get(tag, [dflt])[0]
+        if not isinstance(value, int):
+            raise TiffError(f"TIFF tag {tag} must be an integer")
+        return value
+
     w, h, spp, bits, sfmt = first(256, 0), first(257, 0), first(277, 1), first(258, 1), first(339, 1)
+    if min(w, h, spp, bits) < 1:
+        raise TiffError("TIFF dimensions, samples and bits must be positive")
     notes: list[str] = []
     raw = None
     tp, scale, mt = t.get(33922), t.get(33550), t.get(34264)
+    if any(not isinstance(x, (int, float)) or not math.isfinite(x) for values in (tp, scale, mt) for x in values or ()):
+        raise TiffError("invalid GeoTIFF coordinates")
     if mt and len(mt) >= 16:
         raw = Affine(mt[0], mt[1], mt[3], mt[4], mt[5], mt[7])
     elif tp and scale:
+        if len(tp) < 6 or len(scale) < 2:
+            raise TiffError("incomplete GeoTIFF tiepoint or pixel scale")
         if len(tp) > 6:
             notes.append("multiple tiepoints (GCPs): first tiepoint used")
         i0, j0, _, x0, y0, _ = tp[:6]
@@ -305,11 +321,15 @@ def _open_tiff(p: Path) -> GeoRaster:
     nodata = None
     if 42113 in t:
         try:
-            nodata = float(t[42113][0].strip())
+            nodata = float(t[42113][0])
         except ValueError:
             pass
     crs = next((v for v in (keys.get(3072), keys.get(2048)) if isinstance(v, int) and 0 < v < 32767), None)
     tiled = 324 in entries
+    tile = first(322, 0), first(323, 0)
+    rps = first(278, h)
+    if (tiled and min(tile) < 1) or (not tiled and rps < 1):
+        raise TiffError("invalid tile size or rows per strip")
     layout = {
         "kind": "tiff",
         "bo": bo,
@@ -321,8 +341,8 @@ def _open_tiff(p: Path) -> GeoRaster:
         "predictor": first(317, 1),
         "planar": first(284, 1),
         "tiled": tiled,
-        "tile": (first(322, 0), first(323, 0)),
-        "rps": first(278, h),
+        "tile": tile,
+        "rps": rps,
     }
     return GeoRaster(
         str(p),
@@ -348,7 +368,7 @@ def _png_jpeg(p: Path) -> tuple[int, int, int, int]:
     with _File(p) as f:
         if p.suffix.lower() == ".png":
             head = f.at(0, min(33, f.size))
-            if head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
+            if len(head) < 26 or head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
                 raise ValueError("not a PNG")
             w, h, depth, color = struct.unpack(">IIBB", head[16:26])
             return w, h, {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}.get(color, 1), depth
@@ -375,11 +395,16 @@ def envi_affine(mi: list[str]) -> tuple[Affine, int | None]:
     proj = mi[0].strip().lower()
     rx, ry, ex, ny, px, py = (float(x) for x in mi[1:7])
     rot = next((float(x.split("=", 1)[1]) for x in mi[7:] if x.strip().lower().startswith("rotation=")), 0.0)
+    if not all(map(math.isfinite, (rx, ry, ex, ny, px, py, rot))):
+        raise ValueError("non-finite ENVI map info")
     epsg = None
     if proj == "utm" and len(mi) >= 9:
         datum = mi[9].strip().lower().replace(" ", "") if len(mi) > 9 else "wgs-84"
         if datum in ("wgs-84", "wgs84"):
-            epsg = (32600 if mi[8].strip().lower().startswith("n") else 32700) + int(float(mi[7]))
+            zone = float(mi[7])
+            if not math.isfinite(zone):
+                raise ValueError("non-finite ENVI UTM zone")
+            epsg = (32600 if mi[8].strip().lower().startswith("n") else 32700) + int(zone)
     elif proj.startswith("geographic"):
         epsg = 4326
     ct, st = math.cos(math.radians(rot)), math.sin(math.radians(rot))
@@ -396,6 +421,10 @@ def _open_envi(p: Path) -> GeoRaster:
         m.group(1).strip().lower(): m.group(2).strip()
         for m in re.finditer(r"^\s*([A-Za-z][^=\n]*?)\s*=\s*(\{[^}]*\}|[^\n]*)", text, re.M)
     }
+    for key in ("samples", "lines", "bands"):
+        value = fld.get(key, "1" if key == "bands" else "")
+        if not re.fullmatch(r"\+?[0-9]+", value) or not 1 <= int(value) < 2**53:
+            raise ValueError(f"ENVI {key} must be a positive safe integer")
     raw, crs = (
         envi_affine([x.strip() for x in fld["map info"].strip("{}").split(",")])
         if fld.get("map info")
@@ -445,6 +474,8 @@ def open_raster(path: str | Path) -> GeoRaster:
         return _open_envi(p)
     if ext in (".png", ".jpg", ".jpeg"):
         w, h, b, depth = _png_jpeg(p)
+        if min(w, h, b, depth) < 1:
+            raise ValueError("image dimensions, bands and depth must be positive")
         wf = world_file_for(p)
         raw = read_world(wf) if wf is not None else None
         return GeoRaster(

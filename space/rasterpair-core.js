@@ -42,7 +42,7 @@
   const base = (n) => n.replace(/\\/g, "/").split("/").pop();
   const stemPath = (n) => { const k = n.lastIndexOf("."); return k < 0 ? n : n.slice(0, k); };
   const latin1 = (u8) => { let s = ""; for (let k = 0; k < u8.length; k++) s += String.fromCharCode(u8[k]); return s; };
-  const pyNum = (txt) => { const t = txt.trim(); if (!/^[+-]?(\d+\.?\d*(e[+-]?\d+)?|\.\d+(e[+-]?\d+)?|inf(inity)?|nan)$/i.test(t)) return null;
+  const pyNum = (txt) => { const t = String(txt).trim(); if (!/^[+-]?(\d+\.?\d*(e[+-]?\d+)?|\.\d+(e[+-]?\d+)?|inf(inity)?|nan)$/i.test(t)) return null;
     if (/^[+-]?nan$/i.test(t)) return NaN; if (/inf/i.test(t)) return t[0] === "-" ? -Infinity : Infinity; return Number(t); };
 
   function readScalar(dv, off, kind, size, le) {
@@ -91,6 +91,7 @@
   function tagValues(t, tag) {
     const e = t.entries[tag];
     if (!e) return null;
+    if (!e.count) throw new TiffError(`empty TIFF tag ${tag}`);
     const [kind, sz] = TIFF_TYPE[e.typ];
     if (kind === "s") {
       const u8 = new Uint8Array(t.dv.buffer, e.off, e.count);
@@ -114,6 +115,7 @@
     const d = tv[34735];
     if (!d || d.length < 4) return {};
     const doubles = tv[34736] || [], ascii = (tv[34737] || [""])[0], out = {};
+    if (!d.every((x) => Number.isInteger(x) && x >= 0) || typeof ascii !== "string") throw new TiffError("invalid GeoKey directory");
     for (let k = 0; k < d[3]; k++) {
       const b = 4 + 4 * k;
       if (b + 3 >= d.length) break;
@@ -134,13 +136,20 @@
     const t = tiffIfd(buf), tv = {};
     for (const tag of META_TAGS) if (t.entries[tag]) tv[tag] = tagValues(t, tag);
     if (!tv[256] || !tv[257]) throw new TiffError("missing ImageWidth/ImageLength");
-    const first = (tag, d) => Math.trunc((tv[tag] || [d])[0]);
+    const first = (tag, d) => {
+      const value = (tv[tag] || [d])[0];
+      if (!Number.isInteger(value)) throw new TiffError(`TIFF tag ${tag} must be an integer`);
+      return value;
+    };
     const w = first(256, 0), h = first(257, 0), spp = first(277, 1), bits = first(258, 1), sfmt = first(339, 1);
+    if (Math.min(w, h, spp, bits) < 1) throw new TiffError("TIFF dimensions, samples and bits must be positive");
     const notes = [];
     let raw = null;
     const tp = tv[33922], sc = tv[33550], mt = tv[34264];
+    if ([tp, sc, mt].some((values) => values && !values.every(Number.isFinite))) throw new TiffError("invalid GeoTIFF coordinates");
     if (mt && mt.length >= 16) raw = [mt[0], mt[1], mt[3], mt[4], mt[5], mt[7]];
     else if (tp && sc) {
+      if (tp.length < 6 || sc.length < 2) throw new TiffError("incomplete GeoTIFF tiepoint or pixel scale");
       if (tp.length > 6) notes.push("multiple tiepoints (GCPs): first tiepoint used");
       raw = [sc[0], 0, tp[3] - tp[0] * sc[0], 0, -sc[1], tp[4] + tp[1] * sc[1]];
     } else if (tp && tp.length >= 6) notes.push("tiepoints without ModelPixelScale: no affine");
@@ -160,18 +169,19 @@
     if (tv[42113]) nodata = pyNum(tv[42113][0]);
     let crs = null;
     for (const v of [keys[3072], keys[2048]]) if (Number.isInteger(v) && v > 0 && v < 32767) { crs = v; break; }
-    const tiled = 324 in t.entries;
+    const tiled = 324 in t.entries, tile = [first(322, 0), first(323, 0)], rps = first(278, h);
+    if (tiled ? Math.min(...tile) < 1 : rps < 1) throw new TiffError("invalid tile size or rows per strip");
     return { path: name, fmt: t.big ? "bigtiff" : "tiff", width: w, height: h, bands: spp,
       dtype: ({ 1: "u", 2: "i", 3: "f" }[sfmt] || "u") + bits, crs, raster_type: rt, raw_affine: raw, affine: normalize(raw, rt),
       nodata, georef_source: source, notes,
       layout: { kind: "tiff", t, bits, sfmt, spp, compression: first(259, 1), predictor: first(317, 1), planar: first(284, 1),
-        tiled, tile: [first(322, 0), first(323, 0)], rps: first(278, h) } };
+        tiled, tile, rps } };
   }
 
   // ----------------------------------------------------------------------------------------- others
   function parseWorld(text) {
     const v = text.split(/\s+/).filter((s) => s.length).map(Number);
-    if (v.length !== 6) throw new Error("world file must contain exactly 6 numbers");
+    if (v.length !== 6 || !v.every(Number.isFinite)) throw new Error("world file must contain exactly 6 finite numbers");
     return [v[0], v[2], v[4], v[1], v[3], v[5]];
   }
 
@@ -197,13 +207,18 @@
 
   function enviAffine(mi) {
     const proj = mi[0].trim().toLowerCase();
-    const [rx, ry, ex, ny, px, py] = mi.slice(1, 7).map(Number);
+    const [rx, ry, ex, ny, px, py] = mi.slice(1, 7).map(pyNum);
     let rot = 0;
-    for (const x of mi.slice(7)) if (x.trim().toLowerCase().startsWith("rotation=")) { rot = Number(x.split("=")[1]); break; }
+    for (const x of mi.slice(7)) if (x.trim().toLowerCase().startsWith("rotation=")) { rot = pyNum(x.split("=")[1]); break; }
+    if (![rx, ry, ex, ny, px, py, rot].every(Number.isFinite)) throw new Error("non-finite ENVI map info");
     let epsg = null;
     if (proj === "utm" && mi.length >= 9) {
       const datum = mi.length > 9 ? mi[9].trim().toLowerCase().replace(/ /g, "") : "wgs-84";
-      if (datum === "wgs-84" || datum === "wgs84") epsg = (mi[8].trim().toLowerCase().startsWith("n") ? 32600 : 32700) + Math.trunc(Number(mi[7]));
+      if (datum === "wgs-84" || datum === "wgs84") {
+        const zone = pyNum(mi[7]);
+        if (!Number.isFinite(zone)) throw new Error("invalid ENVI UTM zone");
+        epsg = (mi[8].trim().toLowerCase().startsWith("n") ? 32600 : 32700) + Math.trunc(zone);
+      }
     } else if (proj.startsWith("geographic")) epsg = 4326;
     const ct = Math.cos((rot * Math.PI) / 180), st = Math.sin((rot * Math.PI) / 180);
     const a = px * ct, b = py * st, d = px * st, e = -py * ct, i0 = rx - 1, j0 = ry - 1;
@@ -214,6 +229,11 @@
     if (!text.trimStart().toUpperCase().startsWith("ENVI")) throw new Error("not an ENVI header");
     const fld = {};
     for (const m of text.matchAll(/^\s*([A-Za-z][^=\n]*?)\s*=\s*(\{[^}]*\}|[^\n]*)/gm)) fld[m[1].trim().toLowerCase()] = m[2].trim();
+    for (const key of ["samples", "lines", "bands"]) {
+      const value = fld[key] ?? (key === "bands" ? "1" : "");
+      if (!/^\+?[0-9]+$/.test(value) || !Number.isSafeInteger(Number(value)) || Number(value) < 1)
+        throw new Error(`ENVI ${key} must be a positive safe integer`);
+    }
     let raw = null, crs = null;
     if (fld["map info"]) [raw, crs] = enviAffine(fld["map info"].replace(/^\{|\}$/g, "").split(",").map((s) => s.trim()));
     const [bits, sfmt] = ENVI_TYPE[Number(fld["data type"] || "1")] || [8, 1];
@@ -246,6 +266,7 @@
     const world = wf ? parseWorld(latin1(new Uint8Array(files.get(wf)))) : null;
     if (e === ".png" || e === ".jpg" || e === ".jpeg") {
       const [w, h, b, depth] = pngJpegSize(name, buf);
+      if (!(Math.min(w, h, b, depth) > 0)) throw new Error("image dimensions, bands and depth must be positive");
       return { path: name, fmt: e.slice(1), width: w, height: h, bands: b, dtype: "u" + depth, crs: null,
         raster_type: world ? POINT : null, raw_affine: world, affine: normalize(world, POINT), nodata: null,
         georef_source: world ? "worldfile" : "none", notes: [], layout: {} };
