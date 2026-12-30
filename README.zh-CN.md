@@ -21,9 +21,9 @@ rasterpair batch --images examples/broken/batch/images --labels examples/broken/
 
 此例存在已确认的缺陷，退出码为 `1`。指定 `--keep-going` 后，遇到无法读取的配对会继续检查其余文件。`--json` 在 `errors` 中逐对列出异常，审计不完整时退出码为 `2`。判定只统计成功审计的配对，偏移统计只采用实测值。ENVI 尺寸缺失或无效、TIFF 元数据字段为空、PNG 头被截断时，配对会列为无法读取。TIFF 的 NoData 支持数值或文本。写出失败仍会立即停止，不改写栅格。要查看[交互叠加图](space/index.html)，运行 `python -m http.server 8000 --bind 127.0.0.1 --directory space` 并访问 `http://127.0.0.1:8000/`。
 
-**上一版界面演示** · [下载演示视频 · 40.2 秒 · 1080p · 4.8 MB](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.mp4) · [双语字幕](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.vtt) · [实测导出 `rasterpair.json`](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair.json) · [发布页](https://github.com/llwwx/rasterpair/releases/tag/demo-20261230)
+[下载演示视频 · 40.2 秒 · 1080p · 5.2 MB](https://github.com/llwwx/rasterpair/releases/download/showcase-20261230/rasterpair-demo.mp4) · [双语字幕](https://github.com/llwwx/rasterpair/releases/download/showcase-20261230/rasterpair-demo.vtt) · [实测导出 `rasterpair.json`](https://github.com/llwwx/rasterpair/releases/download/showcase-20261230/rasterpair.json) · [发布页](https://github.com/llwwx/rasterpair/releases/tag/showcase-20261230)
 
-<a href="https://github.com/llwwx/rasterpair/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="尺寸相同的两幅栅格，能否错开半个像元？" width="880"></a>
+<a href="https://github.com/llwwx/rasterpair/releases/tag/showcase-20261230"><img src="assets/preview.webp" alt="尺寸相同的两幅栅格，能否错开半个像元？" width="100%"></a>
 
 解压仓库后，双击 [assets/watch.html](assets/watch.html) 可按章节播放，也可选取已下载的 MP4 离线观看。
 

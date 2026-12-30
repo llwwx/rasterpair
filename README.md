@@ -21,9 +21,9 @@ rasterpair batch --images examples/broken/batch/images --labels examples/broken/
 
 This example exits `1` for confirmed defects. `--keep-going` continues past unreadable pairs, lists them separately under `errors` with `--json`, and exits `2` for any incomplete audit. Counts and drift use successfully audited pairs with measurements. Missing or invalid ENVI dimensions, empty TIFF metadata fields and truncated PNG headers count as unreadable. TIFF NoData can be numeric or text. Output errors still stop immediately. No raster is rewritten. For the [interactive overlay](space/index.html), run `python -m http.server 8000 --bind 127.0.0.1 --directory space` and visit `http://127.0.0.1:8000/`.
 
-**Earlier interface** · [Download demo · 40.2 s · 1080p · 4.8 MB](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.mp4) · [Bilingual captions](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.vtt) · [Actual export `rasterpair.json`](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair.json) · [Release](https://github.com/llwwx/rasterpair/releases/tag/demo-20261230)
+[Download demo · 40.2 s · 1080p · 5.2 MB](https://github.com/llwwx/rasterpair/releases/download/showcase-20261230/rasterpair-demo.mp4) · [Bilingual captions](https://github.com/llwwx/rasterpair/releases/download/showcase-20261230/rasterpair-demo.vtt) · [Actual export `rasterpair.json`](https://github.com/llwwx/rasterpair/releases/download/showcase-20261230/rasterpair.json) · [Release](https://github.com/llwwx/rasterpair/releases/tag/showcase-20261230)
 
-<a href="https://github.com/llwwx/rasterpair/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="Can two equally sized maps be half a pixel apart?" width="880"></a>
+<a href="https://github.com/llwwx/rasterpair/releases/tag/showcase-20261230"><img src="assets/preview.webp" alt="Can two equally sized maps be half a pixel apart?" width="100%"></a>
 
 Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
 
