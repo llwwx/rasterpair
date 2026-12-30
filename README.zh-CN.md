@@ -12,6 +12,19 @@
 
 </div>
 
+**1 分钟上手 · 训练前批量检查影像与标签。** 在项目根目录使用 Python 3.9+ 运行[内置批次](examples/broken/batch/)。其中既有同名冲突，也有跨数据划分的重复瓦片。
+
+```bash
+python -m pip install .
+rasterpair batch --images examples/broken/batch/images --labels examples/broken/batch/labels --keep-going
+```
+
+```text
+7 pairs  {'FAIL': 1, 'PASS': 6}  orphans 1/1  collisions 1  cross-split 2
+```
+
+此例存在已确认的缺陷，退出码为 `1`。指定 `--keep-going` 后，遇到无法读取的配对会继续检查其余文件。`--json` 在 `errors` 中逐对列出异常，审计不完整时退出码为 `2`。判定只统计成功审计的配对，偏移统计只采用实测值。写出失败仍会立即停止，不改写栅格。要查看[交互叠加图](space/index.html)，运行 `python -m http.server 8000 --bind 127.0.0.1 --directory space` 并访问 `http://127.0.0.1:8000/`。
+
 ## 为什么需要 rasterpair？
 
 建筑物样例的两个数组都是 `512 × 512`。一份文件用像元角点定位，另一份用像元中心定位。[技术报告](docs/technical_report.md) · [离线演示](space/index.html)

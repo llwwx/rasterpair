@@ -28,7 +28,9 @@
   </div>
 </section>
 
+<p id="status" role="status" aria-live="polite" hidden></p>
 <section id="summary" class="summary" hidden></section>
+<button id="export" hidden>Download audit JSON</button>
 
 <section class="results">
   <table id="table" hidden>
@@ -59,7 +61,7 @@
   <p class="note">Every pixel is drawn as its own footprint through its own affine transform (nearest-neighbour display, no interpolation, no resampling).</p>
 </section>
 
-<footer>rasterpair · the same parsing and geometry kernel as the Python CLI (<code>pip install rasterpair</code>).</footer>
+<footer>rasterpair · the same parsing and geometry kernel as the Python CLI (from a checkout, <code>python -m pip install .</code>).</footer>
 <script src="rasterpair-core.js"></script>
 <script src="app.js"></script>
 </body>

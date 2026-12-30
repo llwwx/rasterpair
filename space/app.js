@@ -6,7 +6,34 @@
   const CLASS_RGB = [[0, 0, 0], [213, 94, 0], [0, 158, 115], [230, 159, 0], [204, 121, 167], [86, 180, 233], [240, 228, 66]];
   const SIDECAR = new Set([".tfw", ".pgw", ".jgw", ".wld", ".img", ".dat", ".raw", ".bsq", ".prj", ".xml", ".aux"]);
   const $ = (s) => document.querySelector(s);
-  let files = new Map(), current = null, view = null, mode = "edges";
+  let current = null, view = null, mode = "edges";
+  let batchId = 0, viewId = 0, lastReport = null;
+  function status(text) {
+    $("#status").textContent = text;
+    $("#status").hidden = !text;
+  }
+
+  async function startBatch(getList) {
+    const id = ++batchId;
+    ++viewId;
+    lastReport = current = view = drag = null;
+    for (const sel of ["#viewer", "#table", "#summary", "#export"]) $(sel).hidden = true;
+    $("#issues").replaceChildren();
+    status("Reading files…");
+    try {
+      const list = await getList();
+      const files = new Map();
+      for (const [name, blob] of list) {
+        if (id !== batchId) return;
+        const path = name.replace(/\\/g, "/");
+        if (files.has(path)) throw new Error("Duplicate file path: " + path);
+        files.set(path, await blob.arrayBuffer());
+      }
+      if (id === batchId) await analyse(files, id);
+    } catch (e) {
+      if (id === batchId) status("Input error: " + e.message);
+    }
+  }
 
   // ------------------------------------------------------------------------------- loading
   async function walk(entry, prefix, out) {
@@ -23,20 +50,16 @@
     }
   }
 
-  async function loadList(list) {
-    files = new Map();
-    for (const [name, blob] of list) files.set(name.replace(/\\/g, "/"), await blob.arrayBuffer());
-    await analyse();
-  }
-
-  async function loadDemo(key) {
-    const man = await (await fetch("examples/manifest.json")).json();
-    const list = [];
-    for (const rel of man.cases[key]) {
-      const r = await fetch("examples/" + rel);
-      list.push([rel, await r.blob()]);
-    }
-    await loadList(list);
+  function loadDemo(key) {
+    return startBatch(async () => {
+      if (location.protocol === "file:") throw new Error("Serve space/ over local HTTP for bundled examples.");
+      const man = await (await fetch("examples/manifest.json")).json();
+      return Promise.all(man.cases[key].map(async (rel) => {
+        const r = await fetch("examples/" + rel);
+        if (!r.ok) throw new Error("Could not read " + rel);
+        return [rel, await r.blob()];
+      }));
+    });
   }
 
   // ------------------------------------------------------------------------------- pairing + audit
@@ -53,24 +76,30 @@
     return k >= 0 ? parts.slice(k + 1).join("/") : p;
   };
 
-  async function analyse() {
+  async function analyse(files, id) {
     const rasters = [...files.keys()].filter((n) => RP.RASTER_EXT.includes(RP.ext(n)) && !SIDECAR.has(RP.ext(n))).sort();
     const side = { image: new Map(), label: new Map() };
-    for (const n of rasters) side[role(n)].set(relRoot(n, role(n)), n);
+    if (!rasters.length) throw new Error("No supported raster files found.");
+    for (const n of rasters) {
+      const kind = role(n), relative = relRoot(n, kind);
+      if (side[kind].has(relative)) throw new Error("Duplicate relative path: " + relative);
+      side[kind].set(relative, n);
+    }
     const pairing = RP.pairFiles([...side.image.keys()], [...side.label.keys()]);
     const rows = [], opened = [];
     for (const [ri, rl] of pairing.pairs) {
+      if (id !== batchId) return;
       const ip = side.image.get(ri), lp = side.label.get(rl);
       try {
         const img = RP.openRaster(ip, files), lbl = RP.openRaster(lp, files);
-        opened.push([img, RP.splitOf(ri)]);
         rows.push({ img, lbl, rep: await RP.auditPair(img, lbl) });
+        opened.push([img, RP.splitOf(ri)]);
       } catch (e) {
-        rows.push({ error: `${ip} / ${lp}: ${e.message}` });
+        rows.push({ error: { image: ip, label: lp, error: e.message } });
       }
     }
     const dupes = RP.geometricDuplicates(opened.map(([r]) => r), opened.map(([, s]) => s));
-    render(rows, pairing, dupes);
+    if (id === batchId) render(rows, pairing, dupes);
   }
 
   // ------------------------------------------------------------------------------- tables
@@ -83,7 +112,7 @@
     const count = { PASS: 0, WARN: 0, FAIL: 0 };
     rows.forEach((r, k) => {
       const tr = document.createElement("tr");
-      if (r.error) { tr.innerHTML = `<td><span class="chip FAIL">ERR</span></td><td colspan="6">${esc(r.error)}</td>`; tb.append(tr); return; }
+      if (r.error) { tr.innerHTML = `<td><span class="chip FAIL">ERR</span></td><td colspan="6">${esc(r.error.image)} / ${esc(r.error.label)}: ${esc(r.error.error)}</td>`; tb.append(tr); return; }
       const m = r.rep.metrics, off = m.offset_px;
       count[r.rep.verdict]++;
       tr.innerHTML = `<td><span class="chip ${r.rep.verdict}">${r.rep.verdict}</span></td><td>${esc(RP.base(r.img.path))}</td>` +
@@ -95,7 +124,25 @@
     });
     $("#table").hidden = rows.length === 0;
     const cross = pairing.cross_split.concat(dupes);
-    const stats = [[rows.length, "pairs"], [count.PASS, "PASS"], [count.WARN, "WARN"], [count.FAIL, "FAIL"],
+    const pairs = rows.filter((r) => r.rep).map((r) => r.rep);
+    const errors = rows.filter((r) => r.error).map((r) => r.error);
+    const drifts = pairs.map((p) => p.metrics.drift_max_px).filter(Number.isFinite).sort((a, b) => a - b);
+    const codes = Object.create(null);
+    for (const pair of pairs) for (const finding of pair.findings) codes[finding.code] = (codes[finding.code] || 0) + 1;
+    const { orphan_images, orphan_labels, collisions } = pairing;
+    lastReport = {
+      summary: {
+        pairs: pairs.length, matched: rows.length, unreadable: errors.length, measured_drifts: drifts.length,
+        drift_p50: drifts[Math.floor(drifts.length / 2)] ?? null, drift_max: drifts.at(-1) ?? null,
+        verdicts: Object.fromEntries(Object.entries(count).filter(([, n]) => n > 0)), codes,
+        orphan_images: orphan_images.length, orphan_labels: orphan_labels.length,
+        collisions: collisions.length, cross_split: cross.length
+      },
+      pairs, errors, pairing: { orphan_images, orphan_labels, collisions, cross_split: cross }
+    };
+    $("#export").hidden = false;
+    status(errors.length ? "Incomplete audit. Review unreadable pairs before using this report." : "");
+    const stats = [[pairs.length, "audited"], [errors.length, "unreadable"], [count.PASS, "PASS"], [count.WARN, "WARN"], [count.FAIL, "FAIL"],
       [pairing.orphan_images.length + pairing.orphan_labels.length, "orphans"], [pairing.collisions.length, "collisions"], [cross.length, "cross-split"]];
     $("#summary").innerHTML = stats.map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
     $("#summary").hidden = false;
@@ -167,13 +214,23 @@
     return polys;
   };
 
-  async function show(row) {
+  function show(row) {
+    const id = ++viewId;
+    $("#viewer").hidden = true;
+    prepareView(row, id).catch((e) => {
+      if (id === viewId) status("Preview unavailable: " + e.message);
+    });
+  }
+
+  async function prepareView(row, id) {
     const { img, lbl, rep } = row;
     const ia = img.affine || [1, 0, 0, 0, -1, 0], la = lbl.affine || [1, 0, 0, 0, -1, 0];
     const [ri, rl] = await Promise.all([rasterCanvas(img, false), rasterCanvas(lbl, true)]);
-    current = { img, lbl, rep, ia, la, ri, rl,
+    const prepared = { img, lbl, rep, ia, la, ri, rl,
       ei: ri.band0 ? edges(ri.band0, false) : [], el: rl.band0 ? edges(rl.band0, true) : [],
       vi: outline(ia, await RP.validSpans(img)), vl: outline(la, await RP.validSpans(lbl)) };
+    if (id !== viewId) return;
+    current = prepared;
     const pts = [[0, 0], [1, 0], [0, 1], [1, 1]].flatMap(([x, y]) => [A.apply(ia, x * img.width, y * img.height), A.apply(la, x * lbl.width, y * lbl.height)]);
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), cv = $("#main");
     const pad = 0.04 * Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
@@ -300,17 +357,34 @@
   document.querySelectorAll("input[name=mode]").forEach((el) => el.addEventListener("change", () => { mode = el.value; if (view) draw(cvm, view); }));
   document.querySelectorAll("button[data-demo]").forEach((b) => b.addEventListener("click", () => loadDemo(b.dataset.demo)));
   $("#more").addEventListener("change", (e) => e.target.value && loadDemo(e.target.value));
-  $("#pick").addEventListener("change", (e) => loadList([...e.target.files].map((f) => [f.webkitRelativePath || f.name, f])));
+  $("#pick").addEventListener("change", (e) => {
+    const files = [...e.target.files].map((f) => [f.webkitRelativePath || f.name, f]);
+    e.target.value = "";
+    if (files.length) startBatch(() => files);
+  });
+  $("#export").addEventListener("click", () => {
+    if (!lastReport) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(lastReport, null, 2)], { type: "application/json" }));
+    a.download = "rasterpair.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
   const drop = $("#drop");
   drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("hover"); });
   drop.addEventListener("dragleave", () => drop.classList.remove("hover"));
   drop.addEventListener("drop", async (e) => {
     e.preventDefault(); drop.classList.remove("hover");
-    const out = [];
-    for (const it of e.dataTransfer.items) { const en = it.webkitGetAsEntry && it.webkitGetAsEntry(); if (en) await walk(en, "", out); }
-    await loadList(out);
+    const entries = [...e.dataTransfer.items].map((it) => it.webkitGetAsEntry?.()).filter(Boolean);
+    const flat = [...e.dataTransfer.files];
+    await startBatch(async () => {
+      if (!entries.length) return flat.map((f) => [f.name, f]);
+      const out = [];
+      for (const entry of entries) await walk(entry, "", out);
+      return out;
+    });
   });
-  fetch("examples/manifest.json").then((r) => r.json()).then((man) => {
-    for (const k of Object.keys(man.cases)) $("#more").insertAdjacentHTML("beforeend", `<option value="${k}">${k}</option>`);
+  if (location.protocol !== "file:") fetch("examples/manifest.json").then((r) => r.json()).then((man) => {
+    for (const k of Object.keys(man.cases)) $("#more").add(new Option(k, k));
   }).catch(() => {});
 })();

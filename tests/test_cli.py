@@ -130,3 +130,64 @@ def test_batch_svg_paths_keep_repeated_stems(tmp_path, capsys):
     files = {p.relative_to(overlays).as_posix() for p in overlays.rglob("*.svg")}
     assert files == {f"{split}/{source.name}.svg" for split in ("train", "val")}
     assert main(args) == EXIT_USAGE  # no silent overwrite of existing SVGs
+
+
+def mixed_batch(tmp_path):
+    source, label = pair(EX / "healthy/building_area")
+    images, labels = tmp_path / "images", tmp_path / "labels"
+    images.mkdir()
+    labels.mkdir()
+    for name in ["a", "b", "c"]:
+        shutil.copyfile(source, images / f"{name}_img.tif")
+        shutil.copyfile(label, labels / f"{name}_label.tif")
+    (images / "a_img.tif").write_bytes(b"bad")
+    (labels / "b_label.tif").write_bytes(b"bad")
+    return ["batch", "--images", str(images), "--labels", str(labels)]
+
+
+def test_keep_going_reports_partial_batch_without_false_passes(tmp_path, capsys):
+    args = mixed_batch(tmp_path)
+    assert main([*args, "--json"]) == EXIT_USAGE
+    assert not capsys.readouterr().out
+    assert main([*args, "--keep-going", "--json", "--strict"]) == EXIT_USAGE
+    captured = capsys.readouterr()
+    report = json.loads(captured.out)
+    assert "2 of 3" in captured.err
+    assert [Path(e["image"]).name for e in report["errors"]] == ["a_img.tif", "b_img.tif"]
+    assert all(e["error"] and e["label"] for e in report["errors"])
+    s = report["summary"]
+    assert s["unreadable"] == 2 and s["matched"] == 3
+    assert s["measured_drifts"] == s["pairs"] == len(report["pairs"]) == 1
+    assert s["verdicts"] == {"PASS": 1}
+    assert main([*args, "--keep-going"]) == EXIT_USAGE
+    assert capsys.readouterr().out.count("[ERROR]") == 2
+
+
+def test_all_unreadable_is_not_zero_drift(tmp_path, capsys):
+    args = mixed_batch(tmp_path)
+    (tmp_path / "images/c_img.tif").write_bytes(b"")
+    assert main([*args, "--keep-going", "--json"]) == EXIT_USAGE
+    report = json.loads(capsys.readouterr().out)
+    assert not report["pairs"] and len(report["errors"]) == 3
+    assert report["summary"]["drift_max"] is report["summary"]["drift_p50"] is None
+
+
+def test_keep_going_does_not_mask_output_errors(tmp_path, capsys):
+    args = mixed_batch(tmp_path)
+    existing = tmp_path / "c_img.tif.svg"
+    existing.write_text("previous", encoding="utf-8")
+    assert main([*args, "--keep-going", "--svg-dir", str(tmp_path), "--json"]) == EXIT_USAGE
+    assert not capsys.readouterr().out
+    assert existing.read_text(encoding="utf-8") == "previous"
+
+
+def test_keep_going_preserves_confirmed_defects(capsys):
+    root = EX / "broken/batch"
+    args = ["batch", "--images", str(root / "images"), "--labels", str(root / "labels"), "--json"]
+    assert main(args) == EXIT_FAIL
+    regular = json.loads(capsys.readouterr().out)
+    assert "errors" not in regular and "unreadable" not in regular["summary"]
+    assert main([*args, "--keep-going"]) == EXIT_FAIL
+    partial = json.loads(capsys.readouterr().out)
+    assert partial["pairs"] == regular["pairs"] and partial["errors"] == []
+    assert partial["summary"]["matched"] == 7

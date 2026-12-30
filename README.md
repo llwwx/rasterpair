@@ -12,6 +12,19 @@
 
 </div>
 
+**One minute · Audit a training directory before fitting a model.** From a checkout with Python 3.9+, run the bundled [batch](examples/broken/batch/). It includes a collision and a tile shared by two splits.
+
+```bash
+python -m pip install .
+rasterpair batch --images examples/broken/batch/images --labels examples/broken/batch/labels --keep-going
+```
+
+```text
+7 pairs  {'FAIL': 1, 'PASS': 6}  orphans 1/1  collisions 1  cross-split 2
+```
+
+This example exits `1` for confirmed defects. `--keep-going` continues past unreadable pairs, lists them separately under `errors` with `--json`, and exits `2` for any incomplete audit. Counts and drift use successfully audited pairs with measurements. Output errors still stop immediately. No raster is rewritten. For the [interactive overlay](space/index.html), run `python -m http.server 8000 --bind 127.0.0.1 --directory space` and visit `http://127.0.0.1:8000/`.
+
 ## Why rasterpair?
 
 Both arrays in the building example have shape `512 × 512`. The coordinates describe a pixel corner for one raster and a centre for the other. [Technical report](docs/technical_report.md) · [Offline demo](space/index.html)

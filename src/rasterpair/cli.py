@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import struct
 import sys
 from collections import Counter
 from pathlib import Path
@@ -14,6 +15,7 @@ from .audit import FAIL, ROLE_TOKENS, WARN, Thresholds, audit_pair, geometric_du
 from .raster import open_raster
 
 EXIT_OK, EXIT_FAIL, EXIT_USAGE = 0, 1, 2
+INPUT_ERRORS = (OSError, ValueError, struct.error, OverflowError, ZeroDivisionError)
 HEADER = ["verdict", "image", "label", "offset(px)", "drift", "validIoU", "codes"]
 
 
@@ -66,20 +68,26 @@ def cmd_batch(a, th: Thresholds) -> list[str]:
     if not images and not labels:
         raise ValueError("no raster files matched either glob")
     pairing = pair_files(images, labels, iroot, lroot, ROLE_TOKENS | {t.lower() for t in a.strip_token})
-    rasters, reports = {}, []
+    rasters, reports, errors = {}, [], []
     for ip, lp in pairing.pairs:
-        rasters[ip], rasters[lp] = open_raster(ip), open_raster(lp)
-        reports.append(audit_pair(rasters[ip], rasters[lp], th).to_dict())
+        try:
+            image, label = open_raster(ip), open_raster(lp)
+            report = audit_pair(image, label, th).to_dict()
+        except INPUT_ERRORS as exc:
+            if not a.keep_going:
+                raise
+            errors.append({"image": ip, "label": lp, "error": str(exc)})
+            continue
+        rasters[ip] = image
+        reports.append(report)
         if a.svg_dir:
-            _svg(
-                rasters[ip], rasters[lp], reports[-1], Path(a.svg_dir) / Path(str(Path(ip).relative_to(iroot)) + ".svg")
-            )
+            _svg(image, label, report, Path(a.svg_dir) / Path(str(Path(ip).relative_to(iroot)) + ".svg"))
     img_paths = [p.as_posix() for p in images if p.as_posix() in rasters]
     dupes = geometric_duplicates(
         [rasters[p] for p in img_paths], [split_of(Path(p).relative_to(iroot)) for p in img_paths]
     )
     cross = pairing.cross_split + dupes
-    drifts = sorted(r["metrics"].get("drift_max_px", 0.0) for r in reports)
+    drifts = sorted(r["metrics"]["drift_max_px"] for r in reports if "drift_max_px" in r["metrics"])
     summary = {
         "pairs": len(reports),
         "verdicts": dict(sorted(Counter(r["verdict"] for r in reports).items())),
@@ -91,12 +99,15 @@ def cmd_batch(a, th: Thresholds) -> list[str]:
         "drift_p50": drifts[len(drifts) // 2] if drifts else None,
         "drift_max": drifts[-1] if drifts else None,
     }
+    if a.keep_going:
+        summary.update(matched=len(pairing.pairs), unreadable=len(errors), measured_drifts=len(drifts))
     if a.json:
         print(
             json.dumps(
                 {
                     "summary": summary,
                     "pairs": reports,
+                    **({"errors": errors} if a.keep_going else {}),
                     "pairing": {
                         "orphan_images": pairing.orphan_images,
                         "orphan_labels": pairing.orphan_labels,
@@ -109,6 +120,8 @@ def cmd_batch(a, th: Thresholds) -> list[str]:
             )
         )
     else:
+        for error in errors:
+            print(f"[ERROR] {error['image']} / {error['label']}: {error['error']}")
         if reports:
             print(_table([HEADER] + [_row(r) for r in reports]) + "\n")
         print(
@@ -127,6 +140,8 @@ def cmd_batch(a, th: Thresholds) -> list[str]:
             f"\n{summary['pairs']} pairs  {summary['verdicts']}  orphans {summary['orphan_images']}/"
             f"{summary['orphan_labels']}  collisions {summary['collisions']}  cross-split {summary['cross_split']}"
         )
+    if errors:
+        raise ValueError(f"incomplete batch: {len(errors)} of {len(pairing.pairs)} matched pairs unreadable")
     return (
         [r["verdict"] for r in reports]
         + ([FAIL] if pairing.collisions or cross else [])
@@ -174,6 +189,7 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--image-glob", default="**/*")
     b.add_argument("--label-glob", default="**/*")
     b.add_argument("--strip-token", action="append", default=[], help="extra stem token to ignore (repeatable)")
+    b.add_argument("--keep-going", action="store_true", help="report unreadable pairs and continue (exit 2)")
     b.add_argument("--svg-dir", help="write new overlays under the relative image paths")
     i = sub.add_parser("info", help="print parsed georeferencing of one raster")
     i.add_argument("path")
@@ -195,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
         if not 0 <= th.valid_fail <= th.valid_warn <= 1:
             raise ValueError("require 0 <= valid-fail <= valid-warn <= 1")
         verdicts = a.func(a, th)
-    except (OSError, ValueError) as exc:
+    except INPUT_ERRORS as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_USAGE
     return EXIT_FAIL if FAIL in verdicts or (a.strict and WARN in verdicts) else EXIT_OK
