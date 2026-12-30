@@ -1,14 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="960" alt="rasterpair · Equal shapes can hide a shifted grid.">
-
-**Check image–label alignment, pairing and split leakage before training.**
-
-<img src="assets/badges.svg" height="22" alt="rasterpair 0.2.1 · Python · stdlib · Ruff">
+<img src="assets/banner.svg" width="100%" alt="rasterpair · A half pixel can move a boundary.">
 
 **English** · [简体中文](README.zh-CN.md) · [CI](https://github.com/llwwx/rasterpair/actions/workflows/ci.yml) · [License](LICENSE)
 
-[Why rasterpair?](#why-rasterpair) · [Quick start](#quick-start) · [Reading the result](#reading-the-result) · [Input, output and exit codes](#input-output-and-exit-codes) · [Release checks](#release-checks)
+**Check image and label GeoTIFFs before training. Catch half-pixel shifts, invalid overlap and files shared across splits.**
 
 </div>
 
@@ -25,11 +21,17 @@ rasterpair batch --images examples/broken/batch/images --labels examples/broken/
 
 This example exits `1` for confirmed defects. `--keep-going` continues past unreadable pairs, lists them separately under `errors` with `--json`, and exits `2` for any incomplete audit. Counts and drift use successfully audited pairs with measurements. Missing or invalid ENVI dimensions, empty TIFF metadata fields and truncated PNG headers count as unreadable. TIFF NoData can be numeric or text. Output errors still stop immediately. No raster is rewritten. For the [interactive overlay](space/index.html), run `python -m http.server 8000 --bind 127.0.0.1 --directory space` and visit `http://127.0.0.1:8000/`.
 
-[Download demo · 40.2 s · 1080p · 4.8 MB](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.mp4) · [Bilingual captions](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.vtt) · [Actual export `rasterpair.json`](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair.json) · [Release](https://github.com/llwwx/rasterpair/releases/tag/demo-20261230)
+**Earlier interface** · [Download demo · 40.2 s · 1080p · 4.8 MB](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.mp4) · [Bilingual captions](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.vtt) · [Actual export `rasterpair.json`](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair.json) · [Release](https://github.com/llwwx/rasterpair/releases/tag/demo-20261230)
 
 <a href="https://github.com/llwwx/rasterpair/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="Can two equally sized maps be half a pixel apart?" width="880"></a>
 
 Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
+
+<div align="center">
+
+[Why rasterpair?](#why-rasterpair) · [Quick start](#quick-start) · [Reading the result](#reading-the-result) · [Input, output and exit codes](#input-output-and-exit-codes) · [Release checks](#release-checks)
+
+</div>
 
 ## Why rasterpair?
 
@@ -197,6 +199,8 @@ pairing = rp.pair_files(rp.scan("images"), rp.scan("labels"), "images", "labels"
 ```
 
 ## Development
+
+<img src="assets/badges.svg" alt="rasterpair 0.2.1 · Python · stdlib · Ruff">
 
 ```bash
 pip install -e ".[dev]"

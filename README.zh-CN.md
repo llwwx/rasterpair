@@ -1,14 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" width="960" alt="rasterpair · 尺寸相同的栅格，也会错开半个像元。">
-
-**训练前检查影像与标签的空间对齐、样本配对与跨划分泄漏。**
-
-<img src="assets/badges.zh-CN.svg" height="22" alt="rasterpair 0.2.1 · Python · 标准库 · Ruff">
+<img src="assets/banner.zh-CN.svg" width="100%" alt="rasterpair · 半个像素，也会错过边界。">
 
 [English](README.md) · **简体中文** · [CI](https://github.com/llwwx/rasterpair/actions/workflows/ci.yml) · [许可](LICENSE)
 
-[为什么需要 rasterpair？](#为什么需要-rasterpair) · [快速上手](#快速上手) · [解读结果](#解读结果) · [输入、输出与退出码](#输入输出与退出码) · [发布前验证](#发布前验证)
+**训练前核对影像与标签 GeoTIFF，排查半像素错位、有效区域重叠异常和跨数据集划分泄漏。**
 
 </div>
 
@@ -25,11 +21,17 @@ rasterpair batch --images examples/broken/batch/images --labels examples/broken/
 
 此例存在已确认的缺陷，退出码为 `1`。指定 `--keep-going` 后，遇到无法读取的配对会继续检查其余文件。`--json` 在 `errors` 中逐对列出异常，审计不完整时退出码为 `2`。判定只统计成功审计的配对，偏移统计只采用实测值。ENVI 尺寸缺失或无效、TIFF 元数据字段为空、PNG 头被截断时，配对会列为无法读取。TIFF 的 NoData 支持数值或文本。写出失败仍会立即停止，不改写栅格。要查看[交互叠加图](space/index.html)，运行 `python -m http.server 8000 --bind 127.0.0.1 --directory space` 并访问 `http://127.0.0.1:8000/`。
 
-[下载演示视频 · 40.2 秒 · 1080p · 4.8 MB](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.mp4) · [双语字幕](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.vtt) · [实测导出 `rasterpair.json`](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair.json) · [发布页](https://github.com/llwwx/rasterpair/releases/tag/demo-20261230)
+**上一版界面演示** · [下载演示视频 · 40.2 秒 · 1080p · 4.8 MB](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.mp4) · [双语字幕](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair-demo.vtt) · [实测导出 `rasterpair.json`](https://github.com/llwwx/rasterpair/releases/download/demo-20261230/rasterpair.json) · [发布页](https://github.com/llwwx/rasterpair/releases/tag/demo-20261230)
 
 <a href="https://github.com/llwwx/rasterpair/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="尺寸相同的两幅栅格，能否错开半个像元？" width="880"></a>
 
 解压仓库后，双击 [assets/watch.html](assets/watch.html) 可按章节播放，也可选取已下载的 MP4 离线观看。
+
+<div align="center">
+
+[为什么需要 rasterpair？](#为什么需要-rasterpair) · [快速上手](#快速上手) · [解读结果](#解读结果) · [输入、输出与退出码](#输入输出与退出码) · [发布前验证](#发布前验证)
+
+</div>
 
 ## 为什么需要 rasterpair？
 
@@ -221,6 +223,8 @@ tests/            Hypothesis 不变量、v1 与 v2 对照、Python 与 JS 对照
 遇到问题，请在 [GitHub Issues](https://github.com/llwwx/rasterpair/issues) 提供最小复现（文件格式、栅格元数据、命令、退出码；不要公开私密数据）。新增检查项应满足 [AGENTS.md](AGENTS.md) 中的消融和不变量要求。
 
 ## 发布前验证
+
+<img src="assets/badges.zh-CN.svg" alt="rasterpair 0.2.1 · Python · 标准库 · Ruff">
 
 在独立环境中，从干净的仓库根目录运行。完整平台组合见 [CI 配置](.github/workflows/ci.yml)。
 
